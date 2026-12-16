@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=440">
+<title>VPD Calculator AI · store frame</title>
+<!--
+  Store screenshot frame for the VPD Calculator AI prototype.
+  One short headline per frame (subline t is optional; leave it out for store use).
+  Render at 440 × 956 CSS px with device scale 3 → 1320 × 2868 (Apple 6.9" portrait).
+  Query: ?s=<scene hash in ../index.html>&h=<headline>&t=<subline>
+  These frames wrap the working prototype. Replace the iframe with real device
+  captures (TestFlight or simulator) before store submission.
+-->
+<style>
+html,body{margin:0;height:100%}
+body{width:440px;height:956px;overflow:hidden;background:#103C34;color:#F7F6EE;
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;
+ display:flex;flex-direction:column;align-items:center}
+header{width:100%;box-sizing:border-box;padding:46px 36px 0;text-align:left;flex:none}
+.tick{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#CEEF94}
+.tick i{display:block;width:4px;height:18px;border-radius:2px;background:#CEEF94}
+h1{margin:0;font-size:35px;line-height:1.08;font-weight:760;letter-spacing:-.02em;text-wrap:balance}
+p:empty{display:none}
+p{margin:10px 0 0;font-size:17px;line-height:1.35;color:#C9D6CE;text-wrap:balance}
+.dev{margin:auto 0;width:337px;height:730px;border-radius:52px;background:#061A16;padding:9px;box-sizing:content-box;
+ box-shadow:0 0 0 1.5px #2C5A4F,0 30px 60px rgba(0,0,0,.35);flex:none}
+.scr{width:337px;height:730px;border-radius:44px;overflow:hidden;position:relative;background:#F7F6EE}
+iframe{border:0;width:390px;height:845px;transform:scale(.8641);transform-origin:0 0;display:block}
+</style>
+</head>
+<body>
+<header>
+ <div class="tick"><i></i><span id="k">VPD Calculator AI</span></div>
+ <h1 id="h"></h1>
+ <p id="t"></p>
+</header>
+<div class="dev"><div class="scr"><iframe id="f" title="VPD Calculator AI prototype" tabindex="-1"></iframe></div></div>
+<script>
+const q=new URLSearchParams(location.search);
+document.getElementById('h').textContent=q.get('h')||'Understand your VPD';
+document.getElementById('t').textContent=q.get('t')||'';
+if(q.get('k'))document.getElementById('k').textContent=q.get('k');
+document.getElementById('f').src='../index.html#'+(q.get('s')||'shot-dial');
+</script>
+</body>
+</html>

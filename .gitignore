@@ -1,0 +1,15 @@
+# Local tooling and editor state
+.claude/
+.hallmark/
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Never commit secrets, signing material or customer data
+.env
+.env.*
+*.p8
+*.p12
+*.mobileprovision
+*.keystore
+*.jks
