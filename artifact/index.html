@@ -4,19 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VPD Calculator AI</title>
-<meta name="claude:search" content="An interactive iPhone-style prototype of VPD Calculator AI, a vapor pressure deficit calculator for indoor growers who run tents and grow rooms. The headline names the situation in grower words, such as Too humid for flower or Dialed in for veg, a leaf-pointer dial on a pine instrument panel shows leaf VPD against the target zone, and Your move gives the exact humidity, or the tent temperature, that lands you in zone. Includes a guided setup, a tappable VPD map, before and after comparisons, a weekly history with time in zone, a daily light tool, a lights-off view, real web haptics, and a Pro paywall preview that never charges.">
+<meta name="claude:search" content="An interactive iPhone-style prototype of VPD Calculator AI, a vapor pressure deficit calculator for indoor growers who run tents and grow rooms. The headline names the situation in grower words, such as Too humid for flower or Dialed in for veg, a leaf-pointer dial on a pine instrument panel shows leaf VPD against the target zone, and Your move gives the exact humidity, or the tent temperature, that lands you in zone. Includes a guided setup, a tappable VPD map, before and after comparisons, a weekly history with time in zone, a daily light tool, an opt-in lights-off view, real web haptics on every tap, and a Pro paywall preview that never charges.">
 <meta name="description" content="VPD Calculator AI: see if your tent is too humid or too dry for your plants' stage, and get the exact humidity that fixes it.">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <style>
 /* Hallmark · shape: app screen · genre: atmospheric · theme: brand · redesign: full
  * paper: oklch(97.2% 0.011 101) · accent: oklch(90.8% 0.122 125) · display: system (SF Pro Display) · body: system (SF Pro Text)
- * nav: kept (top bar, dock, four tabs) · signature: the leaf-pointer dial on a pine instrument panel · states: example, what-if, measured, entering, in zone, too humid, too dry, out of reach, lights-off
- * axes: ivory/system/citrus · posture: committed (pine field), citrus signal · contrast: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: H, the dial carried the screen alone; added the move well with one primary and a second, temperature lever */
-:root{
-color-scheme:light dark;
+ * nav: kept (top bar, dock, four tabs) · signature: the leaf-pointer dial on a white instrument card · states: example, what-if, measured, entering, in zone, too humid, too dry, out of reach, lights-off
+ * axes: ivory/system/citrus · posture: light, pine ink and pine primary, citrus signal · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, motion only marked state changes; added staggered entrances, a zone-arc settle and a haptic paired to each state change */:root{
+color-scheme:light;
 --space-3xs:2px;--space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:96px;--space-4xl:144px;
---text-xs:.8125rem;--text-sm:.9375rem;--text-md:1rem;--text-lg:1.1875rem;--text-xl:1.4375rem;--text-2xl:1.75rem;--text-3xl:2.125rem;--text-4xl:2.625rem;
+--text-xs:.8125rem;--text-sm:.9375rem;--text-md:1rem;--text-lg:1.1875rem;--text-xl:1.4375rem;--text-2xl:1.75rem;--text-3xl:2.125rem;--text-4xl:2.625rem;--text-5xl:3.5rem;
 --w-regular:400;--w-semi:600;--w-bold:700;
 --lh-tight:1.1;--lh-snug:1.3;--lh-body:1.45;--tracking-display:-0.02em;
 --font-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -36,7 +35,7 @@ color-scheme:light dark;
 --color-field-rule:oklch(43% 0.045 176);--color-field-rule-strong:oklch(61% 0.04 165);
 --color-on-field:oklch(97% 0.012 101);--color-on-field-muted:oklch(83% 0.035 160);
 /* citrus: the one signal */
---color-accent:oklch(90.8% 0.122 125);--color-on-accent:oklch(32.4% 0.05 179);--color-accent-text:oklch(45% 0.11 135);
+--color-accent:oklch(90.8% 0.122 125);--color-on-accent:oklch(32.4% 0.05 179);--color-accent-ink:var(--color-on-accent);--color-accent-text:oklch(45% 0.11 135);
 --color-primary:var(--color-field);--color-on-primary:var(--color-on-field);
 --color-focus:oklch(32.4% 0.05 179);
 --color-hl:oklch(95% 0.06 125);
@@ -45,33 +44,16 @@ color-scheme:light dark;
 --color-knob:oklch(99% 0.006 100);
 --color-scrim:oklch(18% 0.03 178 / .55);
 --shadow:0 1px 2px oklch(25% 0.04 178 / .1),0 12px 32px -16px oklch(25% 0.04 178 / .35);
-/* dial, always drawn on the field */
---dial-track:oklch(50% 0.045 174);--dial-tick:oklch(60% 0.04 168);--dial-tick-major:oklch(83% 0.03 160);--dial-base:oklch(97% 0.012 101);
+--shadow-card:0 1px 2px oklch(25% 0.04 178 / .06),0 10px 28px -14px oklch(25% 0.04 178 / .22);
+/* dial, drawn on the white instrument card */
+--dial-track:oklch(92% 0.014 118);--dial-tick:oklch(80% 0.02 140);--dial-tick-major:oklch(50% 0.03 168);--dial-base:oklch(25% 0.04 178);
+--dial-zone:oklch(90% 0.1 126);--dial-zone-on:oklch(85% 0.15 128);--dial-seg:oklch(32.4% 0.05 179);
 /* VPD map: too humid, in zone, too dry */
 --map-h3:oklch(50% 0.06 215);--map-h2:oklch(62% 0.06 208);--map-h1:oklch(74% 0.05 200);
 --map-z1:oklch(80% 0.1 130);--map-z2:oklch(86% 0.115 127);--map-z3:oklch(92% 0.12 124);
 --map-d1:oklch(85% 0.08 82);--map-d2:oklch(77% 0.11 68);--map-d3:oklch(67% 0.13 52);
---map-dew:oklch(40% 0.06 235);--map-na:oklch(30% 0.03 178);
+--map-dew:oklch(40% 0.06 235);--map-na:oklch(90% 0.01 120);
 }
-@media (prefers-color-scheme:dark){:root{
---color-paper:oklch(17% 0.022 176);--color-paper-2:oklch(21% 0.026 176);--color-paper-3:oklch(25% 0.03 176);--color-surface:oklch(21% 0.026 176);
---color-ink:oklch(94% 0.015 110);--color-ink-2:oklch(84% 0.02 140);--color-muted:oklch(74% 0.03 150);
---color-rule:oklch(29% 0.03 176);--color-rule-strong:oklch(50% 0.03 170);
---color-field:oklch(23% 0.035 177);--color-field-2:oklch(28% 0.04 177);--color-field-3:oklch(32% 0.04 177);
---color-field-rule:oklch(35% 0.04 176);--color-field-rule-strong:oklch(55% 0.035 168);
---color-on-field:oklch(95% 0.013 105);--color-on-field-muted:oklch(78% 0.03 155);
---color-accent:oklch(89% 0.105 125);--color-on-accent:oklch(26% 0.045 178);--color-accent-text:oklch(87% 0.1 125);
---color-primary:var(--color-accent);--color-on-primary:var(--color-on-accent);
---color-focus:oklch(89% 0.105 125);--color-hl:oklch(30% 0.05 135);
---color-warn:oklch(84% 0.1 75);--color-warn-bg:oklch(28% 0.04 70);
---color-warn-field:oklch(84% 0.1 75);--color-warn-bg-field:oklch(30% 0.045 70);
---color-knob:oklch(94% 0.015 110);--color-scrim:oklch(8% 0.01 176 / .7);--shadow:none;
---dial-track:oklch(38% 0.04 175);--dial-tick:oklch(50% 0.035 170);--dial-tick-major:oklch(78% 0.03 158);--dial-base:oklch(95% 0.013 105);
---map-h3:oklch(42% 0.06 215);--map-h2:oklch(52% 0.06 208);--map-h1:oklch(63% 0.05 200);
---map-z1:oklch(70% 0.09 130);--map-z2:oklch(78% 0.1 127);--map-z3:oklch(86% 0.105 124);
---map-d1:oklch(76% 0.07 82);--map-d2:oklch(68% 0.1 68);--map-d3:oklch(58% 0.12 52);
---map-dew:oklch(34% 0.06 235);--map-na:oklch(27% 0.03 178);
-}}
 /* lights-off view: dim green on near-black for checking the tent in the dark */
 :root[data-theme=night]{color-scheme:dark;
 --color-paper:oklch(10% 0.01 150);--color-paper-2:oklch(13% 0.015 150);--color-paper-3:oklch(16% 0.02 150);--color-surface:oklch(12.5% 0.014 150);
@@ -85,31 +67,26 @@ color-scheme:light dark;
 --color-focus:oklch(66% 0.14 145);--color-hl:oklch(18% 0.04 145);
 --color-warn:oklch(62% 0.09 85);--color-warn-bg:oklch(16% 0.03 85);
 --color-warn-field:oklch(62% 0.09 85);--color-warn-bg-field:oklch(16% 0.03 85);
---color-knob:oklch(56% 0.1 145);--color-scrim:oklch(4% 0.005 150 / .75);--shadow:none;
+--color-knob:oklch(56% 0.1 145);--color-scrim:oklch(4% 0.005 150 / .75);--shadow:none;--shadow-card:none;
+--dial-zone:oklch(30% 0.06 145);--dial-zone-on:oklch(40% 0.09 145);--dial-seg:oklch(70% 0.13 145);
 --dial-track:oklch(26% 0.04 145);--dial-tick:oklch(36% 0.06 145);--dial-tick-major:oklch(56% 0.1 145);--dial-base:oklch(70% 0.13 145);
 --map-h3:oklch(18% 0.03 190);--map-h2:oklch(23% 0.04 185);--map-h1:oklch(29% 0.05 175);
 --map-z1:oklch(46% 0.1 145);--map-z2:oklch(55% 0.12 145);--map-z3:oklch(64% 0.14 145);
 --map-d1:oklch(34% 0.06 100);--map-d2:oklch(29% 0.05 90);--map-d3:oklch(24% 0.04 80);
 --map-dew:oklch(15% 0.03 200);--map-na:oklch(14% 0.02 150);
 }
-/* field surfaces re-scope the same tokens, so every control inside them just works */
-.dc,.sample,.ba,.rc.dk2,.ob,.sheet.pw{
---color-paper:var(--color-field);--color-paper-2:var(--color-field-2);--color-paper-3:var(--color-field-3);--color-surface:var(--color-field-3);
---color-ink:var(--color-on-field);--color-ink-2:var(--color-on-field);--color-muted:var(--color-on-field-muted);
---color-rule:var(--color-field-rule);--color-rule-strong:var(--color-field-rule-strong);
---color-primary:var(--color-accent);--color-on-primary:var(--color-on-accent);--color-accent-text:var(--color-accent);
---color-focus:var(--color-accent);--color-hl:var(--color-field-3);
---color-warn:var(--color-warn-field);--color-warn-bg:var(--color-warn-bg-field);
-background:var(--color-paper);color:var(--color-ink)}
-
+/* cards: white instrument surfaces on the ivory page */
+.dc,.sample,.ba,.fix{background:var(--color-surface);border:var(--rule-hair) solid var(--color-rule);box-shadow:var(--shadow-card)}
+.ob,.sheet.pw{background:var(--color-paper);color:var(--color-ink)}
 /* base */
 @supports (font:-apple-system-body){html{font:-apple-system-body}}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{overflow-x:clip}
+html{caret-color:var(--color-ink);scrollbar-color:var(--color-rule-strong) var(--color-paper)}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--space-2xl)}
 body{margin:0;min-height:100vh;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-md);line-height:var(--lh-body);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-::selection{background:var(--color-accent);color:var(--color-on-accent)}
+::selection{background:var(--color-accent);color:var(--color-accent-ink)}
 :focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 h1:focus,h2:focus,#view:focus{outline:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -130,15 +107,15 @@ p{margin:var(--space-xs) 0;text-wrap:pretty}
 .pill{font-size:var(--text-xs);font-weight:var(--w-semi);line-height:1.2;border-radius:var(--radius-pill);padding:var(--space-3xs) var(--space-xs);border:var(--rule-hair) solid var(--color-rule-strong);white-space:nowrap;color:var(--color-ink-2)}
 .pill.ex{border-style:dashed}
 .pill.me{background:var(--color-field);border-color:var(--color-field);color:var(--color-on-field)}
-.pill.wi{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
+.pill.wi{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink)}
 .tb{width:var(--hit);height:var(--hit);padding:0;display:grid;place-items:center;border:0;background:none;border-radius:var(--radius-pill);color:var(--color-muted)}
 .tb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tb[aria-pressed=true]{color:var(--color-ink);background:var(--color-paper-2)}
 .tb[aria-pressed=true] svg{fill:currentColor}
 
 /* buttons */
-button{font:inherit;font-size:var(--text-sm);font-weight:var(--w-semi);line-height:var(--lh-snug);color:inherit;background:var(--color-surface);border:var(--rule-hair) solid var(--color-rule-strong);border-radius:var(--radius-sm);min-height:var(--hit);padding:var(--space-xs) var(--space-md);cursor:pointer;touch-action:manipulation;text-align:center;transition:background-color var(--dur-micro) var(--ease-out),color var(--dur-micro) var(--ease-out),border-color var(--dur-micro) var(--ease-out),transform var(--dur-micro) var(--ease-out)}
-button:active:not(:disabled){transform:scale(.98)}
+button{font:inherit;font-size:var(--text-sm);font-weight:var(--w-semi);line-height:var(--lh-snug);color:inherit;background:var(--color-surface);border:var(--rule-hair) solid var(--color-rule-strong);border-radius:var(--radius-sm);min-height:var(--hit);padding:var(--space-xs) var(--space-md);cursor:pointer;touch-action:manipulation;text-align:center;transition:background-color var(--dur-micro) var(--ease-out),color var(--dur-micro) var(--ease-out),border-color var(--dur-micro) var(--ease-out),opacity var(--dur-short) var(--ease-out),transform var(--dur-short) var(--ease-out)}
+button:active:not(:disabled){transform:scale(.97);transition-duration:var(--dur-micro)}
 button:disabled{opacity:.45;cursor:not-allowed}
 @media (hover:hover){button:hover:not(:disabled){background:var(--color-paper-3)}.tabs button:hover:not(:disabled),[role=switch]:hover:not(:disabled),.tb:hover:not(:disabled),.obs:hover:not(:disabled){background:none}.tb[aria-pressed=true]:hover:not(:disabled){background:var(--color-paper-2)}}
 .pri,.pri:hover:not(:disabled){background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary)}
@@ -148,7 +125,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .wide{width:100%}
 .paths{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin:var(--space-sm) 0 var(--space-md)}
 .paths button{flex:1 1 auto;border-radius:var(--radius-pill)}
-.paths button[aria-pressed=true],.tg button[aria-pressed=true]{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--color-accent)}
+.paths button[aria-pressed=true],.tg button[aria-pressed=true]{background:var(--color-accent);color:var(--color-accent-ink);border-color:var(--color-accent)}
 .last{margin:var(--space-xs) 0 var(--space-md)}.last .lv{font-weight:var(--w-semi);margin:var(--space-3xs) 0 0}
 .tag{display:inline-block;font-size:var(--text-xs);font-weight:var(--w-semi);border-radius:var(--radius-pill);padding:0 var(--space-xs);border:var(--rule-hair) solid currentColor;white-space:nowrap}.tag.ex{border-style:dashed}
 
@@ -161,42 +138,43 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .stg svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .zs{display:inline-flex;align-items:center;gap:var(--space-2xs);border-radius:var(--radius-pill);padding:var(--space-2xs) var(--space-sm);font-size:var(--text-xs);font-weight:var(--w-bold);line-height:1.2;white-space:nowrap}
 .zs svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.zs.in{background:var(--color-accent);color:var(--color-on-accent)}
+.zs.in{background:var(--color-accent);color:var(--color-accent-ink)}
 .zs.out{background:var(--color-warn-bg);color:var(--color-warn)}
 .zs:empty{display:none}
 .dial{display:block;width:min(100%,264px);height:auto;margin:var(--space-xs) auto 0;overflow:visible}
-.dial text,.art text{font-family:var(--font-display);text-anchor:middle;fill:var(--color-on-field-muted)}
+.dial text,.art text{font-family:var(--font-display);text-anchor:middle;fill:var(--color-muted)}
 .d-trk{stroke:var(--dial-track)}
-.d-zone{stroke:var(--color-accent);stroke-opacity:.3;transition:stroke-opacity var(--dur-short) var(--ease-out),stroke-dasharray var(--dur-short) var(--ease-out),stroke-dashoffset var(--dur-short) var(--ease-out)}
-.inz .d-zone{stroke-opacity:.62}
-.d-seg{stroke:var(--color-accent)}
+.d-zone{stroke:var(--dial-zone);transition:stroke var(--dur-long) var(--ease-out),stroke-dasharray var(--dur-short) var(--ease-out),stroke-dashoffset var(--dur-short) var(--ease-out)}
+.inz .d-zone{stroke:var(--dial-zone-on)}
+.d-seg{stroke:var(--dial-seg)}
 .d-tk{stroke:var(--dial-tick)}.d-tkM{stroke:var(--dial-tick-major)}
 .d-n{font-size:13px}
 .d-base{stroke:var(--dial-base)}
-.d-am circle{fill:var(--color-field);stroke:var(--color-accent)}.d-am text{fill:var(--color-accent);font-size:12px;font-weight:var(--w-semi)}
-.d-leaf{fill:var(--color-accent);stroke:var(--color-field)}.d-vein{stroke:var(--color-field)}
-.dial .lbl{fill:var(--color-on-field);font-size:14px;font-weight:var(--w-semi)}
-.dial .val{fill:var(--color-on-field);font-size:52px;font-weight:var(--w-bold);letter-spacing:-.03em;transition:fill var(--dur-short) var(--ease-out)}
-.dial.inz .val{fill:var(--color-accent)}
+.d-am circle{fill:var(--color-surface);stroke:var(--color-ink)}.d-am text{fill:var(--color-ink);font-size:12px;font-weight:var(--w-semi)}
+.d-leaf{fill:var(--color-accent);stroke:var(--color-ink)}.d-vein{stroke:var(--color-ink)}
+.dial .lbl{fill:var(--color-ink-2);font-size:14px;font-weight:var(--w-semi)}
+.dial .val{fill:var(--color-ink);font-size:52px;font-weight:var(--w-bold);letter-spacing:-.03em;transition:fill var(--dur-short) var(--ease-out)}
+.dial.inz .val{fill:var(--color-accent-text)}
 .dial .unit{font-size:14px}.dial .bas{font-size:13px}
-.dial .dlt{fill:var(--color-accent);font-size:15px;font-weight:var(--w-semi)}.dial .dlt.same{fill:var(--color-on-field-muted);font-weight:var(--w-regular)}
-.rot{transform-box:view-box;transform-origin:120px 118px;transition:transform var(--dur-short) var(--ease-out)}
+.dial .dlt{fill:var(--color-accent-text);font-size:15px;font-weight:var(--w-semi)}.dial .dlt.same{fill:var(--color-muted);font-weight:var(--w-regular)}
+.zset{animation:zset var(--dur-long) var(--ease-out)}
+@keyframes zset{40%{stroke-width:26px}}.rot{transform-box:view-box;transform-origin:120px 118px;transition:transform var(--dur-short) var(--ease-out)}
 .seg{transition:stroke-dasharray var(--dur-short) var(--ease-out),stroke-dashoffset var(--dur-short) var(--ease-out)}
 .noanim .rot,.noanim .seg{transition:none!important}
 .arow{display:flex;align-items:center;gap:var(--space-xs);flex-wrap:wrap;margin-top:var(--space-xs)}
 .airline{font-size:var(--text-sm);color:var(--color-muted);margin:var(--space-xs) 0 0}.airline:empty{display:none}
 .arow .airline{flex:1 1 10rem;margin:0}
-.airline.hl{color:var(--color-accent);font-weight:var(--w-semi)}
+.airline.hl{color:var(--color-accent-text);font-weight:var(--w-semi)}
 .tg{display:flex;gap:var(--space-xs);flex-wrap:wrap}
 .tg button{background:transparent;border-color:var(--color-rule-strong);border-radius:var(--radius-pill);padding-inline:var(--space-md)}
 .why{display:flex;gap:var(--space-xs);align-items:flex-start;width:100%;text-align:left;margin-top:var(--space-sm);background:var(--color-paper-2);border:0;font-weight:var(--w-regular);border-radius:var(--radius-md);padding:var(--space-sm);font-size:var(--text-sm);color:var(--color-ink)}
-.why svg{flex:none;width:18px;height:18px;margin-top:var(--space-3xs);fill:none;stroke:var(--color-accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.why svg{flex:none;width:18px;height:18px;margin-top:var(--space-3xs);fill:none;stroke:var(--color-accent-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .warn,.banner{display:flex;gap:var(--space-xs);align-items:flex-start;border-radius:var(--radius-sm);padding:var(--space-sm);font-size:var(--text-sm);margin:var(--space-sm) 0 0;background:var(--color-warn-bg);color:var(--color-warn)}
 .warn .ic,.banner .ic{width:16px;height:16px;margin-top:var(--space-3xs)}
 .banner.ex{display:block;background:none;color:inherit;border:var(--rule-hair) dashed var(--color-rule-strong)}
 
 /* the move */
-.fix{margin-top:var(--space-sm);padding:var(--space-md);border-radius:var(--radius-lg);background:var(--color-paper-2)}
+.fix{margin-top:var(--space-sm);padding:var(--space-md);border-radius:var(--radius-lg)}
 .fxh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-2xs) var(--space-xs);flex-wrap:wrap}
 .fxh h2{margin:0;font-size:var(--text-md)}
 .fxh span{color:var(--color-muted);font-size:var(--text-sm)}
@@ -233,7 +211,7 @@ input[type=range]:disabled{opacity:.45;cursor:not-allowed}
 .segc{display:inline-flex;flex-wrap:wrap;gap:var(--space-3xs);padding:var(--space-3xs);border-radius:var(--radius-sm);background:var(--color-paper-2);border:var(--rule-hair) solid var(--color-rule)}
 .segc button{flex:1 1 auto;border:0;background:none;min-height:40px;border-radius:var(--radius-xs);padding:var(--space-xs) var(--space-sm)}
 .segc button[aria-pressed=true]{background:var(--color-surface);color:var(--color-ink);box-shadow:0 0 0 var(--rule-hair) var(--color-rule-strong)}
-.ob .segc button[aria-pressed=true]{background:var(--color-accent);color:var(--color-on-accent);box-shadow:none}
+
 .segc.wide,.segc.full{display:flex}.segc.wide{margin:var(--space-sm) 0}.segc.full{margin-top:var(--space-xs)}
 .ef{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-xs) var(--space-sm);padding:var(--space-sm) 0;border-bottom:var(--rule-hair) solid var(--color-rule)}
 .ef label{flex:1 1 auto;font-weight:var(--w-semi)}.ef .err{flex-basis:100%}
@@ -248,9 +226,9 @@ textarea{width:100%;font:inherit;font-size:var(--text-sm);border:var(--rule-hair
 .dock>div{max-width:var(--col);margin:auto;padding:var(--space-xs) var(--space-md);display:flex;gap:var(--space-xs)}
 .dock button{flex:1 1 0;padding-inline:var(--space-xs)}
 .dock .hold{flex:1.6 1 0;background:var(--color-paper-2);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
-.dock .hold[data-on],.dock .hold[data-on]:hover{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--color-accent)}
+.dock .hold[data-on],.dock .hold[data-on]:hover{background:var(--color-accent);color:var(--color-accent-ink);border-color:var(--color-accent)}
 .save{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-xs)}
-.save.done,.save.done:hover{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--color-accent)}
+.save.done,.save.done:hover{background:var(--color-accent);color:var(--color-accent-ink);border-color:var(--color-accent)}
 .ck{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .save.done .ck path{stroke-dasharray:1;stroke-dashoffset:1;animation:ck var(--dur-long) var(--ease-out) forwards}
 @keyframes ck{to{stroke-dashoffset:0}}
@@ -272,7 +250,7 @@ textarea{width:100%;font:inherit;font-size:var(--text-sm);border:var(--rule-hair
 .ich{font-size:var(--text-sm);color:var(--color-accent-text);text-decoration:underline;text-underline-offset:.2em;margin-top:var(--space-2xs)}
 .chips{display:flex;flex-wrap:wrap;gap:var(--space-xs);padding:var(--space-2xs) var(--space-sm) var(--space-sm)}
 .chip{border-radius:var(--radius-pill);padding:var(--space-2xs) var(--space-sm);font-size:var(--text-sm);display:inline-flex;align-items:center;gap:var(--space-xs);min-height:36px}
-button.chip,button.chip:hover{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--color-accent);min-height:var(--hit)}
+button.chip,button.chip:hover{background:var(--color-accent);color:var(--color-accent-ink);border-color:var(--color-accent);min-height:var(--hit)}
 button.chip[aria-pressed=true]{outline:2px solid var(--color-ink);outline-offset:2px}
 span.chip{border:var(--rule-hair) solid var(--color-rule);color:var(--color-muted)}
 .idt{border-top:var(--rule-hair) solid var(--color-rule);padding:var(--space-sm)}
@@ -283,9 +261,9 @@ span.chip{border:var(--rule-hair) solid var(--color-rule);color:var(--color-mute
 .chart svg{display:block;overflow:visible}
 .chart .ln{stroke:var(--color-ink);stroke-width:2;fill:none}
 .chart .pt{fill:var(--color-ink)}.chart .pa{fill:var(--color-paper);stroke:var(--color-ink);stroke-width:2}
-.sample .chart .ln,.rc .chart .ln{stroke:var(--color-accent)}.sample .chart .pt,.rc .chart .pt{fill:var(--color-accent)}.sample .chart .pa,.rc .chart .pa{stroke:var(--color-accent)}
+
 .chart .tx{fill:var(--color-ink);font:var(--w-semi) 15px var(--font-body);text-anchor:middle}
-.sample .chart .tx{fill:var(--color-accent)}
+
 .chart .tl{fill:var(--color-muted);font:500 13px var(--font-body);text-anchor:middle}
 .chart .gr{stroke:var(--color-rule-strong);stroke-opacity:.5;stroke-width:1}
 .chart .gap{stroke:var(--color-rule-strong);stroke-dasharray:3 4;stroke-width:1.2}
@@ -304,20 +282,20 @@ table{border-collapse:collapse;width:100%}
 .ba th,.ba td{text-align:right;padding:var(--space-xs) var(--space-2xs);border-bottom:var(--rule-hair) solid var(--color-rule);font-size:var(--text-sm);font-weight:var(--w-regular)}
 .ba th:first-child{text-align:left}
 .ba thead th{font-size:var(--text-xs);color:var(--color-muted);font-weight:var(--w-semi)}
-.ba tbody tr.on th,.ba tbody tr.on td{color:var(--color-accent);font-weight:var(--w-bold)}
+.ba tbody tr.on th,.ba tbody tr.on td{color:var(--color-accent-text);font-weight:var(--w-bold)}
 @container (max-width:15.5em){.ba thead{display:none}.ba tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3xs) var(--space-xs);padding:var(--space-xs) 0;border-bottom:var(--rule-hair) solid var(--color-rule)}.ba tbody th,.ba tbody td{border:0;padding:0;text-align:left}.ba tbody th{grid-column:1/-1}.ba tbody td::before{content:attr(data-l);display:block;font-size:var(--text-xs);color:var(--color-muted);font-weight:var(--w-semi)}}
 @container (max-width:11.5em){.ba tbody tr{grid-template-columns:minmax(0,1fr)}.ba tbody td{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-xs);flex-wrap:wrap}.ba tbody td::before{display:inline}}
 .attr{display:flex;align-items:center;gap:var(--space-xs);margin-top:var(--space-sm);font-size:var(--text-xs);color:var(--color-muted)}
 .attr svg{width:18px;height:18px}
 .sample{border-radius:var(--radius-lg);padding:var(--space-md);margin-top:var(--space-xs);scroll-margin-top:var(--space-2xl)}
-.sample .tag,.rc.dk2 .tag{color:var(--color-accent)}
-.big{display:flex;align-items:baseline;gap:var(--space-xs);flex-wrap:wrap;margin:var(--space-2xs) 0}.big b{font-family:var(--font-display);font-size:var(--text-2xl);color:var(--color-accent);letter-spacing:var(--tracking-display)}
+
+.big{display:flex;align-items:baseline;gap:var(--space-xs);flex-wrap:wrap;margin:var(--space-2xs) 0}.big b{font-family:var(--font-display);font-size:var(--text-2xl);color:var(--color-accent-text);letter-spacing:var(--tracking-display)}
 .cite{min-height:28px;padding:0 var(--space-xs);border-radius:var(--radius-xs);font-size:var(--text-xs);background:transparent;border:var(--rule-hair) solid currentColor;color:var(--color-accent-text);vertical-align:2px;margin:0 var(--space-3xs)}
 .facts{list-style:none;padding:0;margin:var(--space-xs) 0;font-size:var(--text-sm);color:var(--color-muted)}
 .facts li{padding:var(--space-2xs) var(--space-xs);border-radius:var(--radius-xs)}.facts li.hl{background:var(--color-paper-2);color:var(--color-ink)}
 .facts b{color:var(--color-accent-text);margin-right:var(--space-xs)}
-.pair,.aib,.card2,.grp,.wk,.rc{border:var(--rule-hair) solid var(--color-rule);border-radius:var(--radius-lg);padding:var(--space-md);margin-top:var(--space-sm);background:var(--color-surface)}
-.rc.dk2{border:0;scroll-margin-top:var(--space-2xl)}
+.pair,.aib,.card2,.grp,.wk,.rc{border:var(--rule-hair) solid var(--color-rule);border-radius:var(--radius-lg);padding:var(--space-md);margin-top:var(--space-sm);background:var(--color-surface);color:var(--color-ink)}
+.rc.dk2{box-shadow:var(--shadow-card);scroll-margin-top:var(--space-2xl)}
 .pd{font-size:var(--text-sm)}
 .aib h3{margin-top:0}
 .sk{display:block;height:12px;border-radius:var(--radius-xs);background:var(--color-paper-2);margin:var(--space-xs) 0}.sk.s2{width:70%}
@@ -369,15 +347,15 @@ details{margin-top:var(--space-xs)}summary{cursor:pointer;min-height:var(--hit);
 
 /* tools */
 .lt .ltl{margin:var(--space-2xs) 0 0;color:var(--color-muted);font-size:var(--text-sm)}
-.ltv{margin:0 0 var(--space-2xs);display:flex;align-items:baseline;gap:var(--space-xs);flex-wrap:wrap}.ltv b{font-family:var(--font-display);font-size:3.25rem;color:var(--color-accent);letter-spacing:-.03em;line-height:1.05}.ltv span{color:var(--color-muted)}
+.ltv{margin:0 0 var(--space-2xs);display:flex;align-items:baseline;gap:var(--space-xs);flex-wrap:wrap}.ltv b{font-family:var(--font-display);font-size:var(--text-5xl);color:var(--color-accent-text);letter-spacing:-.03em;line-height:1.05}.ltv span{color:var(--color-muted)}
 .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-xs);border-top:var(--rule-hair) solid var(--color-rule);padding-top:var(--space-sm);margin-top:var(--space-2xs)}
 .st div{display:flex;flex-direction:column}.st span{font-size:var(--text-xs);color:var(--color-muted)}
 .st b{font-size:var(--text-xl);font-weight:var(--w-semi);line-height:1.2}
-.dl{display:flex;align-items:center;gap:var(--space-2xs);color:var(--color-accent)}.dl .ic{width:13px;height:13px}
+.dl{display:flex;align-items:center;gap:var(--space-2xs);color:var(--color-accent-text)}.dl .ic{width:13px;height:13px}
 .hb{margin-top:var(--space-sm);display:grid;gap:var(--space-xs)}
 .hbr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.5em;gap:var(--space-xs);align-items:center;font-size:var(--text-sm);color:var(--color-muted)}
 .hbr .tr{height:10px;border-radius:var(--radius-xs);background:var(--color-paper-2);position:relative;overflow:hidden}
-.hbr .tr i{position:absolute;inset:0;border-radius:var(--radius-xs);background:var(--color-accent);transform-origin:0 50%;transform:scaleX(var(--f,0));transition:transform var(--dur-short) var(--ease-out)}
+.hbr .tr i{position:absolute;inset:0;border-radius:var(--radius-xs);background:var(--color-accent-text);transform-origin:0 50%;transform:scaleX(var(--f,0));transition:transform var(--dur-short) var(--ease-out)}
 .hbr .tr i.o{background:var(--color-muted)}
 .hbr b{color:var(--color-ink);text-align:right}
 .rev{margin-top:var(--space-sm)}
@@ -393,7 +371,7 @@ details{margin-top:var(--space-xs)}summary{cursor:pointer;min-height:var(--hit);
 .cell.dew{fill:var(--map-dew)}.cell.na{fill:var(--map-na)}
 .mk-l{stroke:var(--dial-base);stroke-width:1.6;stroke-dasharray:3 3}
 .mk-b{fill:none;stroke:var(--dial-base);stroke-width:2.2}
-.mk-n{fill:var(--color-accent);stroke:var(--color-field);stroke-width:2}
+.mk-n{fill:var(--color-accent);stroke:var(--color-ink);stroke-width:2}
 .lg{display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-md);font-size:var(--text-xs);color:var(--color-muted);margin-top:var(--space-xs)}
 .lg span{display:inline-flex;align-items:center;gap:var(--space-xs)}.lg i{width:12px;height:12px;border-radius:4px;display:inline-block}
 .lg .lo{background:var(--map-h2)}.lg .in{background:var(--map-z2)}.lg .hi{background:var(--map-d2)}
@@ -430,7 +408,8 @@ fieldset input{width:20px;height:20px;accent-color:var(--color-primary)}
 .obt{display:flex;align-items:center;gap:var(--space-sm);min-height:var(--hit)}
 .obk{width:var(--hit);height:var(--hit);padding:0;border-radius:50%;background:var(--color-paper-2);border:0;display:grid;place-items:center}
 .obk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.obp{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-2xs)}.obp i{height:4px;border-radius:var(--radius-pill);background:var(--color-rule)}.obp i.on{background:var(--color-accent)}
+.obp{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:var(--space-2xs)}.obp i{height:4px;border-radius:var(--radius-pill);background:var(--color-rule);transform-origin:0 50%}.obp i.on{background:var(--color-primary)}.obp i.now{animation:grow var(--dur-long) var(--ease-out)}
+@keyframes grow{from{transform:scaleX(0)}}
 .obs,.obs:hover{background:none;border:0;color:var(--color-muted);padding:var(--space-xs) var(--space-2xs)}
 .obm{flex:1;display:flex;flex-direction:column}
 .obm h1{font-size:var(--text-3xl);margin:var(--space-md) 0 var(--space-xs)}
@@ -442,9 +421,9 @@ fieldset input{width:20px;height:20px;accent-color:var(--color-primary)}
 .brand svg{width:24px;height:24px}
 .art{display:block;width:min(76%,280px);height:auto;margin:var(--space-lg) auto 0;overflow:visible}
 .obm>.art{width:min(56%,210px);margin-top:var(--space-2xs)}
-.art .art-v{fill:var(--color-on-field);font-size:50px;font-weight:var(--w-bold);letter-spacing:-.03em;transition:fill var(--dur-short) var(--ease-out)}
-.art.inz .art-v{fill:var(--color-accent)}
-.art .art-l{fill:var(--color-on-field);font-size:14px;font-weight:var(--w-semi)}.art .art-u{font-size:14px}
+.art .art-v{fill:var(--color-ink);font-size:50px;font-weight:var(--w-bold);letter-spacing:-.03em;transition:fill var(--dur-short) var(--ease-out)}
+.art.inz .art-v{fill:var(--color-accent-text)}
+.art .art-l{fill:var(--color-ink-2);font-size:14px;font-weight:var(--w-semi)}.art .art-u{font-size:14px}
 .art .art-lp{transition:transform var(--dur-sweep) var(--ease-out)}
 .art .seg{transition-duration:var(--dur-sweep)}
 .art.live .art-lp,.art.live .seg{transition-duration:var(--dur-short)}
@@ -453,17 +432,17 @@ fieldset input{width:20px;height:20px;accent-color:var(--color-primary)}
 .obf{position:sticky;bottom:0;padding-top:var(--space-sm);margin-top:auto;background:var(--color-paper)}
 .cta{width:100%;min-height:56px;border-radius:var(--radius-md);font-size:var(--text-lg);font-weight:var(--w-bold)}
 .trust{text-align:center;font-size:var(--text-sm);color:var(--color-muted);margin:var(--space-sm) 0 0}
-.oc{display:flex;align-items:center;gap:var(--space-md);width:100%;text-align:left;background:var(--color-paper-2);border-color:var(--color-rule);border-radius:var(--radius-md);padding:var(--space-md);margin:0 0 var(--space-xs)}
-.oc[aria-checked=true],.oc[aria-checked=true]:hover{border-color:var(--color-accent);box-shadow:inset 0 0 0 var(--rule-hair) var(--color-accent);background:var(--color-paper-3)}
+.oc{display:flex;align-items:center;gap:var(--space-md);width:100%;text-align:left;background:var(--color-surface);border-color:var(--color-rule);border-radius:var(--radius-md);padding:var(--space-md);margin:0 0 var(--space-xs)}
+.oc[aria-checked=true],.oc[aria-checked=true]:hover{border-color:var(--color-ink);box-shadow:inset 0 0 0 var(--rule-hair) var(--color-ink);background:var(--color-hl)}
 .ocm{flex:1;display:flex;flex-direction:column;gap:var(--space-3xs)}.oc b{font-size:var(--text-md)}.ocm span{font-weight:var(--w-regular);color:var(--color-muted);font-size:var(--text-sm)}
-.ocx{display:flex;flex-direction:column;align-items:flex-end;gap:var(--space-xs);font-size:var(--text-xs);font-weight:var(--w-bold);color:var(--color-accent)}
+.ocx{display:flex;flex-direction:column;align-items:flex-end;gap:var(--space-xs);font-size:var(--text-xs);font-weight:var(--w-bold);color:var(--color-accent-text)}
 .oci{flex:none;width:24px;height:24px;display:grid;place-items:center}
-.oci svg{width:24px;height:24px;fill:none;stroke:var(--color-accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.oci svg{width:24px;height:24px;fill:none;stroke:var(--color-accent-text);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-xs)}.ogrid .oc{flex-direction:column;align-items:flex-start;margin:0;gap:var(--space-sm)}
 .oq{font-weight:var(--w-bold);margin:var(--space-lg) 0 var(--space-sm)}
 .ob input[type=range]{height:36px}
 .obr{display:grid;gap:var(--space-xs);margin:var(--space-xs) 0}
-.obr .row{background:var(--color-paper-2);border-radius:var(--radius-md);padding:var(--space-xs) var(--space-md) var(--space-2xs)}
+.obr .row{background:var(--color-surface);border:var(--rule-hair) solid var(--color-rule);border-radius:var(--radius-md);padding:var(--space-xs) var(--space-md) var(--space-2xs)}
 .obr .rh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-xs)}.obr .rh label{font-weight:var(--w-semi)}
 .obr .rh b{font-family:var(--font-display);font-size:var(--text-xl)}.obr .rh b small{font-size:var(--text-sm);color:var(--color-muted);font-weight:var(--w-semi);margin-left:var(--space-3xs)}
 .obfx{font-weight:var(--w-semi);margin:var(--space-sm) 0}
@@ -475,7 +454,7 @@ fieldset input{width:20px;height:20px;accent-color:var(--color-primary)}
 .how{list-style:none;padding:0;margin:var(--space-xs) 0 var(--space-md);display:grid;gap:var(--space-md)}
 .how li{display:grid;grid-template-columns:24px 1fr;gap:var(--space-sm);align-items:start;color:var(--color-muted)}.how b{color:var(--color-ink);display:block}
 .how i{display:grid;place-items:center;width:24px;height:24px}
-.how svg{width:22px;height:22px;fill:none;stroke:var(--color-accent);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.how svg{width:22px;height:22px;fill:none;stroke:var(--color-accent-text);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
 /* paywall */
 .sheet.pw{max-height:100%;height:100%;border-radius:0;padding:0;display:flex;flex-direction:column;box-shadow:none}
@@ -483,25 +462,26 @@ fieldset input{width:20px;height:20px;accent-color:var(--color-primary)}
 .pwbar{display:flex;align-items:center;justify-content:space-between;min-height:var(--hit)}
 .pwx{width:var(--hit);height:var(--hit);padding:0;border-radius:50%;background:var(--color-paper-2);border:0;display:grid;place-items:center}
 .pwx svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.pwv{font-size:var(--text-xs);font-weight:var(--w-semi);color:var(--color-accent);border:var(--rule-hair) dashed var(--color-accent);border-radius:var(--radius-pill);padding:var(--space-3xs) var(--space-sm)}
+.pwv{font-size:var(--text-xs);font-weight:var(--w-semi);color:var(--color-accent-text);border:var(--rule-hair) dashed var(--color-accent-text);border-radius:var(--radius-pill);padding:var(--space-3xs) var(--space-sm)}
 .pwt .art{width:92px;margin:0 auto}
 .pwh{font-size:var(--text-2xl);margin:var(--space-sm) auto 0;max-width:12em}
 .pws{color:var(--color-muted);max-width:22em;margin:var(--space-xs) auto 0}
+.pwp{display:inline-block;margin:var(--space-sm) 0 0;padding:var(--space-2xs) var(--space-sm);border-radius:var(--radius-pill);background:var(--color-hl);font-size:var(--text-sm);font-weight:var(--w-semi)}
 .pwb{padding:var(--space-md) var(--space-lg) var(--space-2xs);flex:1}
 .ben{list-style:none;padding:0;margin:0;display:grid;gap:var(--space-sm)}
 .ben li{display:grid;grid-template-columns:24px 1fr;gap:var(--space-sm);align-items:start}
 .ben i{display:grid;place-items:center;width:24px;height:24px}
-.ben svg{width:22px;height:22px;fill:none;stroke:var(--color-accent);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ben svg{width:22px;height:22px;fill:none;stroke:var(--color-accent-text);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ben b{display:block}.ben span{color:var(--color-muted);font-size:var(--text-sm)}
 .p2l{display:grid;gap:var(--space-sm);margin:var(--space-lg) 0 var(--space-2xs)}
-.p2{display:flex;align-items:center;gap:var(--space-sm);width:100%;min-height:72px;text-align:left;border-radius:var(--radius-md);padding:var(--space-sm) var(--space-md);position:relative;background:var(--color-paper-2)}
-.p2[aria-checked=true],.p2[aria-checked=true]:hover{border-color:var(--color-accent);box-shadow:inset 0 0 0 var(--rule-hair) var(--color-accent);background:var(--color-paper-3)}
+.p2{display:flex;align-items:center;gap:var(--space-sm);width:100%;min-height:72px;text-align:left;border-radius:var(--radius-md);padding:var(--space-sm) var(--space-md);position:relative;background:var(--color-surface)}
+.p2[aria-checked=true],.p2[aria-checked=true]:hover{border-color:var(--color-ink);box-shadow:inset 0 0 0 var(--rule-hair) var(--color-ink);background:var(--color-hl)}
 .rd{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--color-muted);position:relative}
-.p2[aria-checked=true] .rd{border-color:var(--color-accent);background:var(--color-accent)}
-.p2[aria-checked=true] .rd::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--color-on-accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.p2[aria-checked=true] .rd{border-color:var(--color-primary);background:var(--color-primary);animation:pop var(--dur-short) var(--ease-out)}
+.p2[aria-checked=true] .rd::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--color-on-primary);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .pm{flex:1;display:flex;flex-direction:column}.pm b{font-size:var(--text-md)}.pm span{color:var(--color-muted);font-size:var(--text-sm);font-weight:var(--w-regular)}
 .pp{display:flex;flex-direction:column;align-items:flex-end}.pp b{font-family:var(--font-display);font-size:var(--text-xl);letter-spacing:var(--tracking-display)}.pp span{color:var(--color-muted);font-size:var(--text-xs);font-weight:var(--w-regular)}
-.bdg{position:absolute;top:-11px;right:var(--space-md);background:var(--color-accent);color:var(--color-on-accent);font-size:var(--text-xs);font-weight:var(--w-bold);line-height:1.3;border-radius:var(--radius-pill);padding:var(--space-3xs) var(--space-xs)}
+.bdg{position:absolute;top:-11px;right:var(--space-md);background:var(--color-accent);color:var(--color-accent-ink);font-size:var(--text-xs);font-weight:var(--w-bold);line-height:1.3;border-radius:var(--radius-pill);padding:var(--space-3xs) var(--space-xs)}
 .tline{list-style:none;padding:0;margin:var(--space-lg) 0 var(--space-xs);display:grid;gap:var(--space-sm)}
 .tline li{display:grid;grid-template-columns:32px 1fr;gap:var(--space-sm);position:relative}
 .tline li:not(:last-child)::before{content:"";position:absolute;left:15px;top:36px;bottom:calc(-1 * var(--space-sm));width:2px;background:var(--color-rule)}
@@ -522,6 +502,12 @@ fieldset input{width:20px;height:20px;accent-color:var(--color-primary)}
 .ckb path{stroke-dasharray:1;stroke-dashoffset:1;animation:ck var(--dur-long) var(--ease-out) 150ms forwards}
 .pwd h2{font-size:var(--text-2xl);margin:0 0 var(--space-xs)}.pwd .pwc{margin-top:var(--space-lg)}
 
+/* motion: entrances and state changes only, nothing loops */
+@keyframes pop{from{opacity:0;transform:scale(.86)}}
+.zs,.obchip>*,.tabs button[aria-current=page] svg,.oc[aria-checked=true] .oci svg,.ckb{animation:pop var(--dur-short) var(--ease-out)}
+.pbig{display:flex;align-items:baseline;gap:var(--space-xs);flex-wrap:wrap;margin:var(--space-md) 0 0}
+.pbig b{font-family:var(--font-display);font-size:var(--text-5xl);font-weight:var(--w-bold);letter-spacing:-.03em;line-height:1;color:var(--color-accent-text)}
+.pbig span{color:var(--color-muted)}
 @media (max-width:359px){.obhero h1{font-size:var(--text-3xl)}.obm h1,.pwh{font-size:var(--text-2xl)}.ogrid{grid-template-columns:1fr}.st b{font-size:var(--text-lg)}.dial .val{font-size:46px}.fxb b{font-size:var(--text-3xl)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}button:active:not(:disabled){transform:none}.spin{animation:none}}
 </style>
@@ -562,7 +548,8 @@ function leafVpd(s,l){return okT(s.air)&&okRH(s.rh)&&l!=null&&okT(l)?sat(l)-sat(
 function dli(p,h){return p!=null&&h!=null&&okP(p)&&okH(h)?p*h*.0036:null}
 function hoursFor(t,p){if(!(fin(t)&&t>0))return{err:'target'};if(!(p!=null&&okP(p)&&p>0))return{err:'ppfd'};const h=t/(p*.0036);return{h,ok:h<=24,max:p*24*.0036}}
 function delta(a,b,p){const d=Number((a-b).toFixed(p));return d===0?'Unchanged':(d>0?'+':'')+d.toFixed(p)}
-function eligibleForReview(days,comps,idle,since){return days>=3&&comps>=2&&idle&&since>=120}
+/* review timing: only the native StoreKit or Play prompt, only right after a win, never for a new or stressed grower */
+function eligibleForReview(days,comps,idle,since,win=true,neg=false,yr=0){return days>=3&&comps>=2&&idle&&since>=90&&win&&!neg&&yr<3}
 const C2F=c=>c*9/5+32,F2C=f=>(f-32)*5/9;
 
 /* ---------- formatting ---------- */
@@ -600,11 +587,11 @@ function dIcon(dn){if(dn==null)return'';const p=dn===0?'M1.5 3.5h9v1.8h-9zM1.5 7
 const S={tab:'calculate',sub:'',unitF:false,leafMode:'measured',compareAir:false,peek:false,peekLock:false,hold:false,
  base:{...EX},cand:{...EX},baseKind:'example',baseAt:null,pairIds:null,entry:null,
  rows:[],rooms:[{id:'r1',name:'Room 1'}],room:'r1',histMode:'mine',sroom:'sA',open:'',sampleEdits:{},
- pro:false,elig:'eligible',plat:'ios',offline:false,quota:false,notifDenied:false,storageOff:false,
+ pro:false,elig:'eligible',plat:'ios',offline:false,quota:false,notifDenied:false,storageOff:false,badAt:0,repAt:0,
  haptics:true,remind:false,consent:false,aiUses:[],days:[],comps:0,lastSig:'',reviews:[],log:[],
  insOpen:false,focusK:'',withDate:false,showText:false,target:'',ai:null,plan:'year',payFeat:'',tests:null,demo:false,scrollTo:'',
- stage:'veg',custom:{lo:.8,hi:1.2},onboarded:false,space:'tent',toolSub:'map',ob:null,paid:false,night:false};
-const PERSIST=['unitF','leafMode','base','cand','baseKind','baseAt','pairIds','rows','rooms','room','sampleEdits','pro','elig','plat','haptics','remind','consent','aiUses','days','comps','lastSig','reviews','withDate','target','stage','custom','onboarded','space','toolSub','night'];
+ stage:'veg',custom:{lo:.8,hi:1.2},onboarded:false,space:'tent',toolSub:'map',ob:null,paid:false,night:false,goal:null};
+const PERSIST=['unitF','leafMode','base','cand','baseKind','baseAt','pairIds','rows','rooms','room','sampleEdits','pro','elig','plat','haptics','remind','consent','aiUses','days','comps','lastSig','reviews','withDate','target','stage','custom','onboarded','space','toolSub','night','goal','badAt','repAt'];
 /* ---------- target zones (guideline leaf VPD ranges, user-adjustable) ---------- */
 const STAGES={prop:{n:'Seedlings and clones',s:'Seedling',g:'seedlings',lo:.4,hi:.8,d:'Humid air while roots form'},veg:{n:'Veg',s:'Veg',g:'veg',lo:.8,hi:1.2,d:'Steady, leafy growth'},flower:{n:'Flower',s:'Flower',g:'flower',lo:1.2,hi:1.6,d:'Drier air as buds fill out'},custom:{n:'Custom range',s:'target',g:'your range',d:'Your own range'}};
 function zone(id=S.stage){const st=STAGES[id]||STAGES.veg,c=id==='custom'?S.custom:st;return{id,lo:c.lo,hi:c.hi,n:st.n,s:st.s,g:st.g}}
@@ -619,7 +606,7 @@ function zChip(v,z){const st=zstat(v,z);return!st?'':st==='in'?`<span class="zs 
 const mbar=z=>`<span class="mb" aria-hidden="true"><i style="left:${(z.lo/3*100).toFixed(1)}%;width:${((z.hi-z.lo)/3*100).toFixed(1)}%"></i></span>`;
 const CHEV='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>';
 const stgBtn=id=>{const z=zone();return`<button class="stg" id="${id}" data-act="stage-open" aria-haspopup="dialog"><b>${esc(z.id==='custom'?'Your range':z.s+' zone')}</b><span>${zr(z)}</span>${CHEV}</button>`};
-let storageOK=true,undoStack=[],lastAct=Date.now(),taskDone=false,dragging=false,rvT=0,aiT=0,tt=0,openerId='',clickedId='',clickedAt=0;
+let storageOK=true,undoStack=[],lastAct=Date.now(),taskDone=false,dragging=false,rvT=0,winAt=0,aiT=0,tt=0,openerId='',clickedId='',clickedAt=0;
 const G={lp:-135,bt:-135,sa:'0 360',so:'0'};
 
 function realStorage(){try{localStorage.setItem(KEY+'.t','1');localStorage.removeItem(KEY+'.t');return true}catch(e){return false}}
@@ -651,15 +638,20 @@ const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='Mac
 const HAPT={tick:[4,1],selection:[8,1],light:[10,1],medium:[16,1],heavy:[24,1],success:[[10,60,16],2],warning:[[22,60,22],2]};
 let hapAt=0;
 function iosTap(){try{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.head.appendChild(l);l.click();l.remove()}catch(e){}}
-function haptic(kind,why){if(!S.haptics)return;const k=HAPT[kind]?kind:'selection',[pat,n]=HAPT[k],now=performance.now();if(k==='tick'&&now-hapAt<45)return;hapAt=now;
- if(IOS){iosTap();for(let j=1;j<n;j++)setTimeout(iosTap,j*90)}else{try{navigator.vibrate&&navigator.vibrate(pat)}catch(e){}}
+/* one tap per gesture: a weaker kind inside the window of a stronger one is dropped */
+const HRANK={tick:0,selection:1,light:2,medium:3,heavy:4,warning:4,success:5};let hapN=0,hapK='tick';
+function haptic(kind,why){if(!S.haptics)return;const k=HAPT[kind]?kind:'selection',[pat,n]=HAPT[k],now=performance.now();if(now-hapAt<(k==='tick'?45:90)&&HRANK[k]<=HRANK[hapK])return;hapAt=now;hapK=k;hapN++;
+ if(IOS){iosTap();for(let j=1;j<n;j++)setTimeout(iosTap,j*90)}else{try{const ua=navigator.userActivation;if(!S.demo&&(!ua||ua.hasBeenActive))navigator.vibrate&&navigator.vibrate(pat)}catch(e){}}
  if(k!=='tick')log('haptic',k+(why?', '+why:''))}
 function announce(t){const s=$('#sr');s.textContent='';setTimeout(()=>{s.textContent=t},40)}
-function toast(msg,canUndo,bad){const t=$('#toast');t.innerHTML=`<div class="${bad?'bad':''}"><span>${esc(msg)}</span>${canUndo?'<button data-act="undo" id="undoBtn">Undo</button>':''}</div>`;clearTimeout(tt);tt=setTimeout(()=>{t.innerHTML=''},canUndo?6500:4000)}
+function toast(msg,canUndo,bad){if(bad)S.badAt=Date.now();const t=$('#toast');t.innerHTML=`<div class="${bad?'bad':''}"><span>${esc(msg)}</span>${canUndo?'<button data-act="undo" id="undoBtn">Undo</button>':''}</div>`;clearTimeout(tt);tt=setTimeout(()=>{t.innerHTML=''},canUndo?6500:4000)}
 function snapState(){return JSON.stringify({base:S.base,cand:S.cand,baseKind:S.baseKind,baseAt:S.baseAt,pairIds:S.pairIds,rows:S.rows,leafMode:S.leafMode,compareAir:S.compareAir})}
 function pushUndo(){undoStack.push(snapState());if(undoStack.length>25)undoStack.shift()}
 function undo(){const s=undoStack.pop();if(!s)return;Object.assign(S,JSON.parse(s));S.peek=S.peekLock=false;S.entry=null;save();render();$('#toast').innerHTML='';announce('Undone. '+spoken())}
 function setNum(el,t){if(!el||el.textContent===t)return;el.textContent=t;if(!RM&&!dragging&&el.animate)el.animate([{opacity:.25},{opacity:1}],{duration:120,easing:'ease-out'})}
+/* staggered entrance for freshly drawn content; skipped for reduced motion and store frames */
+function enter(sel,root=document){if(RM||S.demo)return;[...root.querySelectorAll(sel)].slice(0,9).forEach((c,i)=>c.animate&&c.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*45,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}))}
+function settle(el){if(!el||RM)return;el.classList.remove('zset');el.getBoundingClientRect();el.classList.add('zset')}
 function reveal(el){if(el&&!RM&&el.animate)el.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:160,easing:'ease-out'})}
 
 /* ---------- comparison model ---------- */
@@ -738,7 +730,7 @@ function updCalc(){const svg=$('#dial');if(!svg)return;
  $('#dialT').textContent+=` Target zone ${zr(z)}: ${st==='in'?'in zone':st==='low'?'below zone':st==='high'?'above zone':'not calculated'}.`;
  const zs=$('#zs');if(zs){const h=zChip(v.c);if(zs.innerHTML!==h){zs.innerHTML=h;if(!dragging)reveal(zs)}}
  const hc=$('#h-calc'),ht=calcHead();if(hc&&hc.textContent!==ht)hc.textContent=ht;
- if(!S.peek){if(lastZ&&st&&st!==lastZ){if(st==='in')haptic('success','entered your zone');else if(lastZ==='in')haptic('warning','left your zone')}lastZ=st}
+ if(!S.peek){if(lastZ&&st&&st!==lastZ){if(st==='in'){winAt=Date.now();haptic('success','entered your zone');settle($('#zb'))}else if(lastZ==='in')haptic('warning','left your zone')}lastZ=st}
  updFix();
  dockState();pill()}
 let lastZ=null;
@@ -759,8 +751,8 @@ function updFix(){const el=$('#fix');if(!el)return;const s=cur(),v=cmp(),z=zone(
  const rng=so.lo===so.hi?so.lo+'%':`${so.lo} to ${so.hi}%`;
  if(st==='in'){$('#fxR').textContent=rng;$('#fxL').textContent='humidity keeps you in zone';$('#fxT').textContent=`You’re at ${r}%. Hold humidity in this range while temperatures stay put.`+airOnly;btn.hidden=lock||r===so.mid;btn.textContent=`Center it at ${so.mid}%`}
  else{const d=so.mid-s.rh,n=Math.abs(Math.round(d));$('#fxR').textContent=so.mid+'%';$('#fxL').textContent='target humidity';$('#fxT').textContent=`${d>0?'Raise':'Lower'} humidity about ${n} point${n===1?'':'s'}. Anything from ${rng} is in zone at ${at}.`+airOnly;btn.hidden=lock;btn.textContent=`Try ${so.mid}%`}}
-function fixIt(){const so=solve(S.cand);if(!so||!so.ok||so.mid==null)return false;const was=zstat(cmp().c);pushUndo();S.entry=null;S.peek=S.peekLock=false;S.pairIds=null;S.compareAir=false;S.cand={...S.cand,rh:so.mid};render();if(S.tab==='calculate')replay();completeComparison();if(was==='in')haptic('light','centered in zone');announce(spoken());toast(`Humidity set to ${so.mid}%. The white mark is your baseline.`,true);return true}
-function fixTemp(){const t=solveT(S.cand);if(!t)return false;const c=S.cand,meas=S.leafMode==='measured'&&c.leaf!=null;pushUndo();S.entry=null;S.peek=S.peekLock=false;S.pairIds=null;S.compareAir=false;S.cand={...c,air:Number(t.air.toFixed(4))};if(meas)S.cand.leaf=Number(t.leaf.toFixed(4));render();if(S.tab==='calculate')replay();completeComparison();announce(spoken());toast(`Air set to ${fv('air',S.cand.air)}${meas?', and the leaf moved with it':''}. The white mark is your baseline.`,true);return true}
+function fixIt(){const so=solve(S.cand);if(!so||!so.ok||so.mid==null)return false;const was=zstat(cmp().c);pushUndo();S.entry=null;S.peek=S.peekLock=false;S.pairIds=null;S.compareAir=false;S.cand={...S.cand,rh:so.mid};render();if(S.tab==='calculate')replay();completeComparison();if(was==='in')haptic('light','centered in zone');announce(spoken());toast(`Humidity set to ${so.mid}%. The dark mark is your baseline.`,true);return true}
+function fixTemp(){const t=solveT(S.cand);if(!t)return false;const c=S.cand,meas=S.leafMode==='measured'&&c.leaf!=null;pushUndo();S.entry=null;S.peek=S.peekLock=false;S.pairIds=null;S.compareAir=false;S.cand={...c,air:Number(t.air.toFixed(4))};if(meas)S.cand.leaf=Number(t.leaf.toFixed(4));render();if(S.tab==='calculate')replay();completeComparison();announce(spoken());toast(`Air set to ${fv('air',S.cand.air)}${meas?', and the leaf moved with it':''}. The dark mark is your baseline.`,true);return true}
 function replay(){const v=cmp(),lp=$('#lp'),seg=$('#seg'),svg=$('#dial');if(!lp||v.b==null||v.c==null)return;
  svg.classList.add('noanim');lp.style.transform=`rotate(${ANG(v.b)}deg)`;seg.style.strokeDasharray='0 360';$('#dVal').textContent=k2(v.b);svg.getBoundingClientRect();
  setTimeout(()=>{svg.classList.remove('noanim');G.lp=ANG(v.b);updCalc();const d=$('#dVal');d.textContent='';setNum(d,k2(cmp().c))},RM?600:260)}
@@ -921,7 +913,7 @@ function vSet(){const sw=(k,label,desc,dis)=>`<div class="swr"><button role="swi
  return`<button class="link back" id="backBtn" data-act="back">${BACK}<span>History</span></button><h1 id="h-set" tabindex="-1">Settings</h1>
 <section class="grp"><h2>Units</h2>${seg('su','unit',[['c','°C'],['f','°F']],S.unitF?'f':'c','Temperature unit')}<p class="note">Temperatures are kept in °C at full precision, so switching back and forth never drifts.</p></section>
 <section class="grp"><h2>Target zone</h2><p>${esc(zone().n)}: ${zr(zone())} leaf VPD.</p><div class="two"><button id="zoneSet" data-act="stage-open">Change target zone</button><button id="replayOb" data-act="ob-replay">Replay welcome</button></div><p class="note">Guideline ranges, not rules. Adjust them to your plants.</p></section>
-<section class="grp"><h2>Display and haptics</h2>${sw('night','Lights-off view','A dim green screen for checking your tent during the dark period. The moon button at the top does the same.')}${sw('haptics','Haptic feedback','A tick as you move a slider, a success tap when you land in your zone and a warning when you drift out. Works on iPhone with Safari 18 or later and on most Android phones. Desktop browsers and some embedded previews can’t vibrate, so every tap is also listed in the event log below.')}</section>
+<section class="grp"><h2>Display and haptics</h2>${sw('night','Lights-off view','A dim green screen for checking your tent during the dark period. The moon button at the top does the same.')}${sw('haptics','Haptic feedback','A light tap on every button, a tick as you move a slider, a success tap when you land in your zone and a warning when you drift out. Works on iPhone with Safari 18 or later and on most Android phones. Desktop browsers and some embedded previews can’t vibrate, so every tap is also listed in the event log below.')}</section>
 <section class="grp"><h2>Reminders</h2>${S.notifDenied?`<p class="banner warn">${WARN}<span>Notifications are off for VPD Calculator AI in your phone’s Settings, so reminders can’t appear. Everything else still works.</span></p>`:''}${sw('remind','Remind me to log a reading',n?'Optional. In the app, your phone asks for permission only when you turn this on.':'Available after your first saved reading.',!n||S.notifDenied)}</section>
 <section class="grp"><h2>Subscription</h2><p>${S.pro?'Pro preview is on. It’s design only; nothing was purchased.':'Free: target zones, Dial it in, the VPD map, unlimited comparisons, one room, recent history, offline calculations and local summaries.'}</p><div class="two"><button id="seePro" data-act="pro" data-arg="settings">See Pro</button><button id="mng" data-act="info" data-arg="manage">Manage</button></div><button class="link" id="rstP" data-act="info" data-arg="restore">Restore purchases</button><p class="note">If Pro ends, every saved reading stays readable on this device.</p></section>
 <section class="grp"><h2>Your data</h2><p>${pl(n,'measured reading')} stored on this device${storageOK?'':' (this browser keeps them only until you close the page)'}.</p><div class="two"><button id="exp" data-act="export">Export CSV</button><button id="delAll" data-act="del-all" ${n?'':'disabled'}>Delete all readings</button></div><div id="expOut"></div>${S.consent?`<p class="note">You agreed to send de-identified numbers for AI explanations.</p><button id="revoke" data-act="revoke">Withdraw AI consent</button>`:''}</section>
@@ -932,7 +924,7 @@ function vSet(){const sw=(k,label,desc,dis)=>`<div class="swr"><button role="swi
 <p class="ql">Store</p>${seg('pl','plat',[['ios','iOS'],['android','Android']],S.plat,'Store platform')}
 ${sw('pro','Pro preview (design only)')}${sw('offline','Simulate offline')}${sw('quota','AI limit reached')}${sw('notifDenied','Notifications denied')}${sw('storageOff','Storage write fails')}
 <p class="ql">Review timing</p><p>${pl(S.days.length,'usage day')}, ${pl(S.comps,'completed comparison')} and ${pl(yr,'review request')} this year.</p><button id="simDays" data-act="sim-days">Add two earlier usage days</button>
-<p class="note">After 2 completed comparisons on 3 different days, the next return to an idle Calculate screen logs reviewEligible here. The app would then call the native StoreKit or Google Play review API, at most twice a year and 120 days apart. There’s no custom prompt.</p>
+<p class="note">The app asks for a rating only through the native StoreKit or Google Play prompt, and only at a high point: within two minutes of landing in your zone or saving an in-zone reading, once you’ve used it on 3 different days and finished 2 comparisons. Never during setup, the paywall, a drag, an error or while you’re out of zone, and never within a day of a problem or 30 days of a report. At most 3 times a year, 90 days apart, and Apple or Google still decide whether it shows. No custom pop-up, star picker or reward.</p>
 <p class="ql">Checks</p><button id="runT" data-act="run-tests">Run math checks</button><div id="testOut">${S.tests?testHTML():''}</div>
 <p class="ql">Event log</p><div id="evlog">${logHTML()}</div></section>`}
 function runTests(){const T=[],t=(n,f)=>{let ok=false;try{ok=!!f()}catch(e){}T.push([n,ok])},b={...EX},L=s=>leafVpd(s,s.leaf);
@@ -953,6 +945,7 @@ function runTests(){const T=[],t=(n,f)=>{let ok=false;try{ok=!!f()}catch(e){}T.p
  t('Every RH in the solver range reads in zone, and only those',()=>{const s={...b,_e:1},z=zone('veg'),r=solve(s,z);for(let h=r.lo;h<=r.hi;h++)if(zstat(vAt(s,h),z)!=='in')return false;return zstat(vAt(s,r.lo-1),z)==='high'&&zstat(vAt(s,r.hi+1),z)==='low'});
  t('Too dry in veg at 25 °C: cooling lands mid-zone and keeps the leaf 1 °C cooler',()=>{const u=S.unitF;S.unitF=false;const r=solveT({...b,_e:1},zone('veg'));S.unitF=u;const v=r&&leafVpd({air:r.air,rh:55},r.leaf);return!!r&&r.air<25&&Math.abs(r.air-r.leaf-1)<1e-9&&v>=.9&&v<=1.1});
  t('The temperature lever never suggests more than 6 °C of change',()=>{const u=S.unitF;S.unitF=false;const r=solveT({air:25,leaf:24,rh:95,_e:1},zone('flower'));S.unitF=u;return r===null});
+ t('Rating prompt waits for a win and skips new or stressed growers',()=>eligibleForReview(3,2,true,9999,true,false,0)&&!eligibleForReview(3,2,true,9999,false,false,0)&&!eligibleForReview(3,2,true,9999,true,true,0)&&!eligibleForReview(2,5,true,9999,true,false,0)&&!eligibleForReview(5,4,true,30,true,false,1)&&!eligibleForReview(5,4,true,9999,true,false,3));
  t('Unreachable zone is reported, not guessed',()=>{const r=solve({air:8,leaf:8,rh:50,_e:1},zone('flower'));return r.ok===false&&r.mid===null});
  return T}
 function testHTML(){const p=S.tests.filter(x=>x[1]).length;return`<p><b>${p} of ${S.tests.length} passed</b> in this browser.</p><ul class="tests">${S.tests.map(([n,ok])=>`<li><b class="${ok?'':'f'}">${ok?'Pass':'Fail'}</b><span>${esc(n)}</span></li>`).join('')}</ul>`}
@@ -962,7 +955,7 @@ function vTools(){const seg=`<div class="segc wide" role="group" aria-label="Too
  if(S.toolSub==='map')return`<h1 id="h-tools" tabindex="-1">VPD map</h1><p class="sub">Every temperature and humidity at once, shaded against your zone. Tap a square to try it.</p>${seg}
 <section class="dc mapc" aria-label="VPD map"><div class="zrow">${stgBtn('stgBtn2')}<span id="mzs"></span></div><div class="map" id="map"></div>
 <div class="lg" aria-hidden="true"><span><i class="lo"></i>Too humid</span><span><i class="in"></i>In zone</span><span><i class="hi"></i>Too dry</span></div><p class="airline" id="mapCap"></p></section>
-<section class="ctls" aria-label="Conditions">${ctl('rh')}${ctl('air')}</section><p class="note">The ring is your baseline and the citrus dot is now. Leaf temperature moves with air temperature, so the gap between them stays the same.</p>`;
+<section class="ctls" aria-label="Conditions">${ctl('rh')}${ctl('air')}</section><p class="note">The ring is your baseline and the filled dot is now. Leaf temperature moves with air temperature, so the gap between them stays the same.</p>`;
  return`<h1 id="h-tools" tabindex="-1">Daily light</h1>${seg}<p class="sub">PPFD is the plant-usable light reaching your canopy each second, in µmol/m²/s. Enter it only if you have a reading.</p>
 <section class="dc lt" aria-label="Daily light comparison"><p class="ltl">Daily light integral</p><p class="ltv"><b id="tV">—</b><span>mol/m²/day</span></p>
 <div class="st"><div><span>Baseline</span><b id="tB">—</b></div><div><span id="tNL">Now</span><b id="tC">—</b></div><div><span>Change</span><b id="tD" class="dl">—</b></div></div>
@@ -1048,16 +1041,20 @@ const HOW={dial:'<path d="M5.6 18.4a9 9 0 1 1 12.8 0"/><path d="M12 13.5 15.5 8"
 function obSetup(){const o=S.ob;return{air:o.air,rh:o.rh,leaf:o.leafKnown?o.leaf:null,ppfd:null,hours:null,_e:1}}
 function obV(s){return s.leaf!=null?leafVpd(s,s.leaf):airVpd(s)}
 const SPN={tent:'tent',room:'room',greenhouse:'greenhouse',home:'space'};
+const GOALS={mold:{n:'Avoid mold and rot',d:'Damp air in a dense canopy is where it starts.',p:'Keep humidity in check until harvest.',i:'<path d="M12 3.5c3.2 4.2 5.5 7 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 10.5 8.8 7.7 12 3.5z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>'},
+ growth:{n:'Faster, healthier growth',d:'Plants drink and feed steadily when the air is right.',p:'Keep every day in the zone.',i:'<path d="M12 20v-8"/><path d="M12 12c0-3.9 2.6-6.5 6.5-6.5 0 3.9-2.6 6.5-6.5 6.5z"/><path d="M12 15c0-3-2-5-5-5 0 3 2 5 5 5z"/>'},
+ harvest:{n:'A bigger, better harvest',d:'Steady conditions from now to the end of the run.',p:'',i:'<path d="M4.5 10h15l-1.7 8.3a2 2 0 0 1-2 1.7H8.2a2 2 0 0 1-2-1.7z"/><path d="M8.5 10L12 4.5 15.5 10"/>'},
+ learn:{n:'Finally understand VPD',d:'Every number explained in plain words.',p:'Understand every reading you take.',i:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.5v.5"/>'}};
 function spaceN(){return SPN[(S.ob&&S.ob.space)||S.space]||'space'}
 function obFixText(s,z,v,so){if(!so||!so.ok)return'No humidity level reaches this zone at these temperatures. Temperature has to move first.';const st=zstat(v,z);
  if(st==='in')return`You’re dialed in. Keep humidity between ${so.lo} and ${so.hi}% at these temperatures.`;
  return`${so.mid>s.rh?'Raise':'Lower'} humidity to about ${so.mid}% to land in your ${z.s.toLowerCase()} zone. Anything from ${so.lo} to ${so.hi}% works.`}
 const obRow=(k,lab)=>{const r=R(k),d=toD(k,S.ob[k]);return`<div class="row"><div class="rh"><label for="obr-${k}">${lab}</label><b id="obv-${k}">${trim(d)}<small>${unitOf(k)}</small></b></div><input type="range" id="obr-${k}" data-ob="${k}" min="${r.min}" max="${r.max}" step="${k==='rh'?1:r.step}" value="${clamp(d,r.min,r.max)}" aria-valuetext="${fv(k,S.ob[k])}"></div>`};
-function obStart(){S.ob={step:0,stage:null,space:S.space||'tent',leafKnown:S.leafMode!=='unknown',air:EX.air,rh:EX.rh,leaf:EX.leaf,conf:false,touched:false};obZ=null;
+function obStart(){S.ob={step:0,stage:null,goal:S.goal||null,space:S.space||'tent',leafKnown:S.leafMode!=='unknown',air:EX.air,rh:EX.rh,leaf:EX.leaf,conf:false,touched:false};obZ=null;
  closeSheet();const el=$('#ob');el.hidden=false;['#app','#dock','#tabs'].forEach(s=>{$(s).inert=true});document.documentElement.style.overflow='hidden';obRender(1)}
 function obRender(dir){const o=S.ob,el=$('#ob');if(!o)return;const ae=document.activeElement,fid=dir===0&&ae&&el.contains(ae)&&ae.id;
- const prog=`<div class="obp" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=o.step?'on':''}"></i>`).join('')}</div>`;
- const top=o.step?`<div class="obt"><button class="obk" id="obBack" data-act="ob-back" aria-label="Back">${BACK}</button>${prog}${o.step<4?'<button class="obs" id="obSkip" data-act="ob-skip">Skip</button>':''}</div>`:'';
+ const prog=`<div class="obp" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=o.step?'on':''}${i===o.step&&dir===1?' now':''}"></i>`).join('')}</div>`;
+ const top=o.step?`<div class="obt"><button class="obk" id="obBack" data-act="ob-back" aria-label="Back">${BACK}</button>${prog}${o.step<5?'<button class="obs" id="obSkip" data-act="ob-skip">Skip</button>':''}</div>`:'';
  let m='',f='';const zid=o.stage||'veg',z=zone(zid),sp=SPN[o.space]||'space';
  if(o.step===0){m=`<div class="obhero"><p class="brand">${LOGO}<span>VPD Calculator AI</span></p>${dialArt('oa')}<div class="obchip" id="oaChip"></div><h1 id="obH" tabindex="-1">Dial in your tent.</h1><p class="lead">Too humid or too dry? Get the exact humidity that fixes it.</p></div>`;
   f=`<button class="pri cta" id="obGo" data-act="ob-next">Set up my tent</button><p class="trust">No account. Works offline. Your readings stay on your phone.</p>`}
@@ -1065,23 +1062,27 @@ function obRender(dir){const o=S.ob,el=$('#ob');if(!o)return;const ae=document.a
 <div role="radiogroup" aria-label="Growth stage">${['prop','veg','flower'].map(id=>{const zz=zone(id),st=STAGES[id];return`<button role="radio" class="oc" id="obs-${id}" data-act="ob-stage" data-arg="${id}" aria-checked="${o.stage===id}" aria-labelledby="obs-${id}-n" aria-describedby="obs-${id}-x obs-${id}-d"><span class="oci"><svg viewBox="0 0 24 24" aria-hidden="true">${STG_IC[id]}</svg></span><span class="ocm"><b id="obs-${id}-n">${st.n}</b><span id="obs-${id}-d">${st.d}</span></span><span class="ocx" id="obs-${id}-x">${zr(zz)}${mbar(zz)}</span></button>`}).join('')}</div>
 <p class="note">Leaf VPD ranges many indoor growers start from. Your plants may like a little more or less.</p>`;
   f=`<button class="pri cta" id="obGo" data-act="ob-next" ${o.stage?'':'disabled'}>Continue</button>`}
- else if(o.step===2){m=`<h1 id="obH" tabindex="-1">Tell us about your setup</h1><p class="lead">So every number matches your gear.</p>
+ else if(o.step===2){m=`<h1 id="obH" tabindex="-1">What matters most this run?</h1><p class="lead">We’ll shape your plan around it.</p>
+<div role="radiogroup" aria-label="Your goal">${Object.entries(GOALS).map(([id,g])=>`<button role="radio" class="oc" id="obg-${id}" data-act="ob-goal" data-arg="${id}" aria-checked="${o.goal===id}" aria-labelledby="obg-${id}-n" aria-describedby="obg-${id}-d"><span class="oci"><svg viewBox="0 0 24 24" aria-hidden="true">${g.i}</svg></span><span class="ocm"><b id="obg-${id}-n">${g.n}</b><span id="obg-${id}-d">${g.d}</span></span></button>`).join('')}</div>`;
+  f=`<button class="pri cta" id="obGo" data-act="ob-next" ${o.goal?'':'disabled'}>Continue</button>`}
+ else if(o.step===3){m=`<h1 id="obH" tabindex="-1">Tell us about your setup</h1><p class="lead">So every number matches your gear.</p>
 <p class="oq" id="oqS">Where do you grow?</p><div class="ogrid" role="radiogroup" aria-labelledby="oqS">${Object.entries(SPACES).map(([id,s])=>`<button role="radio" class="oc" id="osp-${id}" data-act="ob-space" data-arg="${id}" aria-checked="${o.space===id}" aria-label="${s.n}"><span class="oci"><svg viewBox="0 0 24 24" aria-hidden="true">${s.i}</svg></span><b>${s.n}</b></button>`).join('')}</div>
 <p class="oq" id="oqU">Temperature unit</p><div class="segc wide" role="group" aria-labelledby="oqU"><button id="ou-f" data-act="ob-unit" data-arg="f" aria-pressed="${S.unitF}">°F</button><button id="ou-c" data-act="ob-unit" data-arg="c" aria-pressed="${!S.unitF}">°C</button></div>
 <p class="oq" id="oqL">Do you measure leaf temperature?</p><div role="radiogroup" aria-labelledby="oqL"><button role="radio" class="oc" id="olk-y" data-act="ob-leaf" data-arg="y" aria-checked="${o.leafKnown}" aria-labelledby="olk-y-n" aria-describedby="olk-y-d"><span class="ocm"><b id="olk-y-n">Yes, with an infrared thermometer</b><span id="olk-y-d">Most accurate: true leaf VPD.</span></span></button><button role="radio" class="oc" id="olk-n" data-act="ob-leaf" data-arg="n" aria-checked="${!o.leafKnown}" aria-labelledby="olk-n-n" aria-describedby="olk-n-d"><span class="ocm"><b id="olk-n-n">Not yet, use air only</b><span id="olk-n-d">You’ll see air VPD. Add leaf temperature anytime.</span></span></button></div>`;
   f=`<button class="pri cta" id="obGo" data-act="ob-next">Continue</button>`}
- else if(o.step===3){m=`<h1 id="obH" tabindex="-1">What’s your ${sp} reading?</h1><p class="lead">Match your thermometer and hygrometer, or keep our example.</p>${dialArt('od')}<div class="obchip" id="odChip"></div>
+ else if(o.step===4){m=`<h1 id="obH" tabindex="-1">What’s your ${sp} reading?</h1><p class="lead">Match your thermometer and hygrometer, or keep our example.</p>${dialArt('od')}<div class="obchip" id="odChip"></div>
 <div class="obr">${obRow('air','Air temperature')}${obRow('rh','Humidity')}${o.leafKnown?obRow('leaf','Leaf temperature'):''}</div><p class="obfx" id="odFix"></p>
 <label class="chk"><input type="checkbox" id="ob-conf" ${o.conf?'checked':''}><span>These are real readings from my ${sp}</span></label>`;
   f=`<button class="pri cta" id="obGo" data-act="ob-next">See my plan</button>`}
  else{const s=obSetup(),v=obV(s),so=solve(s,z);m=`<h1 id="obH" tabindex="-1">Your ${esc(z.s.toLowerCase())} plan is ready</h1><p class="lead">Your zone, and the humidity that hits it.</p>
-<div class="plan3"><div class="pr"><span>Target leaf VPD</span><b>${zr(z)}</b></div><div class="pr"><span>Humidity at ${fv('air',s.air)}</span><b>${so&&so.ok?`${so.lo} to ${so.hi}%`:'Out of reach'}</b></div><div class="pr"><span>Right now${s.leaf==null?' (air VPD)':''}</span><b>${k2(v)} kPa ${zChip(v,z)}</b></div><p class="tip">${esc(obFixText(s,z,v,so))}</p></div>
+${so&&so.ok?`<p class="pbig"><b id="obT">${so.mid}%</b><span>your target humidity at ${fv('air',s.air)}</span></p>`:''}<div class="plan3">${o.goal?`<div class="pr"><span>Your goal</span><b>${GOALS[o.goal].n}</b></div>`:''}<div class="pr"><span>Target leaf VPD</span><b>${zr(z)}</b></div><div class="pr"><span>Humidity at ${fv('air',s.air)}</span><b>${so&&so.ok?`${so.lo} to ${so.hi}%`:'Out of reach'}</b></div><div class="pr"><span>Right now${s.leaf==null?' (air VPD)':''}</span><b>${k2(v)} kPa ${zChip(v,z)}</b></div><p class="tip">${esc(obFixText(s,z,v,so))}</p></div>
 <p class="oq">How we keep you dialed in</p><ul class="how"><li><i><svg viewBox="0 0 24 24" aria-hidden="true">${HOW.dial}</svg></i><div><b>Check in seconds</b>One glance tells you if you’re in zone.</div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true">${HOW.ab}</svg></i><div><b>Know the fix before you touch a knob</b>See what a new humidity or temperature does first.</div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true">${HOW.ai}</svg></i><div><b>See what changed</b>Pro explains the difference between readings and recaps your week.</div></li></ul>`;
   f=`<button class="pri cta" id="obGo" data-act="ob-next">Start dialing in</button>`}
  el.innerHTML=`<div class="obw">${top}<div class="obm" id="obm">${m}</div><div class="obf">${f}</div></div>`;
  if(dir!==0){el.scrollTop=0;if(!RM&&$('#obm').animate)$('#obm').animate([{opacity:0,transform:`translateX(${dir<0?-24:24}px)`},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'})}
  const fe=fid&&document.getElementById(fid);if(fe)fe.focus({preventScroll:true});else $('#obH').focus({preventScroll:true});
- if(o.step===0&&dir!==0)heroAnim();if(o.step===3){if(dir===0){const a=$('#od');a.classList.add('still');obUpd();a.getBoundingClientRect();a.classList.remove('still')}else setTimeout(obUpd,RM?0:120)}}
+ if(o.step===0&&dir!==0)heroAnim();if(o.step===5&&dir===1)planAnim();else if(dir===1)enter('.obm .oc,.obm .obr .row',el);if(o.step===4){if(dir===0){const a=$('#od');a.classList.add('still');obUpd();a.getBoundingClientRect();a.classList.remove('still')}else setTimeout(obUpd,RM?0:120)}}
+function planAnim(){const el=$('#ob');if(RM||S.demo)return;const b=$('#obT');if(b){const to=parseInt(b.textContent,10),fr=Math.round(S.ob.rh),t0=performance.now(),f=t=>{if(!b.isConnected)return;const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);b.textContent=Math.round(fr+(to-fr)*e)+'%';if(p<1)requestAnimationFrame(f)};b.textContent=fr+'%';requestAnimationFrame(f)}enter('.plan3 .pr,.plan3 .tip,.how li',el)}
 function heroAnim(){const z=zone('veg'),hi=1.46,ok=.98;setArt('oa',null,null);
  if(RM||/^#shot-/.test(location.hash)){setArt('oa',ok,z);$('#oa-v').textContent=k2(ok);$('#oaChip').innerHTML=zChip(ok,z);$('#oa').classList.add('inz');return}
  setTimeout(()=>{if(!$('#oa'))return;setArt('oa',hi,z);countUp($('#oa-v'),0,hi,900)},250);
@@ -1091,8 +1092,8 @@ function heroAnim(){const z=zone('veg'),hi=1.46,ok=.98;setArt('oa',null,null);
 let obZ=null;
 function obUpd(){if(!S.ob||!$('#od'))return;const s=obSetup(),z=zone(S.ob.stage||'veg'),v=obV(s),so=solve(s,z),c=$('#odChip'),h=zChip(v,z),st=zstat(v,z);setArt('od',v,z);$('#od-v').textContent=k2(v);$('#od-l').textContent=s.leaf!=null?'Leaf VPD':'Air VPD';
  if(c.innerHTML!==h)c.innerHTML=h;$('#od').classList.toggle('inz',st==='in');$('#odFix').textContent=obFixText(s,z,v,so);
- if(obZ&&st&&st!==obZ){if(st==='in')haptic('success','entered your zone');else if(obZ==='in')haptic('warning','left your zone')}obZ=st}
-function obFinish(){const o=S.ob;if(!o)return;S.stage=o.stage||'veg';S.space=o.space;if(S.rooms.length===1&&/^Room \d+$/.test(S.rooms[0].name))S.rooms[0].name=SPACES[o.space].n;
+ if(obZ&&st&&st!==obZ){if(st==='in'){haptic('success','entered your zone');settle($('#od-zb'))}else if(obZ==='in')haptic('warning','left your zone')}obZ=st}
+function obFinish(){const o=S.ob;if(!o)return;S.stage=o.stage||'veg';S.goal=o.goal||S.goal||null;S.space=o.space;if(S.rooms.length===1&&/^Room \d+$/.test(S.rooms[0].name))S.rooms[0].name=SPACES[o.space].n;
  S.leafMode=o.leafKnown?'measured':'unknown';
  if(o.touched||o.conf){const s={air:o.air,rh:o.rh,leaf:o.leafKnown?o.leaf:null,ppfd:null,hours:null};S.pairIds=null;S.compareAir=false;
   if(o.conf){const row={id:'m'+Date.now().toString(36),at:Date.now(),room:S.room,air:s.air,rh:s.rh,leaf:s.leaf};S.rows=[row,...S.rows].slice(0,60);S.base={...s};S.cand={...s};S.baseKind='measured';S.baseAt=row.at;haptic('success')}
@@ -1107,17 +1108,17 @@ function closeSheet(){const sc=$('#scrim');if(sc.hidden)return;const wasOb=S.pay
  if(wasOb)toast(`You’re set. The shaded arc on the dial is your ${zone().s} zone.`);taskDone&&maybeReview()}
 const FEAT={ai:'AI explanations',room:'more rooms',export:'export',compare:'room comparison',settings:'Pro'};
 const PWI={ai:HOW.ai,week:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h2M14 14.5h2"/>',rooms:'<rect x="3.5" y="4" width="7" height="7" rx="2"/><rect x="13.5" y="4" width="7" height="7" rx="2"/><rect x="3.5" y="13" width="7" height="7" rx="2"/><rect x="13.5" y="13" width="7" height="7" rx="2"/>',hist:'<path d="M12 4v10M8 10l4 4 4-4"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/>'};
-const PWH={onboard:z=>[z.id==='prop'?'Stay dialed in from clone to harvest.':'Stay dialed in until harvest.','Pro remembers every reading and tells you what changed and why.'],
+const PWH={onboard:z=>[(GOALS[S.goal]&&GOALS[S.goal].p)||(z.id==='prop'?'Stay dialed in from clone to harvest.':'Stay dialed in until harvest.'),'Pro remembers every reading and tells you what changed and why.'],
  ai:()=>['Know exactly what changed.','Pro compares two readings and explains the difference in plain words.'],
  room:()=>['Every tent, side by side.','Track each tent or room and spot the one that’s drifting.'],
  export:()=>['Keep your whole grow log.','Pro keeps every reading and exports it as CSV.']};
 PWH.compare=PWH.room;PWH.settings=PWH.onboard;
 function paySheet(){const el=S.elig==='eligible',un=S.elig==='unknown',y=S.plan==='year',price=y?'$29.99/year':'$3.99/week',amt=y?'$29.99':'$3.99',dd=n=>new Date(Date.now()+n*DAY).toLocaleDateString(undefined,{month:'long',day:'numeric'}),end=dd(3),rem=dd(2),
  acct=S.plat==='ios'?'Apple ID':'Google Play',cancel=S.plat==='ios'?'Cancel anytime in Settings under your name, then Subscriptions.':'Cancel anytime in Google Play under Payments and subscriptions.',
- [hd,sb]=(PWH[S.payFeat]||PWH.onboard)(zone()),
+ [hd,sb]=(PWH[S.payFeat]||PWH.onboard)(zone()),zz=zone(),sol=solve(S.cand,zz),pp=`<p class="pwp">Your ${esc(zz.id==='custom'?'custom':zz.s.toLowerCase())} plan: ${zr(zz)}${sol&&sol.ok?`, aim for ${sol.mid}% humidity`:''}</p>`,
  ben=[['ai','Why it changed','Plain words, from your numbers only.'],['week','Your week in zone','Time in zone, highs, lows and gaps.'],['rooms','Every tent side by side','Spot the one that’s drifting.'],['hist','Your full grow log','Every reading kept, with CSV export.']],
  p2=(id,name,sub,big,per,badge)=>`<button role="radio" id="pl-${id}" class="p2" data-act="plan" data-arg="${id}" aria-checked="${S.plan===id}" aria-label="${name}, ${big} ${per}" aria-describedby="pl-${id}-d">${badge?`<span class="bdg">${badge}</span>`:''}<span class="rd" aria-hidden="true"></span><span class="pm"><b>${name}</b><span id="pl-${id}-d">${sub}${badge?`<span class="sr">. ${badge}</span>`:''}</span></span><span class="pp"><b>${big}</b><span>${per}</span></span></button>`;
- return`<div class="pwt"><div class="pwbar"><button class="pwx" id="payClose" data-act="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><span class="pwv">Preview</span></div>${dialArt('pa')}<h2 class="pwh" id="shT" tabindex="-1">${esc(hd)}</h2><p class="pws">${esc(sb)}</p></div>
+ return`<div class="pwt"><div class="pwbar"><button class="pwx" id="payClose" data-act="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><span class="pwv">Preview</span></div>${dialArt('pa')}<h2 class="pwh" id="shT" tabindex="-1">${esc(hd)}</h2><p class="pws">${esc(sb)}</p>${pp}</div>
 <div class="pwb"><ul class="ben">${ben.map(([i,b,s])=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${PWI[i]}</svg></i><div><b>${b}</b><span>${s}</span></div></li>`).join('')}</ul>
 <div class="p2l" role="radiogroup" aria-label="Choose a plan">${p2('year','Yearly',el?'$0.58 a week, 3 days free':'$0.58 a week, billed yearly','$29.99','per year','Save 85%')}${p2('week','Weekly',el?'3 days free, cancel anytime':'Cancel anytime','$3.99','per week','')}</div>
 ${el?`<ol class="tline" aria-label="How the free trial works"><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0"/><rect x="5" y="11" width="14" height="9" rx="2.5"/></svg></i><div><b>Today</b><span>Full access to Pro. Nothing is charged today.</span></div></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></svg></i><div><b>${esc(rem)}</b><span>We remind you a day before the trial ends.</span></div></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5l-5.3 2.9 1.2-6-4.5-4.1 6-.7z"/></svg></i><div><b>${esc(end)}</b><span>Trial ends. ${amt} ${y?'for the year':'a week'} unless you cancel at least 24 hours before.</span></div></li></ol>`:''}</div>
@@ -1129,7 +1130,7 @@ function payDone(){return`<div class="pwd"><div class="ckb" aria-hidden="true"><
 function payArt(inst){const z=zone(),v=Number(((z.lo+z.hi)/2).toFixed(2)),a=$('#pa');if(!a)return;
  if(inst||RM||S.demo){a.classList.add('still');setArt('pa',v,z);$('#pa-v').textContent=k2(v);a.classList.add('inz');a.getBoundingClientRect();a.classList.remove('still');return}
  setTimeout(()=>{setArt('pa',v,z);countUp($('#pa-v'),0,v,1100)},180);setTimeout(()=>{const b=$('#pa');b&&b.classList.add('inz')},1200)}
-function openPay(f){S.payFeat=f;openSheet(paySheet(),'pw');payArt()}
+function openPay(f){S.payFeat=f;openSheet(paySheet(),'pw');payArt();enter('.pw .pwp,.pw .ben li,.pw .p2,.pw .tline li',$('#scrim'))}
 function consentSheet(k){return`<div class="sh"><h2 id="shT" tabindex="-1">Explain with AI?</h2><button id="cClose" data-act="close">Close</button></div>
 <p>Only these numbers leave your phone. No notes, photos, names, location, dates, device IDs or purchase IDs.</p>
 <pre class="code" tabindex="0" aria-label="Exact data that would be sent">${esc(JSON.stringify(payload(k),null,1))}</pre>
@@ -1144,17 +1145,17 @@ const INFO={manage:'Preview. In the app this opens your App Store or Google Play
 function infoSheet(a){return`<div class="sh"><h2 id="shT" tabindex="-1">${{manage:'Manage subscription',restore:'Restore purchases',privacy:'Privacy',terms:'Terms',support:'Contact support',rate:'Rate the app'}[a]}</h2><button id="iClose" data-act="close">Close</button></div><p>${INFO[a]}</p>`}
 
 /* ---------- actions ---------- */
-function goTab(t){S.tab=t;S.sub='';S.peek=S.peekLock=S.hold=false;try{history.replaceState(null,'','#'+t)}catch(e){}render();window.scrollTo(0,0);const h=$('#view h1');h&&h.focus({preventScroll:true})}
+function goTab(t){S.tab=t;S.sub='';S.peek=S.peekLock=S.hold=false;try{history.replaceState(null,'','#'+t)}catch(e){}render();window.scrollTo(0,0);enter('#view>*');const h=$('#view h1');h&&h.focus({preventScroll:true})}
 function startEntry(){S.entry={air:null,rh:null,leaf:null,conf:false};S.peek=S.peekLock=false;S.compareAir=false;if(S.tab!=='calculate'){S.tab='calculate';S.sub='';try{history.replaceState(null,'','#calculate')}catch(e){}}render();window.scrollTo(0,0);$('#e-air').focus()}
 function completeComparison(){if(sameSetup(S.base,S.cand))return;const sig=JSON.stringify([S.base,S.cand,S.leafMode]);if(sig===S.lastSig)return;S.lastSig=sig;S.comps++;const d=dkey(Date.now());if(!S.days.includes(d))S.days.push(d);S.days=S.days.slice(-90);taskDone=true;save();maybeReview()}
-function maybeReview(){if(!taskDone)return;clearTimeout(rvT);rvT=setTimeout(()=>{const idle=S.tab==='calculate'&&!S.entry&&!S.peek&&$('#scrim').hidden&&Date.now()-lastAct>=1400&&!document.querySelector('#toast .bad');
- if(!idle){if(S.tab==='calculate')maybeReview();return}taskDone=false;const now=Date.now(),last=S.reviews.length?Math.max(...S.reviews):0,since=last?(now-last)/DAY:9999,yr=S.reviews.filter(t=>now-t<365*DAY).length;
- if(eligibleForReview(S.days.length,S.comps,true,since)&&yr<2){S.reviews.push(now);save();log('reviewEligible',`${S.days.length} usage days, ${S.comps} comparisons. The app would now call the native review API. No custom UI.`)}},1500)}
+function maybeReview(){if(!taskDone)return;clearTimeout(rvT);rvT=setTimeout(()=>{const idle=S.tab==='calculate'&&!S.entry&&!S.peek&&!dragging&&!S.ob&&$('#scrim').hidden&&Date.now()-lastAct>=1400&&!document.querySelector('#toast .bad');
+ if(!idle){if(S.tab==='calculate')maybeReview();return}taskDone=false;const now=Date.now(),last=S.reviews.length?Math.max(...S.reviews):0,since=last?(now-last)/DAY:9999,yr=S.reviews.filter(t=>now-t<365*DAY).length,win=now-winAt<120000&&zstat(cmp().c)==='in',neg=now-(S.badAt||0)<DAY||now-(S.repAt||0)<30*DAY||!!S.offline||!!S.storageOff;
+ if(eligibleForReview(S.days.length,S.comps,true,since,win,neg,yr)){S.reviews.push(now);save();toast('Preview: right here, after your win, the app asks iOS or Android for its own rating prompt. No custom pop-up.');log('reviewEligible',`${S.days.length} usage days, ${S.comps} comparisons. The app would now call the native review API. No custom UI.`)}},1500)}
 function afterEdit(){dragging=false;completeComparison();announce(S.tab==='tools'&&S.toolSub==='light'?`Daily light ${$('#tV')?.textContent} mol per square meter per day.`:spoken());reveal($('#why'));save()}
 function upd(){if(S.tab==='calculate')updCalc();else if(S.tab==='tools')(S.toolSub==='map'?updMap():updTools());else pill()}
 function saveEntry(){const e=S.entry;if(!(entryValid()&&e.conf))return;pushUndo();const row={id:'m'+Date.now().toString(36),at:Date.now(),room:S.room,air:e.air,rh:e.rh,leaf:e.leaf};const prev=S.rows;S.rows=[row,...S.rows].slice(0,60);
  if(!save()){S.rows=prev;undoStack.pop();toast('Couldn’t save on this device. Nothing was written.',false,true);log('storage','write failed, nothing saved');return}
- S.base={air:row.air,rh:row.rh,leaf:row.leaf,ppfd:null,hours:null};S.cand={...S.base};S.baseKind='measured';S.baseAt=row.at;S.pairIds=null;S.leafMode=row.leaf==null?'unknown':'measured';save();haptic('success');taskDone=true;
+ S.base={air:row.air,rh:row.rh,leaf:row.leaf,ppfd:null,hours:null};S.cand={...S.base};S.baseKind='measured';S.baseAt=row.at;S.pairIds=null;S.leafMode=row.leaf==null?'unknown':'measured';save();haptic('success');taskDone=true;if(zstat(cmp().c)==='in')winAt=Date.now();maybeReview();
  const b=$('#saveBtn');if(b){b.classList.add('done');b.innerHTML=CHECK+'<span>Saved</span>'}announce('Reading saved on this device.');
  setTimeout(()=>{S.entry=null;render();const w=$('#h-calc');w&&w.focus({preventScroll:true});toast(S.demo?'Saved for this screenshot scene only.':'Reading saved on this device.',true)},RM?0:470)}
 function entryValid(){const e=S.entry;return!!e&&okT(e.air)&&okRH(e.rh)&&(e.leaf==null||okT(e.leaf))&&!document.querySelector('[data-e][aria-invalid]')}
@@ -1166,7 +1167,7 @@ const ACT={
  fix:()=>fixIt(),
  'fix-temp':()=>fixTemp(),
  night:()=>{S.night=!S.night;save();haptic('selection');render();toast(S.night?'Lights-off view on: dim green, low glare.':'Lights-off view off.')},
- 'path-rh':()=>{if(fixIt())return;pushUndo();const t=S.base.rh===65?55:65;S.entry=null;S.peek=S.peekLock=false;S.pairIds=null;S.compareAir=false;S.cand={...S.base,rh:t};render();if(S.tab==='calculate')replay();completeComparison();announce(spoken());toast(`Humidity set to ${t}%. The white mark is your baseline.`,true)},
+ 'path-rh':()=>{if(fixIt())return;pushUndo();const t=S.base.rh===65?55:65;S.entry=null;S.peek=S.peekLock=false;S.pairIds=null;S.compareAir=false;S.cand={...S.base,rh:t};render();if(S.tab==='calculate')replay();completeComparison();announce(spoken());toast(`Humidity set to ${t}%. The dark mark is your baseline.`,true)},
  'path-air':()=>{S.compareAir=!S.compareAir;haptic('selection');render();announce(S.compareAir?airLeafText():'Air and leaf comparison off.')},
  'path-entry':()=>startEntry(),
  try:()=>{S.entry=null;render();const r=$('#rng-rh');r&&r.focus();toast('Move any slider. Your reading stays as the baseline.')},
@@ -1195,15 +1196,16 @@ const ACT={
  'consent-ok':k=>{S.consent=true;save();closeSheet();runAI(k)},
  'ai-cancel':()=>{clearTimeout(aiT);S.ai=null;render();toast('Canceled. Nothing was sent.')},
  report:()=>openSheet(reportSheet()),
- 'report-send':()=>{const n=$('#repNote');n.textContent='Thanks. Report saved for review (Preview: nothing was sent). This is separate from App Store ratings.';$('#repSend').disabled=true},
+ 'report-send':()=>{S.repAt=Date.now();save();const n=$('#repNote');n.textContent='Thanks. Report saved for review (Preview: nothing was sent). This is separate from App Store ratings.';$('#repSend').disabled=true},
  cite:id=>{document.querySelectorAll('.facts li').forEach(li=>li.classList.toggle('hl',li.id==='f-'+id));const li=$('#f-'+id);li&&announce(li.textContent)},
  pro:f=>openPay(f),
  plan:p=>{S.plan=p;haptic('selection');const sh=$('#scrim .sheet'),y=sh.scrollTop;sh.innerHTML=paySheet();payArt(true);sh.scrollTop=y;$('#pl-'+p).focus({preventScroll:true})},
  buy:()=>{S.pro=true;save();haptic('success');const sh=$('#scrim .sheet');sh.innerHTML=payDone();sh.scrollTop=0;$('#shT').focus();log('purchase','Preview only: nothing was charged');render()},
- 'ob-next':()=>{const o=S.ob;if(!o)return;if(o.step===1&&!o.stage)return;if(o.step>=4){obFinish();return}o.step++;haptic('light');obRender(1)},
+ 'ob-next':()=>{const o=S.ob;if(!o)return;if(o.step===1&&!o.stage)return;if(o.step===2&&!o.goal)return;if(o.step>=5){obFinish();return}o.step++;if(o.step===5)haptic('success','plan ready');else haptic('light');obRender(1)},
  'ob-back':()=>{const o=S.ob;if(!o||!o.step)return;o.step--;obRender(-1)},
  'ob-skip':()=>obFinish(),
  'ob-stage':id=>{if(!STAGES[id])return;S.ob.stage=id;haptic('selection');obRender(0)},
+ 'ob-goal':id=>{if(!GOALS[id])return;S.ob.goal=id;haptic('selection');obRender(0)},
  'ob-space':id=>{if(!SPACES[id])return;S.ob.space=id;haptic('selection');obRender(0)},
  'ob-unit':a=>{S.unitF=a==='f';save();haptic('selection');obRender(0)},
  'ob-leaf':a=>{S.ob.leafKnown=a==='y';haptic('selection');obRender(0)},
@@ -1239,7 +1241,7 @@ const ACT={
 };
 
 /* ---------- events ---------- */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');lastAct=Date.now();if(!b||b.disabled)return;if(b.id&&!b.closest('#scrim')){clickedId=b.id;clickedAt=Date.now()}const f=ACT[b.dataset.act];f&&f(b.dataset.arg,b,e)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');lastAct=Date.now();if(!b||b.disabled)return;if(b.id&&!b.closest('#scrim')){clickedId=b.id;clickedAt=Date.now()}const f=ACT[b.dataset.act],n0=hapN;f&&f(b.dataset.arg,b,e);if(hapN===n0&&b.dataset.act!=='hold')haptic('selection')});
 document.getElementById('scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeSheet()});
 function err(k,m){const p=$('#err-'+k),n=$('#num-'+k);if(!p)return;p.hidden=!m;p.textContent=m;if(m)n.setAttribute('aria-invalid','true');else n.removeAttribute('aria-invalid')}
 function setV(k,v,src){S.cand[k]=v;S.pairIds=null;if(S.peek){S.peek=S.peekLock=false;const b=$('#t-orig');b&&b.setAttribute('aria-pressed','false')}
@@ -1287,7 +1289,7 @@ function render(){const ae=document.activeElement,fid=ae&&ae!==document.body&&ae
  document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.arg===S.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  dock();if(S.tab==='calculate')updCalc();else if(S.tab==='tools')(S.toolSub==='map'?updMap():updTools());else pill();drawCharts();
  if(fid){const el=document.getElementById(fid);if(el&&el!==document.activeElement&&!el.closest('[inert]'))el.focus({preventScroll:true})}
- if(S.scrollTo){const el=$(S.scrollTo);S.scrollTo='';el&&setTimeout(()=>window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-(parseFloat(getComputedStyle(el).scrollMarginTop)||0))),0)}
+ if(S.scrollTo){const el=$(S.scrollTo);S.scrollTo='';el&&setTimeout(()=>window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-(parseFloat(getComputedStyle(el).scrollMarginTop)||0))),150)}
  maybeReview()}
 const SHOTS={
  'shot-dial':()=>{S.pro=false;S.stage='flower';S.tab='calculate';S.base={...EX};S.cand={...EX};S.baseKind='example';S.leafMode='measured'},
@@ -1302,11 +1304,11 @@ const SHOTS={
  'shot-map':()=>{S.tab='tools';S.toolSub='map';S.base={...EX};S.cand={...EX,rh:63};S.baseKind='example';S.leafMode='measured'},
  'shot-onboard':()=>{S.tab='calculate';S.base={...EX};S.cand={...EX};S.baseKind='example';return'welcome'},
  'shot-paywall':()=>{S.tab='calculate';S.pro=false;S.elig='eligible';S.plan='year';S.base={...EX};S.cand={...EX};S.baseKind='example';return'paywall'}};
-function route(){const h=(location.hash||'').slice(1),mw=h.match(/^(shot-)?welcome(?:-([0-4]))?$/);
+function route(){const h=(location.hash||'').slice(1),mw=h.match(/^(shot-)?welcome(?:-([0-5]))?$/);
  if(mw){if(mw[1]){S.demo=true;S.night=false;S.entry=null;S.pairIds=null;S.compareAir=false;S.peek=S.peekLock=false;S.unitF=true;S.ai=null;S.stage='veg';S.tab='calculate';S.sub='';S.base={...EX};S.cand={...EX};S.baseKind='example'}return'welcome:'+(mw[2]||0)}
  if(SHOTS[h]){S.demo=true;S.night=false;S.entry=null;S.pairIds=null;S.compareAir=false;S.peek=S.peekLock=false;S.unitF=true;S.ai=null;S.stage='veg';S.sub='';return SHOTS[h]()||''}
  if(['calculate','insights','history','tools'].includes(h)){S.tab=h;S.sub=''}if(h==='welcome')return'welcome';if(h==='paywall'){S.tab='calculate';S.sub='';return'paywall'}return''}
-function routeAct(ra){if(String(ra).startsWith('welcome')){obStart();const n=+(String(ra).split(':')[1]||0);if(n){S.ob.stage='veg';S.ob.step=n;obRender(1)}}else if(!ra&&!S.onboarded&&!S.demo)obStart();else if(ra==='paywall'){closeSheet();openPay('onboard')}}
+function routeAct(ra){if(String(ra).startsWith('welcome')){obStart();const n=+(String(ra).split(':')[1]||0);if(n){S.ob.stage='veg';if(n>2)S.ob.goal='mold';S.ob.step=n;obRender(1)}}else if(!ra&&!S.onboarded&&!S.demo)obStart();else if(ra==='paywall'){closeSheet();openPay('onboard')}}
 window.addEventListener('hashchange',()=>{const ra=route();if(!ra&&S.ob)return;render();window.scrollTo(0,0);routeAct(ra||'x')});
 try{const bars=new ResizeObserver(()=>{const h=($('#dock').hidden?0:$('#dock').offsetHeight)+$('#tabs').offsetHeight;document.documentElement.style.setProperty('--pad',(h+24)+'px')});bars.observe($('#dock'));bars.observe($('#tabs'))}catch(e){}
 let lastW=0;try{const charts=new ResizeObserver(()=>{const w=$('#view').clientWidth;if(w!==lastW){lastW=w;drawCharts()}});charts.observe($('#view'))}catch(e){}
