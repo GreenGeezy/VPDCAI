@@ -11,8 +11,28 @@
 #       SUPPORT_URL          public support page (or a mailto: link)
 #       APP_STORE_ID         numeric Apple ID of the app record (App Store Connect > App Information)
 #       TERMS_URL            optional; defaults to Apple's standard EULA
+# convex-deploy  manual: deploys convex/ (functions, schema, hourly cleanup) to production. Needs an
+#   environment variable group named convex_deploy with CONVEX_DEPLOY_KEY (a production deploy key from
+#   the Convex dashboard, Settings > Deploy keys), marked secure.
 # Secrets never go here: OPENROUTER_API_KEY and REVENUECAT_SECRET_KEY live only in Convex.
 workflows:
+  convex-deploy:
+    name: Deploy the Convex backend
+    instance_type: linux_x2
+    max_build_duration: 15
+    environment:
+      node: 24
+      groups:
+        - convex_deploy
+    scripts:
+      - name: Install and test
+        script: |
+          set -eu
+          npm ci
+          npm test
+      - name: Deploy to the production deployment of the key
+        script: npx convex deploy --message "Codemagic build ${CM_BUILD_ID:-manual}"
+
   ios-check:
     name: iOS check (tests + unsigned simulator build)
     instance_type: mac_mini_m2

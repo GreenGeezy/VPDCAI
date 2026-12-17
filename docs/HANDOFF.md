@@ -1,154 +1,219 @@
-# VPD Calculator AI: launch handoff
+# VPD Calculator AI: launch handoff for Gemini
 
-This document hands the first App Store release of VPD Calculator AI to the next agent. It states goals, facts and constraints, and leaves the how to you. Read it with the repository (`GreenGeezy/VPDCAI`, branch `main`).
+**Repository:** https://github.com/GreenGeezy/VPDCAI (branch `main`)
+**App:** VPD Calculator AI, iPhone only, bundle ID `com.mastergrowbot.vpdcalculatorai`. The App Store Connect app record already exists.
+**Your tools:** Chrome DevTools in the founder's browser (GitHub, App Store Connect, Convex, OpenRouter, RevenueCat, Codemagic), plus a terminal if you have one. Everything below can be done from the browser.
 
-## 1. Mission
+## 1. Your mission
 
-Ship version 1.0 of **VPD Calculator AI** for iPhone, get it approved on the first review, and start earning subscription revenue as soon as possible, with no broken flows and no surprise costs.
+Take VPD Calculator AI from finished code to **approved and live on the App Store**, earning subscription revenue as fast as possible, with no errors and no surprise costs.
 
-**Done means:**
-- The app is live on the App Store, iPhone only, with both subscriptions approved and purchasable.
-- AI insights work in production through the Convex backend, capped at $3.50 a month.
-- The listing (screenshots, text, privacy labels, age rating) is complete, accurate and converts.
-- Every check in section 6 passes on a real iPhone running the TestFlight build.
+You own everything that is left:
+- the logo and app icon;
+- the backend (Convex) and the AI key (OpenRouter);
+- subscriptions (RevenueCat and App Store Connect);
+- builds (Codemagic and TestFlight);
+- testing on an iPhone;
+- screenshots;
+- **every page in App Store Connect**, through Prepare for Submission;
+- submission and any follow-up with App Review.
 
-## 2. Ground rules (do not break these)
+This document gives goals, facts and limits. How you do each step is up to you. If something here is out of date (a dashboard moved, a rule changed), trust what you see and adapt.
 
-1. **Secrets stay server-side.** `OPENROUTER_API_KEY` and `REVENUECAT_SECRET_KEY` live only in the Convex environment. Never in Git, the app bundle, Codemagic, chat transcripts, screenshots or analytics. The only key that ships in the app is RevenueCat's *public* Apple SDK key (`appl_...`).
-2. **Only this product.** Do not touch other apps, accounts or projects (for example the founder's other Supabase project, "MasterGrowbot AI"). No purchases beyond what the founder approves.
-3. **Honest claims only.** Advertise only features that work in the build you submit. The app never measures anything itself: the grower types readings in. Never say "sensor", "monitor" or "automatic".
-4. **Privacy as promised.** Readings stay on the phone. AI requests send numbers only, to zero-retention providers with safety retention off. `site/privacy.html` describes exactly this: keep it true.
-5. **Apple's rules.** One subscription group, prices from the store (never hard-coded in copy), full terms shown before purchase, Apple's own rating prompt only (no custom review dialogs, surveys, star pickers or incentives).
-6. **Ask the founder** before anything irreversible or public that this document doesn't already cover.
+**The founder** gives you access, approves anything that costs money or is legally binding, and provides personal and business details (developer name, support email, tax, banking). Ask for these in one message, up front.
 
-## 3. What is already built
+## 2. Rules you must not break
 
-| Area | State |
-| --- | --- |
-| App (`artifact/index.html`) | Single-file app: leaf VPD calculator, exact humidity fix, VPD map, history, rooms, insights, onboarding, paywall, reminders, CSV export, rating timing. 20 built-in tests pass. Works offline. |
-| Native shell (`ios/`, `app/native.js`) | Capacitor 8.7.1, Swift Package Manager, iPhone only, portrait, iOS 15+. Plugins: RevenueCat, haptics, preferences, local notifications, browser, filesystem, share, Apple rating prompt. Real icon and launch screen. |
-| Store build (`tools/build-www.mjs`) | `npm run build` writes `www/` in release mode: no Preview labels, no QA screen, strict CSP, real purchases, real AI endpoint. Config comes from environment variables (section 8). |
-| Backend (`convex/`) | `POST /ai/insight` and `POST /ai/report`. Validates input, checks Pro with RevenueCat, enforces 8 insights per user per rolling 7 days, a global hourly limit, an atomic monthly budget with alerts at $2 and $3, a kill switch, and hourly cleanup. |
-| AI contract (`convex/lib/insight.ts`) | The model only picks fact IDs and labels from fixed lists; the app writes the sentence from the grower's own numbers. Invented IDs and false "in zone" claims are rejected or corrected on the server and again in the app. |
-| Policy site (`site/`) | `index.html`, `privacy.html`, `support.html`, with placeholders `{{DEVELOPER_NAME}}`, `{{SUPPORT_EMAIL}}`, `{{EFFECTIVE_DATE}}`, `{{APP_STORE_URL}}`. |
-| CI (`codemagic.yaml`) | `ios-check` (tests plus unsigned simulator build) and `ios-release` (signed build to TestFlight). |
-| Tests | `npm test`: 32 tests across the AI contract, the full server flow against an in-memory database, and the release build (including a secret scan). |
+1. **Secrets stay secret.** The OpenRouter key and the RevenueCat secret key go only into Convex's environment variables. The Convex deploy key goes only into a secure Codemagic variable. Never put them in GitHub, the app, screenshots, documents or chat messages. The only key that ships inside the app is RevenueCat's public Apple key (`appl_...`).
+2. **This product only.** Don't touch the founder's other apps, projects or accounts (for example the Supabase project "MasterGrowbot AI").
+3. **Honest claims.** Advertise only what works in the build you submit. The app never measures anything: growers type in their readings. Never say "sensor", "monitor" or "automatic".
+4. **Store-safe wording.** Keep cannabis, marijuana and drug words and imagery out of the name, icon, screenshots, description, keywords and promotional text. The audience is indoor growers: grow tents, grow rooms, greenhouses, hydroponics and houseplants.
+5. **Apple's rules:**
+   - Full subscription terms before purchase, prices from the store, Restore, Manage.
+   - Apple's own rating prompt only. No custom review screens, surveys, star pickers or rewards for reviews.
+6. **Privacy as promised.** Readings stay on the phone. AI requests send numbers only, to providers that keep no copy and have safety retention off. The privacy policy (`site/privacy.html`) and the App Privacy answers must say exactly what the app does.
+7. **No surprise spending.** Ask the founder before paying for anything.
 
-**Pricing (final, from the founder):** Pro Weekly $3.99 and Pro Yearly $29.99 (US), both auto-renewing, both with a 3-day free trial for eligible new subscribers, in one subscription group. Free forever: the calculator, the exact fix and the VPD map. Pro: AI insights (8 per 7 days), week in zone, every tent, full grow log with CSV.
+## 3. What is already built (and tested)
 
-## 4. Workstreams
+- **The app** (`artifact/index.html`):
+  - leaf VPD calculator with stage targets and the exact humidity fix;
+  - VPD map, history, multiple tents, week in zone, AI insights;
+  - onboarding, including a "Not growing yet" path, and a high-converting paywall;
+  - reminders, CSV export, light theme, haptics. Works offline.
+- **The iOS shell** (`ios/`, `app/native.js`): Capacitor 8 with RevenueCat purchases, haptics, notifications, sharing and Apple's rating prompt. iPhone only, portrait, iOS 15+. The privacy manifest is in place.
+- **The store build** (`npm run build`, run by Codemagic): turns the app into the store version. It reads its settings from Codemagic variables and refuses to build if one is missing.
+- **The AI backend** (`convex/`):
+  - checks that the user has Pro (via RevenueCat);
+  - allows 8 insights per user per 7 days;
+  - caps spend at $3.50 a month, with alerts at $2 and $3, and has an off switch;
+  - deletes old usage records every hour.
+  - The model only chooses from the grower's own facts; the app writes every number.
+- **Pages** in `site/` (privacy policy, support, landing), with placeholders to fill in: `{{DEVELOPER_NAME}}`, `{{SUPPORT_EMAIL}}`, `{{EFFECTIVE_DATE}}`, `{{APP_STORE_URL}}`.
+- **Codemagic** (`codemagic.yaml`): `convex-deploy` (deploys the backend), `ios-check` (tests plus a test build on every push) and `ios-release` (signed build to TestFlight).
+- **Tests:** 32 automated tests (`npm test`) plus 20 built-in app tests all pass.
+- **The current icon and launch screen are placeholders**, made from the app's dial mark. Replace them with your logo.
 
-They are listed in dependency order. Each has a goal and the facts you need.
+**Pricing (founder's final decision):** Pro Weekly $3.99 and Pro Yearly $29.99 (US), both auto-renewing, each with a 3-day free trial for eligible new subscribers, in one subscription group.
+- Free forever: the calculator, the exact fix and the VPD map.
+- Pro adds AI insights (8 per 7 days), week in zone, every tent, and the full grow log with CSV export.
 
-### A. Backend on Convex
-**Goal:** a production Convex deployment serving `convex/`, with its HTTP URL (`https://<deployment>.convex.site`) known.
-- Use the founder's existing Convex account if its free plan allows another project (free plan limits are per team; the founder's notes ask for a separate free project). If it doesn't, create a new free Convex account, or tell the founder before choosing another free backend.
-- The first `npx convex dev` (or deploy) generates `convex/_generated/`. Commit it. Then `npm run typecheck` should pass.
-- Environment variables (Convex dashboard > Settings > Environment variables):
-  - Required: `OPENROUTER_API_KEY`, `REVENUECAT_SECRET_KEY` (a RevenueCat **v1** secret key, `sk_...`; the server calls `GET /v1/subscribers/{id}`), and `AI_ENABLED=true` set **last**, once everything else works.
-  - Optional, with safe defaults: `OPENROUTER_MODELS`, `AI_MONTHLY_CAP_USD` (3.5), `AI_ALERT_USD` ("2,3"), `ALERT_WEBHOOK_URL` (gets a JSON POST when spend crosses an alert), `AI_WEEKLY_LIMIT` (8), `PRO_ENTITLEMENT` (vpd_pro), plus per-call ceilings listed in `convex/lib/insight.ts` (`readSettings`).
-- Kill switch: set `AI_ENABLED` to anything but `true`. The app falls back to its local summary instantly.
-- Spend check: run `ai:monthSummary` from the Convex dashboard's Functions tab.
+## 4. Your tasks
 
-### B. OpenRouter and the AI model
-**Goal:** AI insights that are accurate, private and nearly free.
-- Create a **dedicated** OpenRouter key for this app with a **$4 monthly limit that resets**, and no auto top-up. In the account's privacy settings, keep training on prompts off and prefer zero-data-retention endpoints. The server also enforces ZDR on every request.
-- **Model decision (December 2026):** primary `anthropic/claude-haiku-5.5`, pinned to Amazon Bedrock and Google Vertex; fallback `openai/gpt-6-luna`, pinned to Azure. Why:
-  - Highest intelligence of the small models and the lowest hallucination rate.
-  - $0.10 / $0.50 per million tokens, about $0.12 per 1,000 insights.
-  - Its zero-retention endpoints have provider safety retention off.
-  - Gemini Flash was evaluated and rejected: every zero-retention Gemini endpoint keeps prompts for safety review, which breaks the privacy promise. It also costs about 8x more per insight.
-  - The full rationale is in the comment above `KNOWN` in `convex/lib/insight.ts`.
-- Before changing models, run `OPENROUTER_API_KEY=... npm run ai:eval`. It scores candidates on 12 labelled synthetic cases (validity, accuracy, latency, real cost) and stops at $0.25. Any model you adopt must have zero-retention endpoints with safety retention off. Pin those providers in `KNOWN`.
+They are listed in a workable order; run them in parallel where you can. Each has a goal and the facts you need.
 
-### C. Subscriptions: App Store Connect and RevenueCat
-**Goal:** both plans purchasable with a 3-day trial, restorable, and verified server-side.
-- App Store Connect already has the app record "VPD Calculator AI" (bundle ID `com.mastergrowbot.vpdcalculatorai`). Make sure the **Paid Apps agreement, tax and banking are active**: without them, purchases fail in review.
-- Create one subscription group (for example "VPD Calculator AI Pro") with two products: weekly ($3.99) and yearly ($29.99). Each gets a 3-day free introductory offer for new subscribers, localized display names and descriptions, and the review screenshot Apple asks for (the paywall).
-- **Prices.** Let Apple derive other storefronts from the US price unless the founder says otherwise. The app reads localized prices from the store.
-- **RevenueCat setup:**
-  - Create a project and an iOS app for the bundle ID, connected to App Store Connect (In-App Purchase key, plus the App Store Connect API key for product import).
-  - Import both products. Create the entitlement **`vpd_pro`** and attach both products.
-  - Make a default offering with the standard **Weekly** and **Annual** packages. The app picks packages by type, so product IDs are your choice.
-- Keys: the public Apple SDK key becomes `REVENUECAT_IOS_KEY` in Codemagic. A v1 secret key goes into Convex only.
-- The first subscriptions must be submitted **together with the app version** (version page > In-App Purchases and Subscriptions).
+### 4.1 Logo and app icon
+**Goal:** a distinctive, premium logo that reads clearly at small sizes and signals "dial in your grow room", used as the app icon and on the launch screen.
+- **App icon:** 1024 x 1024 PNG with no transparency and no rounded corners (iOS rounds them). Replace `ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png`. Keep the same file name.
+- **Launch screen:** three identical 2732 x 2732 PNGs in `ios/App/App/Assets.xcassets/Splash.imageset/`. The background colour is set in `ios/App/App/Base.lproj/LaunchScreen.storyboard`.
+- **Optional:** update the small in-app logo (`const LOGO=` in `artifact/index.html`) to match.
+- **Palette:** the app uses deep pine green, lime and warm ivory. Stay consistent unless you have a better idea.
+- No cannabis leaf.
+- `tools/make-icon.mjs` shows how the placeholder was produced.
 
-### D. Policy and support pages
-**Goal:** public, permanent URLs for Privacy Policy, Support and (optionally) Marketing.
-- Host `site/` on any free static host (for example Cloudflare Pages, Netlify or GitHub Pages). `site/_headers` carries security headers for hosts that read it.
-- Fill in the placeholders. The support address must be one the founder monitors. Check that the privacy page still matches what the app does.
-- Terms of Use: the app links to Apple's standard EULA. Keep the EULA field as Apple's standard license, or add a custom one, but then update `TERMS_URL`.
+### 4.2 Backend: Convex
+**Goal:** the backend deployed to production and its address known.
+- **Account:** use the founder's existing Convex account if its free plan allows another project. Otherwise create a new free Convex account, or ask the founder before picking another free backend.
+- **Deploy:**
+  1. Create the project.
+  2. Create a production deploy key and store it as `CONVEX_DEPLOY_KEY` in a secure Codemagic variable group named `convex_deploy`.
+  3. Run the `convex-deploy` workflow. With a terminal, `npx convex deploy` works too.
+- **Address:** the production HTTP address looks like `https://<name>.convex.site`. It becomes `CONVEX_SITE_URL` for the app build.
+- **Environment variables** (Convex dashboard):
+  - `OPENROUTER_API_KEY` and `REVENUECAT_SECRET_KEY`. The RevenueCat key must be a **v1 secret key** starting `sk_`, because the server calls RevenueCat's v1 subscriber endpoint.
+  - Then `AI_ENABLED=true`, set **last**, once the rest works.
+  - Optional, with safe defaults: `OPENROUTER_MODELS` (comma-separated, primary first), `AI_MONTHLY_CAP_USD` (3.5), `AI_ALERT_USD` ("2,3"), `ALERT_WEBHOOK_URL`, `AI_WEEKLY_LIMIT` (8).
+- **Off switch:** set `AI_ENABLED` to anything other than `true`; the app falls back to its local summary.
+- **Spend check:** run `ai:monthSummary` from the dashboard's Functions page.
 
-### E. Builds: Codemagic to TestFlight
-**Goal:** a signed build from `main` in TestFlight.
-- Connect the repository in Codemagic. Add an App Store Connect API key integration and put its name in `codemagic.yaml` (`REPLACE_WITH_APP_STORE_CONNECT_INTEGRATION_NAME`).
-- Set up App Store distribution signing for the bundle ID; Codemagic can create the certificate and profile through the integration.
-- Create the environment variable group **`vpd_release`**:
-  - `CONVEX_SITE_URL`, `REVENUECAT_IOS_KEY`, `PRIVACY_URL`, `SUPPORT_URL` and `APP_STORE_ID` (the numeric Apple ID of the app).
-  - Optionally `TERMS_URL`.
-  - The workflow sets `REQUIRE_RELEASE_CONFIG=1`, so a build missing any of them fails instead of shipping broken.
-- `ios-check` runs on every push. Run `ios-release` manually; it bumps the build number past the latest one in App Store Connect and uploads to TestFlight.
+### 4.3 AI: OpenRouter key and model
+**Goal:** insights that are accurate, private and nearly free.
+- **The key:** in the founder's OpenRouter account, create a key used only by this app.
+  - Credit limit: $4 that resets monthly, with no auto top-up.
+  - Account privacy settings: no training on prompts, zero-data-retention endpoints preferred.
+  - Put the key in Convex only.
+- **Choosing the model:** review the models in the founder's account and choose the best fit. The task is to read a few numbers and pick, from fixed lists, the facts and labels that matter. It needs accuracy and instruction-following, not world knowledge.
+- **Hard requirement:** the model's providers must offer zero data retention **with safety retention off**.
+- **Current default:**
+  - `anthropic/claude-haiku-5.5` on Amazon Bedrock or Google Vertex, with `openai/gpt-6-luna` on Azure as fallback. About $0.12 per 1,000 insights.
+  - Gemini Flash models were ruled out because their zero-retention endpoints keep safety retention, and they cost about 8x more.
+  - The reasoning is in `convex/lib/insight.ts` (the comment above `KNOWN`).
+- **To change models:** set `OPENROUTER_MODELS`. Make sure the new model's providers are pinned in `KNOWN` the same way. With a terminal, `npm run ai:eval` scores models on 12 test cases for under $0.25.
 
-### F. Store listing
-**Goal:** a product page that converts and passes review on the first try.
-- **Screenshots** for the 6.9-inch iPhone size, from **real captures of the release build** on an iPhone (TestFlight). iPhone only, so no iPad set.
-  - Lead with the outcome: the dial plus the exact humidity fix. Then: why it changed (AI insight), week in zone, every tent, the VPD map, and the free tools.
-  - Short benefit captions. `artifact/screens/` holds prototype renders and a captioned frame (`frame.html`) to reuse as a layout reference; replace the inner image with real captures.
-- **Text.** Name "VPD Calculator AI". A subtitle that states the benefit. Description, keywords and promotional text aimed at indoor growers: grow tents, grow rooms, greenhouses, hydroponics, houseplants.
-  - Keep cannabis and drug terms out of all metadata and images.
-  - The description must spell out subscription terms: names, prices, durations, the trial, auto-renewal, how to cancel, and links to Terms of Use and the Privacy Policy.
-- **App Privacy labels** must match `site/privacy.html` and `ios/App/App/PrivacyInfo.xcprivacy`. The manifest currently declares User ID and Purchase History, both for app functionality, not linked and not used for tracking. Use Apple's definitions to decide whether the numbers sent for an AI insight (processed, never stored) need a label; when in doubt, disclose.
-- **Age rating:** answer the questionnaire honestly for the app as built (no user-generated content, no open-ended chat).
-- **Category:** Utilities or Productivity, whichever fits the competition better. Lifestyle is the alternative.
-- **App Review notes.** No account or login. Pro is a sandbox purchase.
-  - To see AI: buy Pro, add two readings (or use the example), open Insights, tap Explain with AI, accept the consent.
-  - The AI only picks which of the grower's numbers to highlight; every number shown comes from their readings.
-  - Optional AI, consent first, withdrawable in Settings.
+### 4.4 Subscriptions: App Store Connect and RevenueCat
+**Goal:** both plans purchasable with a 3-day free trial, restorable, and recognized by the backend.
+- **Agreements:** in App Store Connect, the Paid Apps agreement, tax and banking must be active, or purchases fail in review.
+- **Subscriptions:**
+  - One subscription group with the weekly and yearly products.
+  - Each needs a 3-day free introductory offer, localized names and descriptions, and a review screenshot of the paywall.
+  - Let Apple set other countries' prices from the US price unless the founder says otherwise.
+- **RevenueCat:**
+  - Create a project and an iOS app for the bundle ID, connected to App Store Connect, with its in-app purchase key and API key.
+  - Import both products and attach them to the entitlement **`vpd_pro`**.
+  - Make a default offering with the standard **Weekly** and **Annual** packages. Product IDs are your choice: the app picks packages by type.
+- **Keys:** the public Apple key becomes `REVENUECAT_IOS_KEY` in Codemagic. A v1 secret key goes into Convex only.
+- **Submit together:** the first subscriptions must be submitted **with** version 1.0 (version page, In-App Purchases and Subscriptions section).
 
-### G. Submit and respond
-**Goal:** approval, then release.
-- Submit the version with both subscriptions attached. Use manual release if the founder wants to time the launch, otherwise automatic.
-- If review raises an issue, fix the cause (in code or metadata), reply in Resolution Center, and resubmit quickly. Common causes: subscription terms not visible enough, restore missing, metadata promising features that don't exist, privacy label mismatches, a broken link.
+### 4.5 Privacy, support and landing pages
+**Goal:** public, permanent URLs for the Privacy Policy, Support and Marketing pages.
+- Host `site/` on a free static host (for example Cloudflare Pages, Netlify or GitHub Pages).
+- Fill in the placeholders with the founder's details. The support email must be one the founder reads.
+- Re-read the privacy page against the app before publishing it.
+- Terms of Use: the app links to Apple's standard license agreement. Keep that unless the founder wants a custom one.
 
-## 5. Revenue levers (after approval, in rough priority)
+### 4.6 Builds: Codemagic to TestFlight
+**Goal:** a signed build of `main` in TestFlight.
+- **Setup:** connect the repository in Codemagic and add an App Store Connect API key integration. Put its name in `codemagic.yaml`, replacing `REPLACE_WITH_APP_STORE_CONNECT_INTEGRATION_NAME`; you can edit the file in GitHub's web editor. Set up App Store distribution signing for the bundle ID.
+- **Variable group `vpd_release`:**
+  - `CONVEX_SITE_URL`
+  - `REVENUECAT_IOS_KEY`
+  - `PRIVACY_URL`
+  - `SUPPORT_URL`
+  - `APP_STORE_ID`: the app's numeric Apple ID, from App Information.
+  - Optional: `TERMS_URL`.
+- **Build:** run `ios-release`. It tests, builds, numbers the build and uploads it to TestFlight.
 
-1. Product page optimization in App Store Connect: A/B test the first screenshot and the subtitle.
-2. Apple Search Ads Basic or Advanced on exact-intent keywords ("vpd calculator", "grow room humidity"), with a small daily cap. Scale what pays back within the trial window.
-3. Keep yearly as the highlighted default. Watch trial-to-paid by plan in RevenueCat; consider a win-back or promotional offer for lapsed subscribers once there is data.
-4. Ratings: the app requests Apple's prompt only after real use (3 use days, 2 comparisons, at an idle moment). Answer reviews in App Store Connect.
-5. Custom product pages for distinct audiences (tents, greenhouses, hydroponics), each with its own screenshots and Search Ads ad group.
-6. Android (Google Play) later: `android/` exists, but its icons are still Capacitor defaults and it has not been tested.
+### 4.7 Test on a real iPhone (TestFlight)
+**Goal:** proof that everything a reviewer or customer touches works.
+- **Onboarding and paywall:** onboarding works for each stage, including "Not growing yet". The paywall shows local prices, "Start 3-day free trial" only when eligible, full terms, Restore and Manage. "Continue with free" works.
+- **Purchases:** a sandbox purchase of each plan unlocks Pro immediately. Restore works after reinstalling.
+- **AI:** consent first, then a real insight with an "of 8" counter. Report works. With no internet, or with AI switched off, the app shows a local summary and doesn't crash.
+- **Everything else:** reminders, CSV export and haptics work. No "Preview" text anywhere. Large text and VoiceOver are usable.
+- **Fixes:** fix whatever fails and commit to `main`. `npm test` must keep passing.
 
-## 6. Acceptance checks on a real iPhone (TestFlight)
+### 4.8 Screenshots
+**Goal:** a set of 6.9-inch iPhone screenshots that sells the app in the first two images and passes review.
+- Capture real screens of the TestFlight build. Add short benefit captions in a clean frame. Apple allows up to 10; iPhone only, so no iPad set.
+- **Lead with the outcome:** the dial plus the exact humidity fix. Then: why it changed (AI), week in zone, every tent side by side, the VPD map, and the free tools.
+- **Reference only:** `artifact/screens/` has prototype layouts and a captioned frame (`frame.html`).
 
-- First launch: onboarding works for every stage, including "Not growing yet". The paywall shows localized prices, "Start 3-day free trial" only when eligible, and full terms, links and Restore. "Continue with free" works.
-- Sandbox purchase of each plan. Pro unlocks immediately. A trial-ending reminder is scheduled only if notifications are allowed. Restore works after reinstall. Manage opens Apple's subscription page.
-- AI: consent sheet, a real insight with citations, the "of 8" counter. Report works. Airplane mode gives the local summary with no crash. `AI_ENABLED=false` gives the local summary too.
-- Reminders fire. CSV export opens the share sheet. Haptics feel right. No "Preview" text anywhere. Light theme only. Dynamic Type and VoiceOver are usable.
-- Convex dashboard: usage rows appear without readings; `ai:monthSummary` shows spend; nothing secret in logs.
+### 4.9 Every App Store Connect page, through Prepare for Submission
+**Goal:** every section complete, accurate and persuasive, with nothing App Store Connect flags as missing.
+- **App Information:**
+  - Name "VPD Calculator AI" and a benefit-led subtitle.
+  - Category: Utilities, Productivity or Lifestyle; pick by competition.
+  - Content rights, age rating (answer honestly: no user content, no open chat), Privacy Policy URL, license agreement.
+- **Pricing and Availability:** a free app with subscriptions; countries are the founder's choice (default: all).
+- **App Privacy:** answers that match the privacy policy and `ios/App/App/PrivacyInfo.xcprivacy`.
+  - The manifest declares User ID and Purchase History, for app functionality, not linked to identity, not used for tracking.
+  - Decide from Apple's definitions whether the numbers sent for an AI insight (used once, never stored) need a label. When in doubt, disclose.
+- **Subscriptions:** as in 4.4.
+- **Version 1.0, Prepare for Submission:**
+  - Screenshots, promotional text, description, keywords, and support and marketing URLs.
+  - Copyright, the TestFlight build, and the release method (ask the founder: automatic or manual).
+  - The description must spell out the subscription terms: names, prices, lengths, the trial, auto-renewal, how to cancel, and links to Terms of Use and the Privacy Policy.
+- **App Review information:**
+  - No sign-in needed. Pro can be bought in the sandbox.
+  - How to see AI: add two readings (or use the example), open Insights, tap **Explain with AI**, accept the consent.
+  - Explain that the AI only chooses which of the grower's own numbers to highlight.
+  - Add the founder's contact details.
+- **Anything else** App Store Connect shows as incomplete (for example TestFlight test information or accessibility details). Complete it.
 
-## 7. Known limits and risks
+### 4.10 Submit and get approved
+**Goal:** approval on the first review, then release.
+- Submit version 1.0 with both subscriptions attached.
+- If Apple raises an issue, fix the cause, reply in App Review, and resubmit the same day.
+- Common causes: subscription terms not clear enough, broken links, metadata promising something the app doesn't do, privacy answers that don't match.
 
-- **Anonymous IDs.** RevenueCat anonymous IDs act like bearer tokens: someone who copies a subscriber's ID could spend that subscriber's 8 weekly insights. Global caps bound the cost. Add Apple App Attest in a later version.
-- **Generated files.** `convex/_generated/` doesn't exist until the first Convex deploy. Tests don't need it; `npm run typecheck` does.
-- **Rating prompt.** Apple may show it rarely, or never, in TestFlight. That is expected.
-- **Prototype mode.** The Claude-hosted prototype (`artifact/index.html` served as is) is always in preview mode: nothing charged, no model called. Only `npm run build` output is the store app.
+## 5. After approval: revenue, fast
 
-## 8. Reference
+Propose these to the founder with expected cost and payoff:
+1. Product page tests in App Store Connect (first screenshot, subtitle).
+2. Apple Search Ads on exact-intent searches ("vpd calculator", "grow room humidity") with a small daily cap. Scale only what pays back.
+3. Keep Yearly as the highlighted default. Watch trial-to-paid in RevenueCat. Add win-back offers once there is data.
+4. Answer reviews. The app asks for ratings only after real use, through Apple's prompt.
+5. Custom product pages per audience (tents, greenhouses, hydroponics).
+6. Android later: `android/` exists but isn't tested and still has default icons.
 
-**Build-time variables** (Codemagic group `vpd_release`, read by `tools/build-www.mjs`): `CONVEX_SITE_URL`, `REVENUECAT_IOS_KEY`, `PRIVACY_URL`, `SUPPORT_URL`, `APP_STORE_ID`, optional `TERMS_URL`, `PRO_ENTITLEMENT`, `REVENUECAT_ANDROID_KEY`. `REQUIRE_RELEASE_CONFIG=1` makes missing values fatal.
+## 6. When you're done
 
-**Commands**
+Send the founder a summary covering:
+- the App Store link, the product IDs and the RevenueCat offering;
+- the Convex production address, and where every setting lives (never the secret values);
+- what you tested and how;
+- anything still open.
+
+## 7. Reference
+
+**Files:**
+- `artifact/index.html`: the app.
+- `app/native.js`: the bridge to iOS features.
+- `convex/http.ts`: the endpoints.
+- `convex/ai.ts`: limits, budget, cleanup.
+- `convex/lib/insight.ts`: AI rules, model choice, settings.
+- `ios/App/App/Info.plist` and `ios/App/App/PrivacyInfo.xcprivacy`.
+- `site/`: public pages.
+- `codemagic.yaml`: builds.
+- `docs/founder/AI-and-trials.md`: the founder's original product rules.
+
+**Commands** (if you have a terminal):
 
 | Command | What it does |
 | --- | --- |
 | `npm ci` then `npm test` | Install and run all 32 tests |
-| `npm run build` | Release web bundle in `www/` |
-| `npx cap sync ios` | Copy the bundle and plugins into the iOS project |
-| `npm run serve` | Prototype at http://127.0.0.1:5179 (`#welcome`, `#paywall`) |
-| `node tools/mock-ai.mjs 5181` | Fake AI endpoint for testing a release build in a browser |
-| `npm run ai:eval` | Score OpenRouter models on the insight task |
-| `node tools/make-icon.mjs` | Regenerate the app icon and launch screen |
-| `npm run convex:dev` / `npm run convex:deploy` | Run or deploy the backend |
-
-**Key files:** `app/native.js` (native bridge), `convex/http.ts` (endpoints), `convex/ai.ts` (limits, budget, cleanup), `convex/lib/insight.ts` (AI contract, model choice, settings), `ios/App/App/Info.plist`, `ios/App/App/PrivacyInfo.xcprivacy`, `docs/founder/AI-and-trials.md` (the founder's original product rules).
+| `npm run serve` | Preview the app at http://127.0.0.1:5179 (add `#welcome` or `#paywall`) |
+| `npm run build` | Build the store version into `www/` |
+| `npx cap sync ios` | Copy the build into the iOS project |
+| `npm run convex:deploy` | Deploy the backend |
+| `npm run ai:eval` | Score AI models |
+| `node tools/make-icon.mjs` | Regenerate the placeholder icon |
