@@ -408,7 +408,7 @@ fieldset input{width:20px;height:20px;accent-color:var(--color-primary)}
 .obt{display:flex;align-items:center;gap:var(--space-sm);min-height:var(--hit)}
 .obk{width:var(--hit);height:var(--hit);padding:0;border-radius:50%;background:var(--color-paper-2);border:0;display:grid;place-items:center}
 .obk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.obp{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:var(--space-2xs)}.obp i{height:4px;border-radius:var(--radius-pill);background:var(--color-rule);transform-origin:0 50%}.obp i.on{background:var(--color-primary)}.obp i.now{animation:grow var(--dur-long) var(--ease-out)}
+.obp{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:var(--space-2xs)}.obp i{height:4px;border-radius:var(--radius-pill);background:var(--color-rule);transform-origin:0 50%}.obp i.on{background:var(--color-primary)}.obp i.now{animation:grow var(--dur-long) var(--ease-out)}
 @keyframes grow{from{transform:scaleX(0)}}
 .obs,.obs:hover{background:none;border:0;color:var(--color-muted);padding:var(--space-xs) var(--space-2xs)}
 .obm{flex:1;display:flex;flex-direction:column}
@@ -451,6 +451,11 @@ fieldset input{width:20px;height:20px;accent-color:var(--color-primary)}
 .pr{display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);padding:var(--space-sm) 0;border-bottom:var(--rule-hair) solid var(--color-rule)}
 .pr span{color:var(--color-muted)}.pr b{font-family:var(--font-display);font-size:var(--text-lg);text-align:right;display:inline-flex;align-items:center;gap:var(--space-xs);flex-wrap:wrap;justify-content:flex-end}
 .tip{margin:var(--space-sm) 0 0;font-weight:var(--w-semi)}
+.vz{list-style:none;padding:0;margin:var(--space-md) 0 0;display:grid;gap:var(--space-2xs)}
+.vzr{display:grid;grid-template-columns:6px 1fr;column-gap:var(--space-sm);padding:var(--space-sm) var(--space-md) var(--space-sm) var(--space-sm);border-radius:var(--radius-md);background:var(--color-surface);border:var(--rule-hair) solid var(--color-rule)}
+.vzr::before{content:"";grid-row:1 / span 2;border-radius:var(--radius-pill);background:var(--color-warn)}
+.vzr b{display:block}.vzr span{color:var(--color-muted);font-size:var(--text-sm)}
+.vzr.in{background:var(--color-hl);border-color:var(--color-accent-text)}.vzr.in::before{background:var(--color-accent-text)}
 .how{list-style:none;padding:0;margin:var(--space-xs) 0 var(--space-md);display:grid;gap:var(--space-md)}
 .how li{display:grid;grid-template-columns:24px 1fr;gap:var(--space-sm);align-items:start;color:var(--color-muted)}.how b{color:var(--color-ink);display:block}
 .how i{display:grid;place-items:center;width:24px;height:24px}
@@ -464,6 +469,7 @@ fieldset input{width:20px;height:20px;accent-color:var(--color-primary)}
 .pwx svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .pwv{font-size:var(--text-xs);font-weight:var(--w-semi);color:var(--color-accent-text);border:var(--rule-hair) dashed var(--color-accent-text);border-radius:var(--radius-pill);padding:var(--space-3xs) var(--space-sm)}
 .pwt .art{width:92px;margin:0 auto}
+@media (max-height:900px){.pwt .art{display:none}.pwh{margin-top:var(--space-2xs)}}
 .pwh{font-size:var(--text-2xl);margin:var(--space-sm) auto 0;max-width:12em}
 .pws{color:var(--color-muted);max-width:22em;margin:var(--space-xs) auto 0}
 .pwp{display:inline-block;margin:var(--space-sm) 0 0;padding:var(--space-2xs) var(--space-sm);border-radius:var(--radius-pill);background:var(--color-hl);font-size:var(--text-sm);font-weight:var(--w-semi)}
@@ -493,9 +499,13 @@ fieldset input{width:20px;height:20px;accent-color:var(--color-primary)}
 .pwf{position:sticky;bottom:0;padding:var(--space-sm) var(--space-lg) var(--space-xs);background:var(--color-paper);border-top:var(--rule-hair) solid var(--color-rule)}
 .pwc{width:100%;min-height:60px;border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-3xs);font-size:var(--text-lg);font-weight:var(--w-bold)}
 .pwc small{font-size:var(--text-xs);font-weight:var(--w-regular)}
-.pwfine{text-align:center;font-size:var(--text-sm);margin:var(--space-xs) 0 0}
+.pwr{min-height:var(--hit);font-size:var(--text-sm);color:var(--color-muted)}
+.pwfree{text-align:center;font-size:var(--text-sm);color:var(--color-muted);margin:var(--space-xs) 0 var(--space-sm)}
+.pwtrust{display:flex;align-items:flex-start;justify-content:center;gap:var(--space-xs);font-size:var(--text-sm);color:var(--color-muted);margin:var(--space-md) 0 0;text-align:left}
+.pwtrust svg{flex:none;width:16px;height:16px;margin-top:var(--space-3xs);fill:none;stroke:var(--color-accent-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pwprev{text-align:center;font-size:var(--text-xs);color:var(--color-accent-text);margin:var(--space-2xs) 0 0}
 .pwl{padding:var(--space-sm) var(--space-lg) max(var(--space-lg),env(safe-area-inset-bottom))}.pwl .terms{text-align:center}.pwl .links{justify-content:center}
-.pwn{display:block;margin:0 auto;color:var(--color-muted)}
+.pwn{display:block;margin:var(--space-3xs) auto 0;color:var(--color-muted)}
 .pwd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--space-xl) var(--space-lg)}
 .ckb{width:84px;height:84px;border-radius:50%;background:var(--color-accent);display:grid;place-items:center;margin-bottom:var(--space-md)}
 .ckb svg{width:40px;height:40px;fill:none;stroke:var(--color-on-accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -591,9 +601,9 @@ const S={tab:'calculate',sub:'',unitF:false,leafMode:'measured',compareAir:false
  haptics:true,remind:false,consent:false,aiUses:[],days:[],comps:0,lastSig:'',reviews:[],log:[],
  insOpen:false,focusK:'',withDate:false,showText:false,target:'',ai:null,plan:'year',payFeat:'',tests:null,demo:false,scrollTo:'',
  stage:'veg',custom:{lo:.8,hi:1.2},onboarded:false,space:'tent',toolSub:'map',ob:null,paid:false,night:false,goal:null};
-const PERSIST=['unitF','leafMode','base','cand','baseKind','baseAt','pairIds','rows','rooms','room','sampleEdits','pro','elig','plat','haptics','remind','consent','aiUses','days','comps','lastSig','reviews','withDate','target','stage','custom','onboarded','space','toolSub','night','goal','badAt','repAt'];
+const PERSIST=['unitF','leafMode','base','cand','baseKind','baseAt','pairIds','rows','rooms','room','sampleEdits','pro','elig','plat','haptics','remind','consent','aiUses','days','comps','lastSig','reviews','withDate','target','stage','custom','onboarded','space','toolSub','night','goal','badAt','repAt','newGrower'];
 /* ---------- target zones (guideline leaf VPD ranges, user-adjustable) ---------- */
-const STAGES={prop:{n:'Seedlings and clones',s:'Seedling',g:'seedlings',lo:.4,hi:.8,d:'Humid air while roots form'},veg:{n:'Veg',s:'Veg',g:'veg',lo:.8,hi:1.2,d:'Steady, leafy growth'},flower:{n:'Flower',s:'Flower',g:'flower',lo:1.2,hi:1.6,d:'Drier air as buds fill out'},custom:{n:'Custom range',s:'target',g:'your range',d:'Your own range'}};
+const STAGES={prop:{n:'Seedlings and clones',s:'Seedling',g:'seedlings',lo:.4,hi:.8,d:'Humid air while roots form'},veg:{n:'Veg and leafy plants',s:'Veg',g:'veg',lo:.8,hi:1.2,d:'Herbs, greens, houseplants and veg'},flower:{n:'Flowering and fruiting',s:'Flower',g:'flower',lo:1.2,hi:1.6,d:'Drier air as flowers and fruit fill out'},custom:{n:'Custom range',s:'target',g:'your range',d:'Your own range'}};
 function zone(id=S.stage){const st=STAGES[id]||STAGES.veg,c=id==='custom'?S.custom:st;return{id,lo:c.lo,hi:c.hi,n:st.n,s:st.s,g:st.g}}
 const zr=z=>`${z.lo.toFixed(1)} to ${z.hi.toFixed(1)} kPa`;
 function zstat(v,z=zone()){if(v==null||!fin(v))return null;const r=Number(v.toFixed(2));return r<z.lo-1e-9?'low':r>z.hi+1e-9?'high':'in'}
@@ -610,7 +620,7 @@ let storageOK=true,undoStack=[],lastAct=Date.now(),taskDone=false,dragging=false
 const G={lp:-135,bt:-135,sa:'0 360',so:'0'};
 
 function realStorage(){try{localStorage.setItem(KEY+'.t','1');localStorage.removeItem(KEY+'.t');return true}catch(e){return false}}
-function save(){if(S.demo)return true;if(S.storageOff)return false;if(!storageOK)return true;try{const o={v:1};PERSIST.forEach(k=>o[k]=S[k]);localStorage.setItem(KEY,JSON.stringify(o));return true}catch(e){return false}}
+function save(){if(S.demo)return true;if(S.storageOff)return false;if(!storageOK)return true;try{const o={v:1};PERSIST.forEach(k=>o[k]=S[k]);const js=JSON.stringify(o);localStorage.setItem(KEY,js);const nb=NAT();nb&&nb.save&&nb.save(js);return true}catch(e){return false}}
 const validSetup=s=>s&&okT(s.air)&&okRH(s.rh)&&(s.leaf==null||okT(s.leaf))&&(s.ppfd==null||okP(s.ppfd))&&(s.hours==null||okH(s.hours));
 const validRow=r=>r&&typeof r.id==='string'&&fin(r.at)&&okT(r.air)&&okRH(r.rh)&&(r.leaf==null||okT(r.leaf));
 function load(){if(!storageOK)return;try{const raw=localStorage.getItem(KEY);if(!raw)return;const o=JSON.parse(raw);if(!o||o.v!==1)return;PERSIST.forEach(k=>{if(k in o)S[k]=o[k]});
@@ -633,6 +643,11 @@ function sampleRows(){const n=new Date(),at=(d,h)=>d===0?Date.now()-(14-h)*15*6e
 function findRow(id){return S.rows.find(r=>r.id===id)||sampleRows().find(r=>r.id===id)}
 function rv(r){const l=r.leaf!=null?leafVpd(r,r.leaf):null;return l!=null?{v:l,k:'leaf'}:{v:airVpd(r),k:'air'}}
 function log(type,detail){S.log.unshift({t:Date.now(),type,detail:detail||''});S.log=S.log.slice(0,40);try{console.debug('[VPD Calculator AI]',type,detail||'')}catch(e){}const el=$('#evlog');if(el)el.innerHTML=logHTML()}
+/* ---------- config: preview in the browser and the artifact, release inside the native app ---------- */
+const CFG=Object.assign({release:false,aiEndpoint:'',termsUrl:'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',privacyUrl:'',supportUrl:'',storeReviewUrl:'',trialReminder:true},window.VPD_CONFIG||{});
+const REL=!!CFG.release,NAT=()=>window.VPDNative||null;
+const PRICES={week:{n:3.99,s:'$3.99',c:'USD'},year:{n:29.99,s:'$29.99',c:'USD'}};
+const money=(n,c)=>{try{return new Intl.NumberFormat(undefined,{style:'currency',currency:c}).format(n)}catch(e){return'$'+n.toFixed(2)}};
 /* haptics: the iOS 18 Safari switch-control tap, navigator.vibrate on Android, and an event-log line either way */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const HAPT={tick:[4,1],selection:[8,1],light:[10,1],medium:[16,1],heavy:[24,1],success:[[10,60,16],2],warning:[[22,60,22],2]};
@@ -640,8 +655,8 @@ let hapAt=0;
 function iosTap(){try{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.head.appendChild(l);l.click();l.remove()}catch(e){}}
 /* one tap per gesture: a weaker kind inside the window of a stronger one is dropped */
 const HRANK={tick:0,selection:1,light:2,medium:3,heavy:4,warning:4,success:5};let hapN=0,hapK='tick';
-function haptic(kind,why){if(!S.haptics)return;const k=HAPT[kind]?kind:'selection',[pat,n]=HAPT[k],now=performance.now();if(now-hapAt<(k==='tick'?45:90)&&HRANK[k]<=HRANK[hapK])return;hapAt=now;hapK=k;hapN++;
- if(IOS){iosTap();for(let j=1;j<n;j++)setTimeout(iosTap,j*90)}else{try{const ua=navigator.userActivation;if(!S.demo&&(!ua||ua.hasBeenActive))navigator.vibrate&&navigator.vibrate(pat)}catch(e){}}
+function haptic(kind,why){if(!S.haptics)return;const k=HAPT[kind]?kind:'selection',[pat,n]=HAPT[k],now=performance.now();if(now-hapAt<(k==='tick'?45:90)&&HRANK[k]<=HRANK[hapK])return;hapAt=now;hapK=k;hapN++;const nb=NAT();
+ if(nb&&nb.haptic)nb.haptic(k);else if(IOS){iosTap();for(let j=1;j<n;j++)setTimeout(iosTap,j*90)}else{try{const ua=navigator.userActivation;if(!S.demo&&(!ua||ua.hasBeenActive))navigator.vibrate&&navigator.vibrate(pat)}catch(e){}}
  if(k!=='tick')log('haptic',k+(why?', '+why:''))}
 function announce(t){const s=$('#sr');s.textContent='';setTimeout(()=>{s.textContent=t},40)}
 function toast(msg,canUndo,bad){if(bad)S.badAt=Date.now();const t=$('#toast');t.innerHTML=`<div class="${bad?'bad':''}"><span>${esc(msg)}</span>${canUndo?'<button data-act="undo" id="undoBtn">Undo</button>':''}</div>`;clearTimeout(tt);tt=setTimeout(()=>{t.innerHTML=''},canUndo?6500:4000)}
@@ -845,9 +860,32 @@ function sampleRecap(){const a=leafVpd(EX,24),b=leafVpd({...EX,rh:65},24);
 
 /* ---------- AI (design preview only, never calls a model) ---------- */
 const usesWeek=()=>S.aiUses.filter(t=>Date.now()-t<7*DAY).length;
-function pairFacts(){const[n,o]=rowsIn(),a=rowSetup(o),b=rowSetup(n),v=cmp(a,b),r1=x=>x==null?null:+x.toFixed(1);
- return[{id:'F1',metric:'rh_pct',before:r1(o.rh),after:r1(n.rh)},{id:'F2',metric:v.k+'_vpd_kpa',before:+v.b.toFixed(2),after:+v.c.toFixed(2)},{id:'F3',metric:'air_temp_c',before:r1(o.air),after:r1(n.air)},{id:'F4',metric:'leaf_temp_c',before:r1(o.leaf),after:r1(n.leaf)},{id:'F5',metric:'days_between',value:Math.round((n.at-o.at)/DAY*10)/10}]}
-function weekFacts(){const wk=week(rowsIn()),vs=wk.used.map(r=>rv(r).v);return[{id:'W1',metric:'observations',value:wk.n},{id:'W2',metric:'days_with_readings',value:wk.nd,of:7},{id:'W3',metric:'vpd_kpa_range',min:+Math.min(...vs).toFixed(2),max:+Math.max(...vs).toFixed(2)},{id:'W4',metric:'gap_day_offsets',value:wk.days.map((d,i)=>d.pts.length?null:i-6).filter(x=>x!=null)}]}
+function pairFacts(){const[n,o]=rowsIn(),a=rowSetup(o),b=rowSetup(n),v=cmp(a,b),r1=x=>x==null?null:+x.toFixed(1),z=zone();
+ return[{id:'F1',metric:'rh_pct',before:r1(o.rh),after:r1(n.rh)},{id:'F2',metric:v.k+'_vpd_kpa',before:+v.b.toFixed(2),after:+v.c.toFixed(2)},{id:'F3',metric:'air_temp_c',before:r1(o.air),after:r1(n.air)},{id:'F4',metric:'leaf_temp_c',before:r1(o.leaf),after:r1(n.leaf)},{id:'F5',metric:'days_between',value:Math.round((n.at-o.at)/DAY*10)/10},{id:'F6',metric:'target_zone_kpa',min:z.lo,max:z.hi}]}
+function weekFacts(){const wk=week(rowsIn()),vs=wk.used.map(r=>rv(r).v),z=zone();return[{id:'W1',metric:'observations',value:wk.n},{id:'W2',metric:'days_with_readings',value:wk.nd,of:7},{id:'W3',metric:'vpd_kpa_range',min:+Math.min(...vs).toFixed(2),max:+Math.max(...vs).toFixed(2)},{id:'W4',metric:'gap_day_offsets',value:wk.days.map((d,i)=>d.pts.length?null:i-6).filter(x=>x!=null)},{id:'W5',metric:'target_zone_kpa',min:z.lo,max:z.hi}]}
+/* AI insight contract (mirrors convex/lib/insight.ts): the model only picks fact IDs and enums; every number is written in here */
+const OBT={explain_pair:['largest_change','held_steady','moved_into_zone','moved_out_of_zone','insufficient_data'],recap_week:['wide_range','steady_week','sparse_data','insufficient_data']};
+const FUP=['same_time_next','add_leaf_temp','fill_gap','check_after_change','keep_steady'];
+function fixInsight(out,p){if(!out||typeof out!=='object')return null;const ids=new Map(p.facts.map(f=>[f.id,f]));const fl=Array.isArray(out.factIds)?out.factIds.filter((x,i,a)=>ids.has(x)&&a.indexOf(x)===i).slice(0,2):[];
+ if(!fl.length||!OBT[p.task]||!OBT[p.task].includes(out.observationType)||!FUP.includes(out.followUpId)||typeof out.uncertaintyFlag!=='boolean')return null;let ot=out.observationType;const f1=ids.get(fl[0]);
+ if(p.task==='explain_pair'){const vp=p.facts.find(f=>/_vpd_kpa$/.test(f.metric)),zf=ids.get('F6'),inz=x=>x>=zf.min&&x<=zf.max;
+  if(ot==='moved_into_zone'&&!(vp&&zf&&!inz(vp.before)&&inz(vp.after)))ot='largest_change';if(ot==='moved_out_of_zone'&&!(vp&&zf&&inz(vp.before)&&!inz(vp.after)))ot='largest_change';
+  if((ot==='largest_change'||ot==='held_steady')&&!(f1.before!=null&&f1.after!=null))return null;if(ot==='held_steady'&&Math.abs(f1.after-f1.before)>Math.max(.05*Math.abs(f1.before),.05))ot='largest_change'}
+ else{const w3=ids.get('W3')||p.facts.find(f=>f.id==='W3'),w1=p.facts.find(f=>f.id==='W1');if(ot==='sparse_data'&&w1&&w1.value>=5)ot='wide_range';if(ot==='steady_week'&&w3&&w3.max-w3.min>.3)ot='wide_range';if(ot==='wide_range'&&!w3)return null}
+ return{factIds:fl,observationType:ot,followUpId:out.followUpId,uncertaintyFlag:out.uncertaintyFlag}}
+const MNAME={rh_pct:'Humidity',leaf_vpd_kpa:'Leaf VPD',air_vpd_kpa:'Air VPD',air_temp_c:'Air temperature',leaf_temp_c:'Leaf temperature',days_between:'Time between readings',observations:'Readings',days_with_readings:'Days with a reading',vpd_kpa_range:'VPD',gap_day_offsets:'Missed days',target_zone_kpa:'Your target zone'};
+function fval(f,x){return/_c$/.test(f.metric)?fv('air',x):f.metric==='rh_pct'?trim(x)+'%':/kpa/.test(f.metric)?k2(x)+' kPa':f.metric==='days_between'?trim(x)+(+x===1?' day':' days'):String(x)}
+function frng(f,a,b){const A=a==null?'none':fval(f,a),B=b==null?'none':fval(f,b),m=A.match(/^(-?[\d.,]+)(\s?\D+)$/);return m&&B.endsWith(m[2])?`${m[1]} to ${B}`:`${A} to ${B}`}
+function insightText(k,o,p){const m=new Map(p.facts.map(f=>[f.id,f])),f1=m.get(o.factIds[0]),f2=o.factIds[1]&&m.get(o.factIds[1]),z=m.get('F6')||m.get('W5'),vp=p.facts.find(f=>/_vpd_kpa$/.test(f.metric)),w1=m.get('W1'),w2=m.get('W2'),w3=m.get('W3');let s='';
+ const mv=f=>f.before!==undefined&&f.before!=null?frng(f,f.before,f.after):f.min!==undefined?frng(f,f.min,f.max):Array.isArray(f.value)?(f.value.length?f.value.length+' days':'none'):fval(f,f.value);
+ switch(o.observationType){case'largest_change':s=`${MNAME[f1.metric]} changed the most: ${mv(f1)}.`;break;case'held_steady':s=`${MNAME[f1.metric]} held steady at ${fval(f1,f1.after)}.`;break;
+  case'moved_into_zone':s=`${MNAME[vp.metric]} moved into your ${k2(z.min)} to ${k2(z.max)} kPa zone: ${mv(vp)}.`;break;case'moved_out_of_zone':s=`${MNAME[vp.metric]} moved out of your ${k2(z.min)} to ${k2(z.max)} kPa zone: ${mv(vp)}.`;break;
+  case'wide_range':s=`VPD ranged from ${mv(w3)} this week, against your ${k2(z.min)} to ${k2(z.max)} kPa zone.`;break;case'steady_week':s=`VPD stayed between ${mv(w3)} all week.`;break;
+  case'sparse_data':s=`Only ${w1.value} reading${w1.value===1?'':'s'} on ${w2.value} of 7 days, so this recap is thin.`;break;default:s='There isn’t enough here yet to say what changed.'}
+ if(f2&&f2!==f1&&!['sparse_data','insufficient_data'].includes(o.observationType))s+=` ${MNAME[f2.metric]}: ${mv(f2)}.`;
+ s+=' '+{same_time_next:'Next check: measure at the same time of day so the pair stays comparable.',add_leaf_temp:'Next check: add a leaf temperature for true leaf VPD.',fill_gap:'Next check: take a reading on the days you missed.',check_after_change:'Next check: read again about an hour after you adjust anything.',keep_steady:'Next check: keep conditions steady and confirm tomorrow.'}[o.followUpId];
+ if(o.uncertaintyFlag)s+=' Treat this as a rough read: there isn’t much data yet.';return s}
+let aiCtl=null;
 function payload(k){return{task:k==='week'?'recap_week':'explain_pair',units:{temperature:'C',humidity:'%',vpd:'kPa'},facts:k==='week'?weekFacts():pairFacts(),allowed_output:['factIds','observationType','followUpId','uncertaintyFlag']}}
 function localText(k){if(k==='week'){const wk=week(rowsIn()),vs=wk.used.map(r=>rv(r).v);return`${wk.n} readings on ${wk.nd} of 7 days. VPD ranged from ${k2(Math.min(...vs))} to ${k2(Math.max(...vs))} kPa. ${wk.gaps.length?`No reading on ${wk.gaps.join(', ')}, so those days aren’t described.`:'No days were missed.'}`}
  const[n,o]=rowsIn();return story(rowSetup(o),rowSetup(n),true,false)+' Readings were '+trim((n.at-o.at)/36e5,0)+' hours apart.'}
@@ -856,14 +894,26 @@ function aiOut(k){const a=S.ai;if(!a||a.kind!==k)return'';
  if(a.state==='offline')return`<p class="banner warn">${WARN}<span>You’re offline. AI explanations need a connection. The local summary works offline.</span></p>`;
  if(a.state==='quota')return`<p class="banner warn">${WARN}<span>You’ve used 8 of 8 AI explanations in the last 7 days. More open up as days roll off. The local summary stays free.</span></p>`;
  if(a.state==='local')return`<div class="aib"><h3>Local summary</h3><p>${esc(localText(k))}</p><p class="note">Made on this device. Free, and works offline.</p></div>`;
+ if(a.state==='real'){const p={task:k==='week'?'recap_week':'explain_pair',facts:a.facts};return`<article class="sample" id="ai-done"><div class="wh"><h3 style="margin:0">AI insight</h3></div>
+<p>${esc(insightText(k,a.out,p))} ${a.out.factIds.map(x=>`<button class="cite" data-act="cite" data-arg="${x}" aria-label="Source ${x}">${x}</button>`).join('')}</p>
+<ul class="facts">${a.facts.filter(x=>x.metric!=='leaf_temp_c'||x.before!=null).map(x=>`<li id="f-${x.id}"><b>${x.id}</b>${esc(MNAME[x.metric]||x.metric)}: ${esc(x.before!==undefined?frng(x,x.before,x.after):x.min!==undefined?frng(x,x.min,x.max):Array.isArray(x.value)?(x.value.length?x.value.length+' days':'none'):fval(x,x.value))}</li>`).join('')}</ul>
+<p class="note">AI picked what to highlight and what to check next. Every number comes straight from your readings. ${usesWeek()} of 8 AI insights used this week.</p>
+<button id="repBtn" data-act="report">Report this summary</button></article>`}
  if(a.state==='done'){const f=payload(k).facts;return`<article class="sample" id="ai-done"><div class="wh"><h3 style="margin:0">Sample AI recap</h3><span class="tag ex">Preview</span></div>
 <p>${esc(localText(k))} ${f.map(x=>`<button class="cite" data-act="cite" data-arg="${x.id}" aria-label="Source ${x.id}">${x.id}</button>`).join('')}</p>
 <ul class="facts">${f.map(x=>`<li id="f-${x.id}"><b>${x.id}</b>${esc(x.metric.replace(/_/g,' '))}: ${esc('value' in x?JSON.stringify(x.value):'before' in x?`${x.before} to ${x.after}`:`${x.min} to ${x.max}`)}</li>`).join('')}</ul>
 <p class="note">Preview: no model was called. This text is put together on your device to show the design. ${usesWeek()} of 8 AI explanations used this week.</p>
 <button id="repBtn" data-act="report">Report this summary</button></article>`}
  return''}
-function explainAI(k){if(S.offline){S.ai={kind:k,state:'offline'};render();return}if(!S.pro){openPay('ai');return}if(S.quota||usesWeek()>=8){S.ai={kind:k,state:'quota'};render();return}if(!S.consent){openSheet(consentSheet(k));return}runAI(k)}
-function runAI(k){S.ai={kind:k,state:'loading'};render();clearTimeout(aiT);aiT=setTimeout(()=>{S.aiUses.push(Date.now());save();S.ai={kind:k,state:'done'};render();announce('Sample AI recap ready. Preview, no model was called.')},900)}
+function explainAI(k){if(S.offline||(REL&&navigator.onLine===false)){S.ai={kind:k,state:'offline'};render();return}if(!S.pro){openPay('ai');return}if(S.quota||usesWeek()>=8){S.ai={kind:k,state:'quota'};render();return}if(!S.consent){openSheet(consentSheet(k));return}runAI(k)}
+async function runAI(k){const nb=NAT();if(CFG.aiEndpoint&&nb&&nb.appUserId){S.ai={kind:k,state:'loading'};render();const p=payload(k),idem=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);let r=null;
+  try{const uid=await nb.appUserId(),ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);aiCtl=ctl;const res=await fetch(CFG.aiEndpoint,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({v:1,task:p.task,facts:p.facts,appUserId:uid,idem}),signal:ctl.signal});clearTimeout(tm);r=await res.json()}catch(e){r={ok:false,error:e&&e.name==='AbortError'?'timeout':'network'}}
+  aiCtl=null;if(!S.ai||S.ai.kind!==k||S.ai.state!=='loading')return;const fx=r&&r.ok?fixInsight(r.out,p):null;
+  if(fx){S.aiUses.push(Date.now());save();S.ai={kind:k,state:'real',out:fx,facts:p.facts};render();haptic('success','insight ready');announce(insightText(k,fx,p));return}
+  if(r&&r.error==='quota'){S.ai={kind:k,state:'quota'};render();return}if(r&&r.error==='not_pro'){S.ai=null;render();openPay('ai');return}
+  log('ai',(r&&r.error)||'invalid output');S.ai={kind:k,state:'local'};render();toast('AI insight isn’t available right now, so here’s your local summary.',false,true);return}
+ if(REL){S.ai={kind:k,state:'local'};render();toast('AI insights aren’t available yet, so here’s your local summary.',false,true);return}
+ S.ai={kind:k,state:'loading'};render();clearTimeout(aiT);aiT=setTimeout(()=>{S.aiUses.push(Date.now());save();S.ai={kind:k,state:'done'};render();announce('Sample AI recap ready. Preview, no model was called.')},900)}
 
 /* ---------- History ---------- */
 function week(rows){const t=new Date(),days=[];for(let i=6;i>=0;i--){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i);days.push({key:dkey(d),lab:d.toLocaleDateString(undefined,{weekday:'short'}),date:d,pts:[]})}
@@ -915,18 +965,18 @@ function vSet(){const sw=(k,label,desc,dis)=>`<div class="swr"><button role="swi
 <section class="grp"><h2>Target zone</h2><p>${esc(zone().n)}: ${zr(zone())} leaf VPD.</p><div class="two"><button id="zoneSet" data-act="stage-open">Change target zone</button><button id="replayOb" data-act="ob-replay">Replay welcome</button></div><p class="note">Guideline ranges, not rules. Adjust them to your plants.</p></section>
 <section class="grp"><h2>Display and haptics</h2>${sw('night','Lights-off view','A dim green screen for checking your tent during the dark period. The moon button at the top does the same.')}${sw('haptics','Haptic feedback','A light tap on every button, a tick as you move a slider, a success tap when you land in your zone and a warning when you drift out. Works on iPhone with Safari 18 or later and on most Android phones. Desktop browsers and some embedded previews can’t vibrate, so every tap is also listed in the event log below.')}</section>
 <section class="grp"><h2>Reminders</h2>${S.notifDenied?`<p class="banner warn">${WARN}<span>Notifications are off for VPD Calculator AI in your phone’s Settings, so reminders can’t appear. Everything else still works.</span></p>`:''}${sw('remind','Remind me to log a reading',n?'Optional. In the app, your phone asks for permission only when you turn this on.':'Available after your first saved reading.',!n||S.notifDenied)}</section>
-<section class="grp"><h2>Subscription</h2><p>${S.pro?'Pro preview is on. It’s design only; nothing was purchased.':'Free: target zones, Dial it in, the VPD map, unlimited comparisons, one room, recent history, offline calculations and local summaries.'}</p><div class="two"><button id="seePro" data-act="pro" data-arg="settings">See Pro</button><button id="mng" data-act="info" data-arg="manage">Manage</button></div><button class="link" id="rstP" data-act="info" data-arg="restore">Restore purchases</button><p class="note">If Pro ends, every saved reading stays readable on this device.</p></section>
+<section class="grp"><h2>Subscription</h2><p>${S.pro?(REL?'Pro is active. Thank you for supporting the app.':'Pro preview is on. It’s design only; nothing was purchased.'):'Free: target zones, Dial it in, the VPD map, unlimited comparisons, one room, recent history, offline calculations and local summaries.'}</p><div class="two"><button id="seePro" data-act="pro" data-arg="settings">See Pro</button><button id="mng" data-act="info" data-arg="manage">Manage</button></div><button class="link" id="rstP" data-act="info" data-arg="restore">Restore purchases</button><p class="note">If Pro ends, every saved reading stays readable on this device.</p></section>
 <section class="grp"><h2>Your data</h2><p>${pl(n,'measured reading')} stored on this device${storageOK?'':' (this browser keeps them only until you close the page)'}.</p><div class="two"><button id="exp" data-act="export">Export CSV</button><button id="delAll" data-act="del-all" ${n?'':'disabled'}>Delete all readings</button></div><div id="expOut"></div>${S.consent?`<p class="note">You agreed to send de-identified numbers for AI explanations.</p><button id="revoke" data-act="revoke">Withdraw AI consent</button>`:''}</section>
-<section class="grp"><h2>Help</h2><div class="two"><button id="sup" data-act="info" data-arg="support">Contact support</button><button id="prv" data-act="info" data-arg="privacy">Privacy</button></div><div class="two"><button id="trm" data-act="info" data-arg="terms">Terms</button><button id="rate" data-act="info" data-arg="rate">Rate in the App Store</button></div></section>
+<section class="grp"><h2>Help</h2><div class="two"><button id="sup" data-act="info" data-arg="support">Contact support</button><button id="prv" data-act="info" data-arg="privacy">Privacy</button></div><div class="two"><button id="trm" data-act="info" data-arg="terms">Terms</button>${!REL||CFG.storeReviewUrl?'<button id="rate" data-act="info" data-arg="rate">Rate in the App Store</button>':''}</div></section>
 <section class="grp"><h2>How it’s calculated</h2><p class="math">e(T) = 0.6108 × exp(17.27 × T ∕ (T + 237.3)) kPa, T in °C<br>Air VPD = e(air) × (1 − RH/100)<br>Leaf VPD = e(leaf) − e(air) × RH/100<br>DLI = PPFD × hours × 0.0036 mol/m²/day</p><p class="note">Negative leaf VPD is kept and flagged as possible condensation. Missing values are left out, never treated as zero. Differences are rounded once, from the unrounded values.</p></section>
-<section class="grp"><h2>Design and QA</h2><p class="note">Prototype-only controls. They aren’t in the shipped app.</p>
+${REL?'':`<section class="grp"><h2>Design and QA</h2><p class="note">Prototype-only controls. They aren’t in the shipped app.</p>
 <p class="ql">Trial eligibility</p>${seg('el','elig',[['eligible','Eligible'],['ineligible','Not eligible'],['unknown','Unknown']],S.elig,'Trial eligibility')}
 <p class="ql">Store</p>${seg('pl','plat',[['ios','iOS'],['android','Android']],S.plat,'Store platform')}
 ${sw('pro','Pro preview (design only)')}${sw('offline','Simulate offline')}${sw('quota','AI limit reached')}${sw('notifDenied','Notifications denied')}${sw('storageOff','Storage write fails')}
 <p class="ql">Review timing</p><p>${pl(S.days.length,'usage day')}, ${pl(S.comps,'completed comparison')} and ${pl(yr,'review request')} this year.</p><button id="simDays" data-act="sim-days">Add two earlier usage days</button>
 <p class="note">The app asks for a rating only through the native StoreKit or Google Play prompt, and only at a high point: within two minutes of landing in your zone or saving an in-zone reading, once you’ve used it on 3 different days and finished 2 comparisons. Never during setup, the paywall, a drag, an error or while you’re out of zone, and never within a day of a problem or 30 days of a report. At most 3 times a year, 90 days apart, and Apple or Google still decide whether it shows. No custom pop-up, star picker or reward.</p>
 <p class="ql">Checks</p><button id="runT" data-act="run-tests">Run math checks</button><div id="testOut">${S.tests?testHTML():''}</div>
-<p class="ql">Event log</p><div id="evlog">${logHTML()}</div></section>`}
+<p class="ql">Event log</p><div id="evlog">${logHTML()}</div></section>`}`}
 function runTests(){const T=[],t=(n,f)=>{let ok=false;try{ok=!!f()}catch(e){}T.push([n,ok])},b={...EX},L=s=>leafVpd(s,s.leaf);
  t('25 °C air, 24 °C leaf, 55% RH gives 1.24 kPa',()=>L(b).toFixed(2)==='1.24');
  t('300 PPFD for 12 h gives 13.0 DLI',()=>dli(300,12).toFixed(1)==='13.0');
@@ -947,6 +997,10 @@ function runTests(){const T=[],t=(n,f)=>{let ok=false;try{ok=!!f()}catch(e){}T.p
  t('The temperature lever never suggests more than 6 °C of change',()=>{const u=S.unitF;S.unitF=false;const r=solveT({air:25,leaf:24,rh:95,_e:1},zone('flower'));S.unitF=u;return r===null});
  t('Rating prompt waits for a win and skips new or stressed growers',()=>eligibleForReview(3,2,true,9999,true,false,0)&&!eligibleForReview(3,2,true,9999,false,false,0)&&!eligibleForReview(3,2,true,9999,true,true,0)&&!eligibleForReview(2,5,true,9999,true,false,0)&&!eligibleForReview(5,4,true,30,true,false,1)&&!eligibleForReview(5,4,true,9999,true,false,3));
  t('Unreachable zone is reported, not guessed',()=>{const r=solve({air:8,leaf:8,rh:50,_e:1},zone('flower'));return r.ok===false&&r.mid===null});
+ t('AI output can only cite real facts, and false zone claims are corrected',()=>{const p={task:'explain_pair',facts:[{id:'F1',metric:'rh_pct',before:55,after:62},{id:'F2',metric:'leaf_vpd_kpa',before:1.3,after:1.25},{id:'F6',metric:'target_zone_kpa',min:.8,max:1.2}]};
+  const bad=fixInsight({factIds:['F9'],observationType:'largest_change',followUpId:'keep_steady',uncertaintyFlag:false},p),enumBad=fixInsight({factIds:['F1'],observationType:'cure_mold',followUpId:'keep_steady',uncertaintyFlag:false},p),
+  lie=fixInsight({factIds:['F2','F1'],observationType:'moved_into_zone',followUpId:'check_after_change',uncertaintyFlag:false},p),txt=lie&&insightText('pair',lie,p);
+  return bad===null&&enumBad===null&&lie.observationType==='largest_change'&&/1\.30 to 1\.25 kPa/.test(txt)&&/55 to 62%/.test(txt)&&!/[{}]|undefined|NaN/.test(txt)});
  return T}
 function testHTML(){const p=S.tests.filter(x=>x[1]).length;return`<p><b>${p} of ${S.tests.length} passed</b> in this browser.</p><ul class="tests">${S.tests.map(([n,ok])=>`<li><b class="${ok?'':'f'}">${ok?'Pass':'Fail'}</b><span>${esc(n)}</span></li>`).join('')}</ul>`}
 
@@ -1036,6 +1090,8 @@ function countUp(el,a,b,ms){if(!el)return;const id=el._cu=(el._cu||0)+1;if(RM||a
 
 /* ---------- onboarding ---------- */
 const SPACES={tent:{n:'Grow tent',i:'<path d="M4 20V8l8-4 8 4v12z"/><path d="M4 8h16M9 20v-7h6v7"/>'},room:{n:'Grow room',i:'<path d="M3 20h18M5 20V6h14v14"/><path d="M9 10h2M13 10h2M9 14h2M13 14h2"/>'},greenhouse:{n:'Greenhouse',i:'<path d="M3 20v-9l9-7 9 7v9z"/><path d="M12 4v16M3 13.5h18"/>'},home:{n:'Indoor garden',i:'<path d="M7 20h10l1.2-7H5.8z"/><path d="M12 13c0-4 2-6.5 5.5-7.5C16.8 9 15.5 11.5 12 13zM12 13c0-3-1.8-5.2-5-6 .6 3 2 5 5 6z"/>'}};
+const OBS=['hero','vpd','stage','goal','setup','reading','plan'],obZid=id=>id==='new'||!id?'veg':id;
+const STG_NEW={n:'Not growing yet',d:'Learn your numbers before the first plant goes in',i:'<circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/>'};
 const STG_IC={prop:'<path d="M12 20v-6"/><path d="M12 14c0-3.2 2.1-5.3 5.5-5.5-.2 3.4-2.3 5.5-5.5 5.5zM12 15.5c0-3-2-5-5.2-5.2.2 3.2 2.2 5.2 5.2 5.2z"/>',veg:'<path d="M12 21V7"/><path d="M12 12.5c-3.3-.3-5.4-2.4-5.6-5.7 3.3.2 5.4 2.3 5.6 5.7zM12 9.5c.2-3.3 2.3-5.4 5.6-5.6-.2 3.3-2.3 5.4-5.6 5.6zM12 16.5c2.4-2.2 5-2.8 7.5-1.8-1.5 2.2-4.2 2.9-7.5 1.8z"/>',flower:'<circle cx="12" cy="9" r="2.4"/><path d="M12 14v7M12 6.6V3.8M14.4 9h2.8M9.6 9H6.8M13.7 7.3l2-2M10.3 7.3l-2-2M13.7 10.7l2 2M10.3 10.7l-2 2"/>'};
 const HOW={dial:'<path d="M5.6 18.4a9 9 0 1 1 12.8 0"/><path d="M12 13.5 15.5 8"/>',ab:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',ai:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'};
 function obSetup(){const o=S.ob;return{air:o.air,rh:o.rh,leaf:o.leafKnown?o.leaf:null,ppfd:null,hours:null,_e:1}}
@@ -1052,37 +1108,41 @@ function obFixText(s,z,v,so){if(!so||!so.ok)return'No humidity level reaches thi
 const obRow=(k,lab)=>{const r=R(k),d=toD(k,S.ob[k]);return`<div class="row"><div class="rh"><label for="obr-${k}">${lab}</label><b id="obv-${k}">${trim(d)}<small>${unitOf(k)}</small></b></div><input type="range" id="obr-${k}" data-ob="${k}" min="${r.min}" max="${r.max}" step="${k==='rh'?1:r.step}" value="${clamp(d,r.min,r.max)}" aria-valuetext="${fv(k,S.ob[k])}"></div>`};
 function obStart(){S.ob={step:0,stage:null,goal:S.goal||null,space:S.space||'tent',leafKnown:S.leafMode!=='unknown',air:EX.air,rh:EX.rh,leaf:EX.leaf,conf:false,touched:false};obZ=null;
  closeSheet();const el=$('#ob');el.hidden=false;['#app','#dock','#tabs'].forEach(s=>{$(s).inert=true});document.documentElement.style.overflow='hidden';obRender(1)}
-function obRender(dir){const o=S.ob,el=$('#ob');if(!o)return;const ae=document.activeElement,fid=dir===0&&ae&&el.contains(ae)&&ae.id;
- const prog=`<div class="obp" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=o.step?'on':''}${i===o.step&&dir===1?' now':''}"></i>`).join('')}</div>`;
- const top=o.step?`<div class="obt"><button class="obk" id="obBack" data-act="ob-back" aria-label="Back">${BACK}</button>${prog}${o.step<5?'<button class="obs" id="obSkip" data-act="ob-skip">Skip</button>':''}</div>`:'';
- let m='',f='';const zid=o.stage||'veg',z=zone(zid),sp=SPN[o.space]||'space';
- if(o.step===0){m=`<div class="obhero"><p class="brand">${LOGO}<span>VPD Calculator AI</span></p>${dialArt('oa')}<div class="obchip" id="oaChip"></div><h1 id="obH" tabindex="-1">Dial in your tent.</h1><p class="lead">Too humid or too dry? Get the exact humidity that fixes it.</p></div>`;
-  f=`<button class="pri cta" id="obGo" data-act="ob-next">Set up my tent</button><p class="trust">No account. Works offline. Your readings stay on your phone.</p>`}
- else if(o.step===1){m=`<h1 id="obH" tabindex="-1">What’s growing right now?</h1><p class="lead">We’ll set your target zone. Change it anytime.</p>
-<div role="radiogroup" aria-label="Growth stage">${['prop','veg','flower'].map(id=>{const zz=zone(id),st=STAGES[id];return`<button role="radio" class="oc" id="obs-${id}" data-act="ob-stage" data-arg="${id}" aria-checked="${o.stage===id}" aria-labelledby="obs-${id}-n" aria-describedby="obs-${id}-x obs-${id}-d"><span class="oci"><svg viewBox="0 0 24 24" aria-hidden="true">${STG_IC[id]}</svg></span><span class="ocm"><b id="obs-${id}-n">${st.n}</b><span id="obs-${id}-d">${st.d}</span></span><span class="ocx" id="obs-${id}-x">${zr(zz)}${mbar(zz)}</span></button>`}).join('')}</div>
+function obRender(dir){const o=S.ob,el=$('#ob');if(!o)return;const ae=document.activeElement,fid=dir===0&&ae&&el.contains(ae)&&ae.id,nm=OBS[o.step],last=OBS.length-1;
+ const prog=`<div class="obp" aria-hidden="true">${OBS.slice(1).map((x,i)=>`<i class="${i+1<=o.step?'on':''}${i+1===o.step&&dir===1?' now':''}"></i>`).join('')}</div>`;
+ const top=o.step?`<div class="obt"><button class="obk" id="obBack" data-act="ob-back" aria-label="Back">${BACK}</button>${prog}${o.step<last?'<button class="obs" id="obSkip" data-act="ob-skip">Skip</button>':''}</div>`:'';
+ let m='',f='';const fresh=o.stage==='new',zid=obZid(o.stage),z=zone(zid),sp=SPN[o.space]||'space';
+ const how=(a,b,c)=>`<ul class="how"><li><i><svg viewBox="0 0 24 24" aria-hidden="true">${HOW.dial}</svg></i><div><b>${a[0]}</b>${a[1]}</div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true">${HOW.ab}</svg></i><div><b>${b[0]}</b>${b[1]}</div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true">${HOW.ai}</svg></i><div><b>${c[0]}</b>${c[1]}</div></li></ul>`;
+ if(nm==='hero'){m=`<div class="obhero"><p class="brand">${LOGO}<span>VPD Calculator AI</span></p>${dialArt('oa')}<div class="obchip" id="oaChip"></div><h1 id="obH" tabindex="-1">Dial in your tent.</h1><p class="lead">Too humid or too dry? Get the exact humidity that fixes it.</p></div>`;
+  f=`<button class="pri cta" id="obGo" data-act="ob-next">Set up my grow</button><p class="trust">No account. Works offline. Your readings stay on your phone.</p>`}
+ else if(nm==='vpd'){m=`<h1 id="obH" tabindex="-1">Meet VPD, your plants’ thirst meter</h1><p class="lead">Vapor pressure deficit is how hard the air pulls water out of leaves. Temperature and humidity set it together.</p>
+<ul class="vz"><li class="vzr lo"><b>Too humid</b><span>Plants drink slowly, and damp air invites mold.</span></li><li class="vzr in"><b>In the zone</b><span>Plants drink, feed and grow at a steady pace.</span></li><li class="vzr hi"><b>Too dry</b><span>Leaves lose water faster than roots can replace it.</span></li></ul>
+<p class="oq">What you get</p>${how(['Your VPD in one glance','Enter temperature and humidity. We do the math.'],['The exact fix','The humidity or temperature that puts you back in zone.'],['Progress you can see','History, weekly recaps and AI insights with Pro.'])}`;
+  f=`<button class="pri cta" id="obGo" data-act="ob-next">Continue</button>`}
+ else if(nm==='stage'){m=`<h1 id="obH" tabindex="-1">What are you growing?</h1><p class="lead">We’ll set your target zone. Change it anytime.</p>
+<div role="radiogroup" aria-label="What you’re growing">${['prop','veg','flower'].map(id=>{const zz=zone(id),st=STAGES[id];return`<button role="radio" class="oc" id="obs-${id}" data-act="ob-stage" data-arg="${id}" aria-checked="${o.stage===id}" aria-labelledby="obs-${id}-n" aria-describedby="obs-${id}-x obs-${id}-d"><span class="oci"><svg viewBox="0 0 24 24" aria-hidden="true">${STG_IC[id]}</svg></span><span class="ocm"><b id="obs-${id}-n">${st.n}</b><span id="obs-${id}-d">${st.d}</span></span><span class="ocx" id="obs-${id}-x">${zr(zz)}${mbar(zz)}</span></button>`}).join('')}<button role="radio" class="oc" id="obs-new" data-act="ob-stage" data-arg="new" aria-checked="${fresh}" aria-labelledby="obs-new-n" aria-describedby="obs-new-d"><span class="oci"><svg viewBox="0 0 24 24" aria-hidden="true">${STG_NEW.i}</svg></span><span class="ocm"><b id="obs-new-n">${STG_NEW.n}</b><span id="obs-new-d">${STG_NEW.d}</span></span></button></div>
 <p class="note">Leaf VPD ranges many indoor growers start from. Your plants may like a little more or less.</p>`;
   f=`<button class="pri cta" id="obGo" data-act="ob-next" ${o.stage?'':'disabled'}>Continue</button>`}
- else if(o.step===2){m=`<h1 id="obH" tabindex="-1">What matters most this run?</h1><p class="lead">We’ll shape your plan around it.</p>
+ else if(nm==='goal'){m=`<h1 id="obH" tabindex="-1">${fresh?'What matters most to you?':'What matters most this run?'}</h1><p class="lead">We’ll shape your plan around it.</p>
 <div role="radiogroup" aria-label="Your goal">${Object.entries(GOALS).map(([id,g])=>`<button role="radio" class="oc" id="obg-${id}" data-act="ob-goal" data-arg="${id}" aria-checked="${o.goal===id}" aria-labelledby="obg-${id}-n" aria-describedby="obg-${id}-d"><span class="oci"><svg viewBox="0 0 24 24" aria-hidden="true">${g.i}</svg></span><span class="ocm"><b id="obg-${id}-n">${g.n}</b><span id="obg-${id}-d">${g.d}</span></span></button>`).join('')}</div>`;
   f=`<button class="pri cta" id="obGo" data-act="ob-next" ${o.goal?'':'disabled'}>Continue</button>`}
- else if(o.step===3){m=`<h1 id="obH" tabindex="-1">Tell us about your setup</h1><p class="lead">So every number matches your gear.</p>
-<p class="oq" id="oqS">Where do you grow?</p><div class="ogrid" role="radiogroup" aria-labelledby="oqS">${Object.entries(SPACES).map(([id,s])=>`<button role="radio" class="oc" id="osp-${id}" data-act="ob-space" data-arg="${id}" aria-checked="${o.space===id}" aria-label="${s.n}"><span class="oci"><svg viewBox="0 0 24 24" aria-hidden="true">${s.i}</svg></span><b>${s.n}</b></button>`).join('')}</div>
+ else if(nm==='setup'){m=`<h1 id="obH" tabindex="-1">Tell us about your setup</h1><p class="lead">So every number matches your gear.</p>
+<p class="oq" id="oqS">${fresh?'Where will you grow?':'Where do you grow?'}</p><div class="ogrid" role="radiogroup" aria-labelledby="oqS">${Object.entries(SPACES).map(([id,s])=>`<button role="radio" class="oc" id="osp-${id}" data-act="ob-space" data-arg="${id}" aria-checked="${o.space===id}" aria-label="${s.n}"><span class="oci"><svg viewBox="0 0 24 24" aria-hidden="true">${s.i}</svg></span><b>${s.n}</b></button>`).join('')}</div>
 <p class="oq" id="oqU">Temperature unit</p><div class="segc wide" role="group" aria-labelledby="oqU"><button id="ou-f" data-act="ob-unit" data-arg="f" aria-pressed="${S.unitF}">°F</button><button id="ou-c" data-act="ob-unit" data-arg="c" aria-pressed="${!S.unitF}">°C</button></div>
 <p class="oq" id="oqL">Do you measure leaf temperature?</p><div role="radiogroup" aria-labelledby="oqL"><button role="radio" class="oc" id="olk-y" data-act="ob-leaf" data-arg="y" aria-checked="${o.leafKnown}" aria-labelledby="olk-y-n" aria-describedby="olk-y-d"><span class="ocm"><b id="olk-y-n">Yes, with an infrared thermometer</b><span id="olk-y-d">Most accurate: true leaf VPD.</span></span></button><button role="radio" class="oc" id="olk-n" data-act="ob-leaf" data-arg="n" aria-checked="${!o.leafKnown}" aria-labelledby="olk-n-n" aria-describedby="olk-n-d"><span class="ocm"><b id="olk-n-n">Not yet, use air only</b><span id="olk-n-d">You’ll see air VPD. Add leaf temperature anytime.</span></span></button></div>`;
   f=`<button class="pri cta" id="obGo" data-act="ob-next">Continue</button>`}
- else if(o.step===4){m=`<h1 id="obH" tabindex="-1">What’s your ${sp} reading?</h1><p class="lead">Match your thermometer and hygrometer, or keep our example.</p>${dialArt('od')}<div class="obchip" id="odChip"></div>
+ else if(nm==='reading'){m=`<h1 id="obH" tabindex="-1">${fresh?`What does your ${sp} read now?`:`What’s your ${sp} reading?`}</h1><p class="lead">${fresh?'No plants yet? The air in your space still tells you what to fix first.':'Match your thermometer and hygrometer, or keep our example.'}</p>${dialArt('od')}<div class="obchip" id="odChip"></div>
 <div class="obr">${obRow('air','Air temperature')}${obRow('rh','Humidity')}${o.leafKnown?obRow('leaf','Leaf temperature'):''}</div><p class="obfx" id="odFix"></p>
 <label class="chk"><input type="checkbox" id="ob-conf" ${o.conf?'checked':''}><span>These are real readings from my ${sp}</span></label>`;
   f=`<button class="pri cta" id="obGo" data-act="ob-next">See my plan</button>`}
- else{const s=obSetup(),v=obV(s),so=solve(s,z);m=`<h1 id="obH" tabindex="-1">Your ${esc(z.s.toLowerCase())} plan is ready</h1><p class="lead">Your zone, and the humidity that hits it.</p>
+ else{const s=obSetup(),v=obV(s),so=solve(s,z);m=`<h1 id="obH" tabindex="-1">${fresh?'Your starter plan is ready':`Your ${esc(z.s.toLowerCase())} plan is ready`}</h1><p class="lead">Your zone, and the humidity that hits it.</p>
 ${so&&so.ok?`<p class="pbig"><b id="obT">${so.mid}%</b><span>your target humidity at ${fv('air',s.air)}</span></p>`:''}<div class="plan3">${o.goal?`<div class="pr"><span>Your goal</span><b>${GOALS[o.goal].n}</b></div>`:''}<div class="pr"><span>Target leaf VPD</span><b>${zr(z)}</b></div><div class="pr"><span>Humidity at ${fv('air',s.air)}</span><b>${so&&so.ok?`${so.lo} to ${so.hi}%`:'Out of reach'}</b></div><div class="pr"><span>Right now${s.leaf==null?' (air VPD)':''}</span><b>${k2(v)} kPa ${zChip(v,z)}</b></div><p class="tip">${esc(obFixText(s,z,v,so))}</p></div>
-<p class="oq">How we keep you dialed in</p><ul class="how"><li><i><svg viewBox="0 0 24 24" aria-hidden="true">${HOW.dial}</svg></i><div><b>Check in seconds</b>One glance tells you if you’re in zone.</div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true">${HOW.ab}</svg></i><div><b>Know the fix before you touch a knob</b>See what a new humidity or temperature does first.</div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true">${HOW.ai}</svg></i><div><b>See what changed</b>Pro explains the difference between readings and recaps your week.</div></li></ul>`;
+<p class="oq">How we keep you dialed in</p>${how(['Check in seconds','One glance tells you if you’re in zone.'],['Know the fix before you touch a knob','See what a new humidity or temperature does first.'],['See what changed','Pro explains the difference between readings and recaps your week.'])}`;
   f=`<button class="pri cta" id="obGo" data-act="ob-next">Start dialing in</button>`}
  el.innerHTML=`<div class="obw">${top}<div class="obm" id="obm">${m}</div><div class="obf">${f}</div></div>`;
  if(dir!==0){el.scrollTop=0;if(!RM&&$('#obm').animate)$('#obm').animate([{opacity:0,transform:`translateX(${dir<0?-24:24}px)`},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'})}
  const fe=fid&&document.getElementById(fid);if(fe)fe.focus({preventScroll:true});else $('#obH').focus({preventScroll:true});
- if(o.step===0&&dir!==0)heroAnim();if(o.step===5&&dir===1)planAnim();else if(dir===1)enter('.obm .oc,.obm .obr .row',el);if(o.step===4){if(dir===0){const a=$('#od');a.classList.add('still');obUpd();a.getBoundingClientRect();a.classList.remove('still')}else setTimeout(obUpd,RM?0:120)}}
-function planAnim(){const el=$('#ob');if(RM||S.demo)return;const b=$('#obT');if(b){const to=parseInt(b.textContent,10),fr=Math.round(S.ob.rh),t0=performance.now(),f=t=>{if(!b.isConnected)return;const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);b.textContent=Math.round(fr+(to-fr)*e)+'%';if(p<1)requestAnimationFrame(f)};b.textContent=fr+'%';requestAnimationFrame(f)}enter('.plan3 .pr,.plan3 .tip,.how li',el)}
+ if(nm==='hero'&&dir!==0)heroAnim();if(nm==='plan'&&dir===1)planAnim();else if(dir===1)enter('.obm .oc,.obm .obr .row,.obm .vzr,.obm .how li',el);if(nm==='reading'){if(dir===0){const a=$('#od');a.classList.add('still');obUpd();a.getBoundingClientRect();a.classList.remove('still')}else setTimeout(obUpd,RM?0:120)}}function planAnim(){const el=$('#ob');if(RM||S.demo)return;const b=$('#obT');if(b){const to=parseInt(b.textContent,10),fr=Math.round(S.ob.rh),t0=performance.now(),f=t=>{if(!b.isConnected)return;const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);b.textContent=Math.round(fr+(to-fr)*e)+'%';if(p<1)requestAnimationFrame(f)};b.textContent=fr+'%';requestAnimationFrame(f)}enter('.plan3 .pr,.plan3 .tip,.how li',el)}
 function heroAnim(){const z=zone('veg'),hi=1.46,ok=.98;setArt('oa',null,null);
  if(RM||/^#shot-/.test(location.hash)){setArt('oa',ok,z);$('#oa-v').textContent=k2(ok);$('#oaChip').innerHTML=zChip(ok,z);$('#oa').classList.add('inz');return}
  setTimeout(()=>{if(!$('#oa'))return;setArt('oa',hi,z);countUp($('#oa-v'),0,hi,900)},250);
@@ -1090,16 +1150,17 @@ function heroAnim(){const z=zone('veg'),hi=1.46,ok=.98;setArt('oa',null,null);
  setTimeout(()=>{if(!$('#oa'))return;setArt('oa',ok,z);countUp($('#oa-v'),hi,ok,900)},2200);
  setTimeout(()=>{if(!$('#oa'))return;$('#oaChip').innerHTML=zChip(ok,z);reveal($('#oaChip'));$('#oa').classList.add('inz')},3150)}
 let obZ=null;
-function obUpd(){if(!S.ob||!$('#od'))return;const s=obSetup(),z=zone(S.ob.stage||'veg'),v=obV(s),so=solve(s,z),c=$('#odChip'),h=zChip(v,z),st=zstat(v,z);setArt('od',v,z);$('#od-v').textContent=k2(v);$('#od-l').textContent=s.leaf!=null?'Leaf VPD':'Air VPD';
+function obUpd(){if(!S.ob||!$('#od'))return;const s=obSetup(),z=zone(obZid(S.ob.stage)),v=obV(s),so=solve(s,z),c=$('#odChip'),h=zChip(v,z),st=zstat(v,z);setArt('od',v,z);$('#od-v').textContent=k2(v);$('#od-l').textContent=s.leaf!=null?'Leaf VPD':'Air VPD';
  if(c.innerHTML!==h)c.innerHTML=h;$('#od').classList.toggle('inz',st==='in');$('#odFix').textContent=obFixText(s,z,v,so);
  if(obZ&&st&&st!==obZ){if(st==='in'){haptic('success','entered your zone');settle($('#od-zb'))}else if(obZ==='in')haptic('warning','left your zone')}obZ=st}
-function obFinish(){const o=S.ob;if(!o)return;S.stage=o.stage||'veg';S.goal=o.goal||S.goal||null;S.space=o.space;if(S.rooms.length===1&&/^Room \d+$/.test(S.rooms[0].name))S.rooms[0].name=SPACES[o.space].n;
+function obHide(){const el=$('#ob');el.hidden=true;el.innerHTML='';document.documentElement.style.overflow='';['#app','#dock','#tabs'].forEach(s=>{$(s).inert=false})}
+function obFinish(){const o=S.ob;if(!o)return;S.stage=obZid(o.stage);S.newGrower=o.stage==='new';S.goal=o.goal||S.goal||null;S.space=o.space;if(S.rooms.length===1&&/^Room \d+$/.test(S.rooms[0].name))S.rooms[0].name=SPACES[o.space].n;
  S.leafMode=o.leafKnown?'measured':'unknown';
  if(o.touched||o.conf){const s={air:o.air,rh:o.rh,leaf:o.leafKnown?o.leaf:null,ppfd:null,hours:null};S.pairIds=null;S.compareAir=false;
   if(o.conf){const row={id:'m'+Date.now().toString(36),at:Date.now(),room:S.room,air:s.air,rh:s.rh,leaf:s.leaf};S.rows=[row,...S.rows].slice(0,60);S.base={...s};S.cand={...s};S.baseKind='measured';S.baseAt=row.at;haptic('success')}
   else{S.base={...s};S.cand={...s};S.baseKind='locked';S.baseAt=null}}
  S.onboarded=true;S.ob=null;S.tab='calculate';S.sub='';save();
- const el=$('#ob');el.hidden=true;el.innerHTML='';document.documentElement.style.overflow='';['#app','#dock','#tabs'].forEach(s=>{$(s).inert=false});
+ obHide();
  try{history.replaceState(null,'','#calculate')}catch(e){}render();window.scrollTo(0,0);setTimeout(()=>{if(S.pro){$('#view h1')?.focus();toast(`You’re set. The shaded arc on the dial is your ${zone().s} zone.`)}else openPay('onboard')},RM?0:280)}
 
 /* ---------- sheets ---------- */
@@ -1108,25 +1169,27 @@ function closeSheet(){const sc=$('#scrim');if(sc.hidden)return;const wasOb=S.pay
  if(wasOb)toast(`You’re set. The shaded arc on the dial is your ${zone().s} zone.`);taskDone&&maybeReview()}
 const FEAT={ai:'AI explanations',room:'more rooms',export:'export',compare:'room comparison',settings:'Pro'};
 const PWI={ai:HOW.ai,week:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h2M14 14.5h2"/>',rooms:'<rect x="3.5" y="4" width="7" height="7" rx="2"/><rect x="13.5" y="4" width="7" height="7" rx="2"/><rect x="3.5" y="13" width="7" height="7" rx="2"/><rect x="13.5" y="13" width="7" height="7" rx="2"/>',hist:'<path d="M12 4v10M8 10l4 4 4-4"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/>'};
-const PWH={onboard:z=>[(GOALS[S.goal]&&GOALS[S.goal].p)||(z.id==='prop'?'Stay dialed in from clone to harvest.':'Stay dialed in until harvest.'),'Pro remembers every reading and tells you what changed and why.'],
+const PWH={onboard:z=>[S.newGrower?'Start your first grow dialed in.':(GOALS[S.goal]&&GOALS[S.goal].p)||(z.id==='prop'?'Stay dialed in from clone to harvest.':'Stay dialed in until harvest.'),'Pro remembers every reading and tells you what changed and why.'],
  ai:()=>['Know exactly what changed.','Pro compares two readings and explains the difference in plain words.'],
  room:()=>['Every tent, side by side.','Track each tent or room and spot the one that’s drifting.'],
  export:()=>['Keep your whole grow log.','Pro keeps every reading and exports it as CSV.']};
 PWH.compare=PWH.room;PWH.settings=PWH.onboard;
-function paySheet(){const el=S.elig==='eligible',un=S.elig==='unknown',y=S.plan==='year',price=y?'$29.99/year':'$3.99/week',amt=y?'$29.99':'$3.99',dd=n=>new Date(Date.now()+n*DAY).toLocaleDateString(undefined,{month:'long',day:'numeric'}),end=dd(3),rem=dd(2),
- acct=S.plat==='ios'?'Apple ID':'Google Play',cancel=S.plat==='ios'?'Cancel anytime in Settings under your name, then Subscriptions.':'Cancel anytime in Google Play under Payments and subscriptions.',
- [hd,sb]=(PWH[S.payFeat]||PWH.onboard)(zone()),zz=zone(),sol=solve(S.cand,zz),pp=`<p class="pwp">Your ${esc(zz.id==='custom'?'custom':zz.s.toLowerCase())} plan: ${zr(zz)}${sol&&sol.ok?`, aim for ${sol.mid}% humidity`:''}</p>`,
+function paySheet(){const el=S.elig==='eligible',un=S.elig==='unknown',y=S.plan==='year',P=PRICES[y?'year':'week'],per=y?'year':'week',price=`${P.s}/${per}`,
+ wk=money(PRICES.year.n/52,PRICES.year.c),off=Math.floor((1-PRICES.year.n/(PRICES.week.n*52))*100),
+ dd=n=>new Date(Date.now()+n*DAY).toLocaleDateString(undefined,{month:'long',day:'numeric'}),end=dd(3),rem=dd(2),ios=S.plat==='ios',
+ acct=ios?'Apple ID':'Google Play',cancel=ios?'Cancel anytime in Settings under your name, then Subscriptions.':'Cancel anytime in Google Play under Payments and subscriptions.',
+ [hd,sb]=(PWH[S.payFeat]||PWH.onboard)(zone()),zz=zone(),sol=solve(S.cand,zz),pp=`<p class="pwp">Your ${esc(zz.id==='custom'?'custom':S.newGrower&&zz.id==='veg'?'starter':zz.s.toLowerCase())} plan: ${sol&&sol.ok?`aim for ${sol.mid}% humidity`:zr(zz)}</p>`,
  ben=[['ai','Why it changed','Plain words, from your numbers only.'],['week','Your week in zone','Time in zone, highs, lows and gaps.'],['rooms','Every tent side by side','Spot the one that’s drifting.'],['hist','Your full grow log','Every reading kept, with CSV export.']],
- p2=(id,name,sub,big,per,badge)=>`<button role="radio" id="pl-${id}" class="p2" data-act="plan" data-arg="${id}" aria-checked="${S.plan===id}" aria-label="${name}, ${big} ${per}" aria-describedby="pl-${id}-d">${badge?`<span class="bdg">${badge}</span>`:''}<span class="rd" aria-hidden="true"></span><span class="pm"><b>${name}</b><span id="pl-${id}-d">${sub}${badge?`<span class="sr">. ${badge}</span>`:''}</span></span><span class="pp"><b>${big}</b><span>${per}</span></span></button>`;
- return`<div class="pwt"><div class="pwbar"><button class="pwx" id="payClose" data-act="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><span class="pwv">Preview</span></div>${dialArt('pa')}<h2 class="pwh" id="shT" tabindex="-1">${esc(hd)}</h2><p class="pws">${esc(sb)}</p>${pp}</div>
+ p2=(id,name,sub,big,perl,badge)=>`<button role="radio" id="pl-${id}" class="p2" data-act="plan" data-arg="${id}" aria-checked="${S.plan===id}" aria-label="${name}, ${big} ${perl}" aria-describedby="pl-${id}-d">${badge?`<span class="bdg">${badge}</span>`:''}<span class="rd" aria-hidden="true"></span><span class="pm"><b>${name}</b><span id="pl-${id}-d">${sub}${badge?`<span class="sr">. ${badge}</span>`:''}</span></span><span class="pp"><b>${big}</b><span>${perl}</span></span></button>`;
+ return`<div class="pwt"><div class="pwbar"><button class="pwx" id="payClose" data-act="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>${REL?'':'<span class="pwv">Preview</span>'}<button class="link pwr" id="prstTop" data-act="pinfo" data-arg="restore">Restore</button></div>${dialArt('pa')}<h2 class="pwh" id="shT" tabindex="-1">${esc(hd)}</h2><p class="pws">${esc(sb)}</p>${pp}</div>
 <div class="pwb"><ul class="ben">${ben.map(([i,b,s])=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${PWI[i]}</svg></i><div><b>${b}</b><span>${s}</span></div></li>`).join('')}</ul>
-<div class="p2l" role="radiogroup" aria-label="Choose a plan">${p2('year','Yearly',el?'$0.58 a week, 3 days free':'$0.58 a week, billed yearly','$29.99','per year','Save 85%')}${p2('week','Weekly',el?'3 days free, cancel anytime':'Cancel anytime','$3.99','per week','')}</div>
-${el?`<ol class="tline" aria-label="How the free trial works"><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0"/><rect x="5" y="11" width="14" height="9" rx="2.5"/></svg></i><div><b>Today</b><span>Full access to Pro. Nothing is charged today.</span></div></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></svg></i><div><b>${esc(rem)}</b><span>We remind you a day before the trial ends.</span></div></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5l-5.3 2.9 1.2-6-4.5-4.1 6-.7z"/></svg></i><div><b>${esc(end)}</b><span>Trial ends. ${amt} ${y?'for the year':'a week'} unless you cancel at least 24 hours before.</span></div></li></ol>`:''}</div>
-<div class="pwf"><button class="pri pwc" id="buyBtn" data-act="buy"><span>${el?'Start 3-day free trial':un?'Continue':`Subscribe for ${price}`}</span><small>Preview, nothing is charged</small></button><p class="pwfine">${el?`3 days free, then ${price}. Cancel anytime.`:un?`Free trial if you’re eligible, then ${price}. Cancel anytime.`:`${price}, charged when you confirm. Cancel anytime.`}</p></div>
-<div class="pwl"><p class="terms">${el?`Payment is charged to your ${acct} account when the trial ends on ${esc(end)}, unless you cancel at least 24 hours before.`:un?`If you’re eligible for the free trial, payment is charged to your ${acct} account when it ends, unless you cancel at least 24 hours before. Otherwise it is charged when you confirm.`:`Payment is charged to your ${acct} account when you confirm.`} Renews automatically at ${price} until canceled. ${cancel}</p>
-<div class="links"><button class="link" id="prst" data-act="pinfo" data-arg="restore">Restore</button><button class="link" id="ptrm" data-act="pinfo" data-arg="terms">Terms</button><button class="link" id="pprv" data-act="pinfo" data-arg="privacy">Privacy</button><button class="link" id="pmng" data-act="pinfo" data-arg="manage">Manage</button></div>
-<p class="note" id="payNote" role="status" style="text-align:center"></p><button class="link pwn" id="payLater" data-act="close">${S.payFeat==='onboard'?'Continue with free':'Not now'}</button></div>`}
-function payDone(){return`<div class="pwd"><div class="ckb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></div><h2 id="shT" tabindex="-1">You’re in. Welcome to Pro.</h2><p>Why it changed, your week in zone, every tent and your full grow log are open.</p><p class="note" id="payNote" role="status">Preview only: nothing was purchased and nothing was charged. Turn Pro preview off anytime in History, then Settings.</p><button class="pri pwc" id="doneBtn" data-act="close"><span>Start dialing in</span></button></div>`}
+<div class="p2l" role="radiogroup" aria-label="Choose a plan">${p2('year','Yearly',el?`${wk} a week, 3 days free`:`Just ${wk} a week`,PRICES.year.s,'per year',off>0?`Save ${off}%`:'')}${p2('week','Weekly',el?'3 days free, cancel anytime':'Cancel anytime',PRICES.week.s,'per week','')}</div>
+${el?`<ol class="tline" aria-label="How the free trial works"><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0"/><rect x="5" y="11" width="14" height="9" rx="2.5"/></svg></i><div><b>Today</b><span>Full Pro access. Nothing is charged today.</span></div></li>${CFG.trialReminder?`<li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></svg></i><div><b>${esc(rem)}</b><span>A reminder before your trial ends, if notifications are on.</span></div></li>`:''}<li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5l-5.3 2.9 1.2-6-4.5-4.1 6-.7z"/></svg></i><div><b>${esc(end)}</b><span>You’re charged ${P.s} for the ${per} unless you cancel at least 24 hours before.</span></div></li></ol>`:''}
+<p class="pwtrust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2.5"/></svg><span>Billed through ${ios?'Apple':'Google Play'}. No account needed, and your readings stay on your phone.</span></p><p class="pwfree">Free forever: the calculator, your exact fix and the VPD map.</p></div>
+<div class="pwf"><button class="pri pwc" id="buyBtn" data-act="buy"><span>${el?'Start 3-day free trial':un?'Continue':`Subscribe for ${price}`}</span><small>${el?`Then ${price}. Renews automatically.`:un?`Free trial if you’re eligible, then ${price}`:'Renews automatically. Cancel anytime.'}</small></button>${REL?'':'<p class="pwprev">Preview, nothing is charged</p>'}<button class="link pwn" id="payLater" data-act="close">${S.payFeat==='onboard'?'Continue with free':'Not now'}</button></div>
+<div class="pwl"><p class="terms">${el?`Payment is charged to your ${acct} account when the trial ends on ${esc(end)}, unless you cancel at least 24 hours before.`:un?`If you’re eligible for the free trial, payment is charged to your ${acct} account when it ends, unless you cancel at least 24 hours before. Otherwise it is charged when you confirm.`:`Payment is charged to your ${acct} account when you confirm.`} Your subscription renews automatically at ${price} until canceled. ${cancel}</p>
+<div class="links"><button class="link" id="ptrm" data-act="pinfo" data-arg="terms">Terms of Use</button><button class="link" id="pprv" data-act="pinfo" data-arg="privacy">Privacy Policy</button><button class="link" id="prst" data-act="pinfo" data-arg="restore">Restore</button><button class="link" id="pmng" data-act="pinfo" data-arg="manage">Manage</button></div>
+<p class="note" id="payNote" role="status" style="text-align:center"></p></div>`}function payDone(){return`<div class="pwd"><div class="ckb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></div><h2 id="shT" tabindex="-1">You’re in. Welcome to Pro.</h2><p>Why it changed, your week in zone, every tent and your full grow log are open.</p><p class="note" id="payNote" role="status">${REL?'Manage or cancel anytime in your phone’s Settings.':'Preview only: nothing was purchased and nothing was charged. Turn Pro preview off anytime in History, then Settings.'}</p><button class="pri pwc" id="doneBtn" data-act="close"><span>Start dialing in</span></button></div>`}
 function payArt(inst){const z=zone(),v=Number(((z.lo+z.hi)/2).toFixed(2)),a=$('#pa');if(!a)return;
  if(inst||RM||S.demo){a.classList.add('still');setArt('pa',v,z);$('#pa-v').textContent=k2(v);a.classList.add('inz');a.getBoundingClientRect();a.classList.remove('still');return}
  setTimeout(()=>{setArt('pa',v,z);countUp($('#pa-v'),0,v,1100)},180);setTimeout(()=>{const b=$('#pa');b&&b.classList.add('inz')},1200)}
@@ -1134,12 +1197,12 @@ function openPay(f){S.payFeat=f;openSheet(paySheet(),'pw');payArt();enter('.pw .
 function consentSheet(k){return`<div class="sh"><h2 id="shT" tabindex="-1">Explain with AI?</h2><button id="cClose" data-act="close">Close</button></div>
 <p>Only these numbers leave your phone. No notes, photos, names, location, dates, device IDs or purchase IDs.</p>
 <pre class="code" tabindex="0" aria-label="Exact data that would be sent">${esc(JSON.stringify(payload(k),null,1))}</pre>
-<ol class="hops"><li><b>Our server</b> checks Pro access and your weekly limit. It doesn’t log the numbers.</li><li><b>OpenRouter</b> passes the request on with zero data retention.</li><li><b>The model provider</b> picks which facts to mention. Your phone fills in the values.</li></ol>
+<ol class="hops"><li><b>Our server (Convex)</b> checks your Pro access and weekly limit. It keeps only the time and cost of each request, never your numbers.</li><li><b>OpenRouter</b> passes the request on, only to providers with zero data retention.</li><li><b>The AI model</b> picks which facts matter and what to check next. Your phone writes the numbers in.</li></ol>
 <div class="two eq"><button id="cLocal" data-act="local-summary" data-arg="${k}">Use local summary</button><button id="cOk" data-act="consent-ok" data-arg="${k}">Send these numbers</button></div>
-<p class="note">Preview: this prototype never makes the request. You can withdraw consent in Settings.</p>`}
+<p class="note">${CFG.aiEndpoint?'':'Preview: this prototype never makes the request. '}You can withdraw consent in Settings.</p>`}
 function reportSheet(){return`<div class="sh"><h2 id="shT" tabindex="-1">Report this summary</h2><button id="rClose" data-act="close">Close</button></div>
 <fieldset><legend class="sub">What’s wrong with it?</legend>${[['wrong','A number is wrong'],['mislead','It’s misleading or claims a cause'],['other','Something else']].map(([v,t],i)=>`<label><input type="radio" name="rep" value="${v}" ${i?'':'checked'}>${t}</label>`).join('')}</fieldset>
-<button class="pri wide" id="repSend" data-act="report-send">Send report (Preview)</button><p class="note" id="repNote" role="status">Reports go to the developer for review. They’re separate from App Store ratings.</p>`}
+<button class="pri wide" id="repSend" data-act="report-send">${REL?'Send report':'Send report (Preview)'}</button><p class="note" id="repNote" role="status">Reports go to the developer for review. They’re separate from App Store ratings.</p>`}
 function confirmSheet(title,body,act,arg,btn){return`<div class="sh"><h2 id="shT" tabindex="-1">${title}</h2></div><p>${body}</p><div class="two"><button id="cfNo" data-act="close">Cancel</button><button class="pri" id="cfYes" data-act="${act}" data-arg="${arg}">${btn}</button></div>`}
 const INFO={manage:'Preview. In the app this opens your App Store or Google Play subscriptions.',restore:'Preview. In the app this asks the store to restore your purchase. It never changes readings on this device.',privacy:'Preview. Readings stay on your device. No account, ads or tracking. AI explanations send only the numbers you approve.',terms:'Preview. The Terms of Use link goes here.',support:'Support is open to everyone, subscribed or not. Preview: in the app this opens a support form; nothing is sent from here.',rate:'Preview. In the app this opens the store page. It’s a plain link, never a pop-up.'};
 function infoSheet(a){return`<div class="sh"><h2 id="shT" tabindex="-1">${{manage:'Manage subscription',restore:'Restore purchases',privacy:'Privacy',terms:'Terms',support:'Contact support',rate:'Rate the app'}[a]}</h2><button id="iClose" data-act="close">Close</button></div><p>${INFO[a]}</p>`}
@@ -1150,7 +1213,7 @@ function startEntry(){S.entry={air:null,rh:null,leaf:null,conf:false};S.peek=S.p
 function completeComparison(){if(sameSetup(S.base,S.cand))return;const sig=JSON.stringify([S.base,S.cand,S.leafMode]);if(sig===S.lastSig)return;S.lastSig=sig;S.comps++;const d=dkey(Date.now());if(!S.days.includes(d))S.days.push(d);S.days=S.days.slice(-90);taskDone=true;save();maybeReview()}
 function maybeReview(){if(!taskDone)return;clearTimeout(rvT);rvT=setTimeout(()=>{const idle=S.tab==='calculate'&&!S.entry&&!S.peek&&!dragging&&!S.ob&&$('#scrim').hidden&&Date.now()-lastAct>=1400&&!document.querySelector('#toast .bad');
  if(!idle){if(S.tab==='calculate')maybeReview();return}taskDone=false;const now=Date.now(),last=S.reviews.length?Math.max(...S.reviews):0,since=last?(now-last)/DAY:9999,yr=S.reviews.filter(t=>now-t<365*DAY).length,win=now-winAt<120000&&zstat(cmp().c)==='in',neg=now-(S.badAt||0)<DAY||now-(S.repAt||0)<30*DAY||!!S.offline||!!S.storageOff;
- if(eligibleForReview(S.days.length,S.comps,true,since,win,neg,yr)){S.reviews.push(now);save();toast('Preview: right here, after your win, the app asks iOS or Android for its own rating prompt. No custom pop-up.');log('reviewEligible',`${S.days.length} usage days, ${S.comps} comparisons. The app would now call the native review API. No custom UI.`)}},1500)}
+ if(eligibleForReview(S.days.length,S.comps,true,since,win,neg,yr)){S.reviews.push(now);save();{const nb=NAT();if(REL&&nb&&nb.requestReview)nb.requestReview();else toast('Preview: right here, after your win, the app asks iOS or Android for its own rating prompt. No custom pop-up.')}log('reviewEligible',`${S.days.length} usage days, ${S.comps} comparisons. The app would now call the native review API. No custom UI.`)}},1500)}
 function afterEdit(){dragging=false;completeComparison();announce(S.tab==='tools'&&S.toolSub==='light'?`Daily light ${$('#tV')?.textContent} mol per square meter per day.`:spoken());reveal($('#why'));save()}
 function upd(){if(S.tab==='calculate')updCalc();else if(S.tab==='tools')(S.toolSub==='map'?updMap():updTools());else pill()}
 function saveEntry(){const e=S.entry;if(!(entryValid()&&e.conf))return;pushUndo();const row={id:'m'+Date.now().toString(36),at:Date.now(),room:S.room,air:e.air,rh:e.rh,leaf:e.leaf};const prev=S.rows;S.rows=[row,...S.rows].slice(0,60);
@@ -1194,23 +1257,26 @@ const ACT={
  'explain-ai':k=>explainAI(k),
  'local-summary':k=>{closeSheet();S.ai={kind:k,state:'local'};render();announce(localText(k))},
  'consent-ok':k=>{S.consent=true;save();closeSheet();runAI(k)},
- 'ai-cancel':()=>{clearTimeout(aiT);S.ai=null;render();toast('Canceled. Nothing was sent.')},
+ 'ai-cancel':()=>{clearTimeout(aiT);const live=!!aiCtl;if(aiCtl){aiCtl.abort();aiCtl=null}S.ai=null;render();toast(live?'Canceled.':'Canceled. Nothing was sent.')},
  report:()=>openSheet(reportSheet()),
- 'report-send':()=>{S.repAt=Date.now();save();const n=$('#repNote');n.textContent='Thanks. Report saved for review (Preview: nothing was sent). This is separate from App Store ratings.';$('#repSend').disabled=true},
+ 'report-send':()=>{S.repAt=Date.now();save();if(REL&&CFG.aiEndpoint){const v=(document.querySelector('input[name=rep]:checked')||{}).value||'other',a=S.ai;fetch(CFG.aiEndpoint.replace(/\/ai\/insight$/,'/ai/report'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({v:1,reason:v,out:a&&a.out||null})}).catch(()=>{});$('#repNote').textContent='Thanks. Your report went to the developer for review. It’s separate from App Store ratings.';$('#repSend').disabled=true;return}const n=$('#repNote');n.textContent='Thanks. Report saved for review (Preview: nothing was sent). This is separate from App Store ratings.';$('#repSend').disabled=true},
  cite:id=>{document.querySelectorAll('.facts li').forEach(li=>li.classList.toggle('hl',li.id==='f-'+id));const li=$('#f-'+id);li&&announce(li.textContent)},
  pro:f=>openPay(f),
  plan:p=>{S.plan=p;haptic('selection');const sh=$('#scrim .sheet'),y=sh.scrollTop;sh.innerHTML=paySheet();payArt(true);sh.scrollTop=y;$('#pl-'+p).focus({preventScroll:true})},
- buy:()=>{S.pro=true;save();haptic('success');const sh=$('#scrim .sheet');sh.innerHTML=payDone();sh.scrollTop=0;$('#shT').focus();log('purchase','Preview only: nothing was charged');render()},
- 'ob-next':()=>{const o=S.ob;if(!o)return;if(o.step===1&&!o.stage)return;if(o.step===2&&!o.goal)return;if(o.step>=5){obFinish();return}o.step++;if(o.step===5)haptic('success','plan ready');else haptic('light');obRender(1)},
+ buy:async()=>{const nb=NAT();if(REL&&nb&&nb.purchase){const b=$('#buyBtn');b.disabled=true;b.setAttribute('aria-busy','true');let r;try{r=await nb.purchase(S.plan)}catch(e){r={error:String(e&&e.message||e)}}if(!b.isConnected)return;b.disabled=false;b.removeAttribute('aria-busy');
+  if(r&&r.active){const trial=S.elig==='eligible';S.pro=true;S.elig='ineligible';save();haptic('success','purchase');if(trial&&CFG.trialReminder&&nb.trialReminder){const pl=PRICES[S.plan==='year'?'year':'week'];nb.trialReminder(Date.now()+2*DAY,`${pl.s}/${S.plan==='year'?'year':'week'}`).catch(()=>{})}const sh=$('#scrim .sheet');sh.innerHTML=payDone();sh.scrollTop=0;$('#shT').focus();log('purchase',S.plan);render()}
+  else if(!(r&&r.cancelled)){haptic('warning');$('#payNote').textContent=r&&r.pending?'Your purchase is waiting for approval. Pro opens as soon as it goes through.':'The purchase didn’t finish. Try again, or tap Restore if you already subscribed.'}return}
+ S.pro=true;save();haptic('success');const sh=$('#scrim .sheet');sh.innerHTML=payDone();sh.scrollTop=0;$('#shT').focus();log('purchase','Preview only: nothing was charged');render()},
+ 'ob-next':()=>{const o=S.ob;if(!o)return;const nm=OBS[o.step];if(nm==='stage'&&!o.stage)return;if(nm==='goal'&&!o.goal)return;if(nm==='plan'){obFinish();return}o.step++;if(OBS[o.step]==='plan')haptic('success','plan ready');else haptic('light');obRender(1)},
  'ob-back':()=>{const o=S.ob;if(!o||!o.step)return;o.step--;obRender(-1)},
  'ob-skip':()=>obFinish(),
- 'ob-stage':id=>{if(!STAGES[id])return;S.ob.stage=id;haptic('selection');obRender(0)},
+ 'ob-stage':id=>{if(!STAGES[id]&&id!=='new')return;S.ob.stage=id;haptic('selection');obRender(0)},
  'ob-goal':id=>{if(!GOALS[id])return;S.ob.goal=id;haptic('selection');obRender(0)},
  'ob-space':id=>{if(!SPACES[id])return;S.ob.space=id;haptic('selection');obRender(0)},
  'ob-unit':a=>{S.unitF=a==='f';save();haptic('selection');obRender(0)},
  'ob-leaf':a=>{S.ob.leafKnown=a==='y';haptic('selection');obRender(0)},
  'ob-replay':()=>obStart(),
- pinfo:a=>{$('#payNote').textContent=INFO[a]},
+ pinfo:a=>{if(REL&&NAT()){nativeInfo(a);return}$('#payNote').textContent=INFO[a]},
  close:()=>closeSheet(),
  'hist-mode':m=>{S.histMode=m;S.open='';haptic('selection');render()},
  sroom:id=>{S.sroom=id;render()},
@@ -1226,16 +1292,17 @@ const ACT={
  'del-all-ok':()=>{pushUndo();S.rows=[];save();render();closeSheet();toast('All readings deleted.',true)},
  settings:()=>{S.sub='settings';render();window.scrollTo(0,0);$('#h-set').focus({preventScroll:true})},
  back:()=>{S.sub='';render();window.scrollTo(0,0);$('#setBtn').focus({preventScroll:true})},
- tog:k=>{if(k==='remind'){if(!S.remind&&S.notifDenied){toast('Notifications are off for this app, so reminders can’t turn on.',false,true);return}S.remind=!S.remind;if(S.remind)toast('Preview: in the app, your phone now asks to allow notifications.')}else S[k]=!S[k];
+ tog:k=>{if(k==='remind'){if(!S.remind&&S.notifDenied){toast('Notifications are off for this app, so reminders can’t turn on.',false,true);return}S.remind=!S.remind;const nb=NAT();if(REL&&nb&&nb.remind){nb.remind(S.remind).then(ok=>{if(S.remind&&!ok){S.remind=false;S.notifDenied=true;save();render();toast('Notifications are off for this app, so reminders can’t turn on.',false,true)}})}else if(S.remind)toast('Preview: in the app, your phone now asks to allow notifications.')}else S[k]=!S[k];
   if(k==='notifDenied'&&S.notifDenied)S.remind=false;if(k==='offline'||k==='quota')S.ai=null;haptic('selection');save();render()},
  elig:v=>{S.elig=v;haptic('selection');save();render()},
  plat:v=>{S.plat=v;haptic('selection');save();render()},
  'sim-days':()=>{const n=new Date();for(const i of[1,2]){const d=dkey(new Date(n.getFullYear(),n.getMonth(),n.getDate()-i));if(!S.days.includes(d))S.days.unshift(d)}save();render();toast('Added two earlier usage days for testing.')},
  'run-tests':()=>{S.tests=runTests();render();const p=S.tests.filter(x=>x[1]).length;announce(`${p} of ${S.tests.length} checks passed.`)},
  export:()=>{if(!S.pro){openPay('export');return}const csv=['recorded_at,room,air_c,rh_pct,leaf_c,leaf_vpd_kpa,air_vpd_kpa',...S.rows.map(r=>[new Date(r.at).toISOString(),'"'+(S.rooms.find(x=>x.id===r.room)||{name:''}).name.replace(/"/g,'""')+'"',r.air,r.rh,r.leaf??'',r.leaf==null?'':leafVpd(r,r.leaf).toFixed(3),airVpd(r).toFixed(3)].join(','))].join('\n');
+  {const nb=NAT();if(REL&&nb&&nb.shareCsv){nb.shareCsv(csv).catch(()=>toast('Couldn’t open the share sheet. Copy the text below instead.',false,true))}}
   const out=$('#expOut');out.innerHTML=`<label class="sr" for="csvT">CSV</label><textarea id="csvT" readonly rows="6">${esc(csv)}</textarea>`;try{navigator.clipboard.writeText(csv).then(()=>toast('CSV copied.'),()=>toast('Select the text to copy it.'))}catch(e){toast('Select the text to copy it.')}},
  revoke:()=>{S.consent=false;save();render();toast('AI consent withdrawn. Nothing will be sent.')},
- info:a=>openSheet(infoSheet(a)),
+ info:a=>{if(REL&&NAT()){nativeInfo(a);return}openSheet(infoSheet(a))},
  'sample-reset':()=>{S.sampleEdits={};save();render();toast('Sample week reset.')},
  'use-hours':()=>{const r=hoursFor(Number(String(S.target).replace(',','.')),S.cand.ppfd);if(r.h==null||!r.ok)return;pushUndo();S.cand.hours=Number(r.h.toFixed(1));render();afterEdit();toast(`Light hours set to ${trim(S.cand.hours)} h.`,true)}
 };
@@ -1304,17 +1371,29 @@ const SHOTS={
  'shot-map':()=>{S.tab='tools';S.toolSub='map';S.base={...EX};S.cand={...EX,rh:63};S.baseKind='example';S.leafMode='measured'},
  'shot-onboard':()=>{S.tab='calculate';S.base={...EX};S.cand={...EX};S.baseKind='example';return'welcome'},
  'shot-paywall':()=>{S.tab='calculate';S.pro=false;S.elig='eligible';S.plan='year';S.base={...EX};S.cand={...EX};S.baseKind='example';return'paywall'}};
-function route(){const h=(location.hash||'').slice(1),mw=h.match(/^(shot-)?welcome(?:-([0-5]))?$/);
+function route(){const h=(location.hash||'').slice(1),mw=h.match(/^(shot-)?welcome(?:-([0-6]))?$/);
  if(mw){if(mw[1]){S.demo=true;S.night=false;S.entry=null;S.pairIds=null;S.compareAir=false;S.peek=S.peekLock=false;S.unitF=true;S.ai=null;S.stage='veg';S.tab='calculate';S.sub='';S.base={...EX};S.cand={...EX};S.baseKind='example'}return'welcome:'+(mw[2]||0)}
  if(SHOTS[h]){S.demo=true;S.night=false;S.entry=null;S.pairIds=null;S.compareAir=false;S.peek=S.peekLock=false;S.unitF=true;S.ai=null;S.stage='veg';S.sub='';return SHOTS[h]()||''}
  if(['calculate','insights','history','tools'].includes(h)){S.tab=h;S.sub=''}if(h==='welcome')return'welcome';if(h==='paywall'){S.tab='calculate';S.sub='';return'paywall'}return''}
-function routeAct(ra){if(String(ra).startsWith('welcome')){obStart();const n=+(String(ra).split(':')[1]||0);if(n){S.ob.stage='veg';if(n>2)S.ob.goal='mold';S.ob.step=n;obRender(1)}}else if(!ra&&!S.onboarded&&!S.demo)obStart();else if(ra==='paywall'){closeSheet();openPay('onboard')}}
+function routeAct(ra){if(String(ra).startsWith('welcome')){obStart();const n=+(String(ra).split(':')[1]||0);if(n){S.ob.stage='veg';if(n>3)S.ob.goal='mold';S.ob.step=n;obRender(1)}}else if(!ra&&!S.onboarded&&!S.demo)obStart();else if(ra==='paywall'){if(S.ob){S.ob=null;obHide()}closeSheet();openPay('onboard')}}
 window.addEventListener('hashchange',()=>{const ra=route();if(!ra&&S.ob)return;render();window.scrollTo(0,0);routeAct(ra||'x')});
 try{const bars=new ResizeObserver(()=>{const h=($('#dock').hidden?0:$('#dock').offsetHeight)+$('#tabs').offsetHeight;document.documentElement.style.setProperty('--pad',(h+24)+'px')});bars.observe($('#dock'));bars.observe($('#tabs'))}catch(e){}
 let lastW=0;try{const charts=new ResizeObserver(()=>{const w=$('#view').clientWidth;if(w!==lastW){lastW=w;drawCharts()}});charts.observe($('#view'))}catch(e){}
 S.unitF=/^en-(US|LR)\b|^my\b/i.test(navigator.language||'');
+if(REL){S.plat=/android/i.test(navigator.userAgent)?'android':'ios';S.elig='unknown'}
 storageOK=realStorage();load();{const d=dkey(Date.now());if(!S.days.includes(d)){S.days.push(d);save()}}{const ra=route();render();routeAct(ra)}
-window.__vpd={S,airVpd,leafVpd,dli,hoursFor,delta,F2C,C2F,runTests,eligibleForReview,solve,zone,zstat};
+/* native boot: restore a backed-up history, then entitlement, localized prices and trial eligibility from the store */
+async function nativeBoot(){const nb=NAT();if(!nb)return;try{if(nb.init)await nb.init(CFG);
+ if(storageOK&&!localStorage.getItem(KEY)&&nb.load){const raw=await nb.load();if(raw){localStorage.setItem(KEY,raw);load();if(S.onboarded&&S.ob){S.ob=null;obHide()}}}
+ const opt=(f)=>f?Promise.resolve().then(f).catch(e=>{log('native',String(e&&e.message||e));return null}):null;
+ const[ent,off,el]=await Promise.all([opt(nb.entitled),opt(nb.offerings),opt(nb.eligibility)]);
+ if(ent!=null)S.pro=!!ent;if(off)for(const k of['week','year'])if(off[k]&&off[k].s)PRICES[k]=off[k];if(el)S.elig=el;save();if(!S.ob)render()}catch(e){log('native','startup sync failed: '+(e&&e.message||e))}}
+async function nativeInfo(a){const nb=NAT(),note=t=>{const n=$('#payNote');if(n)n.textContent=t;else toast(t)};
+ if(a==='terms')return nb.open(CFG.termsUrl);if(a==='privacy')return nb.open(CFG.privacyUrl);if(a==='support')return nb.open(CFG.supportUrl);if(a==='rate')return CFG.storeReviewUrl&&nb.open(CFG.storeReviewUrl);if(a==='manage')return nb.manage();
+ if(a==='restore'){note('Restoring your purchases…');try{const ok=await nb.restore();S.pro=!!ok;save();render();if(ok){haptic('success','restored');closeSheet();toast('Pro restored. Welcome back.')}else note('No active subscription was found for this account.')}catch(e){note('Restore didn’t finish. Check your connection and try again.')}}}
+window.addEventListener('vpd-pro',e=>{S.pro=!!(e&&e.detail);save();render()});
+if(REL)nativeBoot();
+window.__vpd={S,airVpd,leafVpd,dli,hoursFor,delta,F2C,C2F,runTests,eligibleForReview,solve,zone,zstat,nativeBoot};
 }
 </script>
 </body>

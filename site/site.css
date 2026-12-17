@@ -1,0 +1,33 @@
+/* Hallmark · shape: document · genre: editorial · theme: brand · redesign: full */
+:root {
+  --paper: oklch(97.2% 0.011 101);
+  --ink: oklch(24% 0.03 179);
+  --muted: oklch(46% 0.025 170);
+  --pine: oklch(32.4% 0.05 179);
+  --lime: oklch(90.8% 0.122 125);
+  --rule: oklch(88.5% 0.016 120);
+  --card: oklch(99.2% 0.005 101);
+  --focus: oklch(45% 0.11 135);
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.brand { font-weight: 650; letter-spacing: .01em; color: var(--pine); margin: 0 0 2rem; }
+.brand a { color: inherit; text-decoration: none; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .5rem; color: var(--pine); }
+h2 { font-size: 1.15rem; margin: 2.2rem 0 .4rem; color: var(--pine); }
+.meta { color: var(--muted); margin: 0 0 1.5rem; }
+.lead { font-size: 1.1rem; }
+.short { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: .4rem 1.25rem 1rem; margin: 1.5rem 0; }
+.short h2 { margin-top: 1rem; }
+ul { padding-left: 1.2rem; }
+li { margin: .3rem 0; }
+a { color: var(--pine); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:active { opacity: .7; }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.cta { display: inline-block; background: var(--pine); color: var(--lime); padding: .85rem 1.4rem; border-radius: 999px; font-weight: 650; text-decoration: none; margin-top: .5rem; white-space: nowrap; }
+.foot a { margin-right: 1.25rem; }
+.foot { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .95rem; }

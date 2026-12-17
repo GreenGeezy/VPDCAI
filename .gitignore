@@ -13,3 +13,8 @@ Thumbs.db
 *.mobileprovision
 *.keystore
 *.jks
+
+# Build output and local checks
+www/
+.tc/
+.env.local

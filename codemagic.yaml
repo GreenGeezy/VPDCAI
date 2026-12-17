@@ -1,0 +1,113 @@
+# Codemagic CI for VPD Calculator AI (Capacitor 8, iOS first).
+#
+# ios-check    every push: tests, release web bundle, unsigned simulator compile. Needs no credentials.
+# ios-release  manual: signed App Store build, uploaded to App Store Connect (TestFlight). Needs:
+#   - an App Store Connect API key integration in Codemagic (Team settings > Integrations); put its name below
+#   - automatic iOS signing for com.mastergrowbot.vpdcalculatorai (Codemagic fetches or creates the profile)
+#   - an environment variable group named vpd_release with:
+#       CONVEX_SITE_URL      https://<deployment>.convex.site
+#       REVENUECAT_IOS_KEY   RevenueCat public Apple SDK key (appl_...)
+#       PRIVACY_URL          public privacy policy page
+#       SUPPORT_URL          public support page (or a mailto: link)
+#       APP_STORE_ID         numeric Apple ID of the app record (App Store Connect > App Information)
+#       TERMS_URL            optional; defaults to Apple's standard EULA
+# Secrets never go here: OPENROUTER_API_KEY and REVENUECAT_SECRET_KEY live only in Convex.
+workflows:
+  ios-check:
+    name: iOS check (tests + unsigned simulator build)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      node: 24
+      xcode: latest
+    triggering:
+      events:
+        - push
+        - pull_request
+    scripts:
+      - name: Install and test
+        script: |
+          set -eu
+          npm ci
+          npm test
+      - name: Build the release web bundle and sync iOS
+        script: |
+          set -eu
+          npm run build
+          npx cap sync ios
+      - name: Compile for the simulator without signing
+        script: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+
+  ios-release:
+    name: iOS release to App Store Connect
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: REPLACE_WITH_APP_STORE_CONNECT_INTEGRATION_NAME
+    environment:
+      node: 24
+      xcode: latest
+      groups:
+        - vpd_release
+      vars:
+        REQUIRE_RELEASE_CONFIG: "1"
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.mastergrowbot.vpdcalculatorai
+    scripts:
+      - name: Install and test
+        script: |
+          set -eu
+          npm ci
+          npm test
+      - name: Build the release web bundle and sync iOS
+        script: |
+          set -eu
+          npm run build
+          npx cap sync ios
+      - name: Use signing profiles
+        script: xcode-project use-profiles
+      - name: Set the build number
+        script: |
+          set -eu
+          LATEST=$(app-store-connect get-latest-build-number "$APP_STORE_ID" 2>/dev/null || app-store-connect get-latest-testflight-build-number "$APP_STORE_ID" 2>/dev/null || echo 0)
+          NEXT=$(( ${LATEST:-0} + 1 ))
+          [ "$NEXT" -gt "${PROJECT_BUILD_NUMBER:-0}" ] || NEXT=$PROJECT_BUILD_NUMBER
+          sed -i "" "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = ${NEXT};/g" ios/App/App.xcodeproj/project.pbxproj
+          echo "Build number ${NEXT}"
+      - name: Build the signed IPA
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
+
+  android-debug:
+    name: Android debug APK (later; not needed for the iOS launch)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      node: 24
+      java: 21
+    scripts:
+      - name: Install, test and sync
+        script: |
+          set -eu
+          npm ci
+          npm test
+          npm run build
+          npx cap sync android
+      - name: Build debug APK
+        script: |
+          set -eu
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+    artifacts:
+      - android/app/build/outputs/apk/debug/*.apk

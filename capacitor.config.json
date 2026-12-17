@@ -1,0 +1,16 @@
+{
+  "appId": "com.mastergrowbot.vpdcalculatorai",
+  "appName": "VPD Calculator AI",
+  "webDir": "www",
+  "backgroundColor": "#F6F5EC",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": true,
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#1F4A3F"
+    }
+  }
+}

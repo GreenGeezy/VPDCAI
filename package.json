@@ -1,0 +1,41 @@
+{
+  "name": "vpd-calculator-ai",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "VPD Calculator AI: leaf VPD, the exact humidity fix, history and AI insights for indoor growers.",
+  "scripts": {
+    "serve": "node tools/serve.mjs artifact 5179",
+    "build": "node tools/build-www.mjs",
+    "sync": "npm run build && cap sync",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "typecheck": "tsc -p convex/tsconfig.json --noEmit",
+    "convex:dev": "convex dev",
+    "convex:deploy": "convex deploy",
+    "ai:eval": "node tools/ai-eval.mjs",
+    "frames": "bash tools/render-frames.sh"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/browser": "^8.0.5",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "8.7.1",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/share": "^8.0.3",
+    "@capawesome/capacitor-app-review": "^8.1.0",
+    "@revenuecat/purchases-capacitor": "^15.3.1",
+    "convex": "^1.52.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.1",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
