@@ -65,7 +65,7 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 60
     integrations:
-      app_store_connect: REPLACE_WITH_APP_STORE_CONNECT_INTEGRATION_NAME
+      app_store_connect: Codemagic LLC Final Key
     environment:
       node: 24
       xcode: latest

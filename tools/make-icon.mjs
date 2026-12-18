@@ -17,22 +17,140 @@ const chrome = process.env.CHROME || [
 ].find((p) => fs.existsSync(p));
 if (!chrome) throw new Error('Chrome not found; set CHROME');
 
-// The app's mark: the 3/4 dial with the leaf pointer resting inside the target zone. Same tokens as the app.
-const T = { pine: 'oklch(32.4% 0.05 179)', lime: 'oklch(90.8% 0.122 125)', track: 'oklch(46% 0.045 176)', paper: 'oklch(97.2% 0.011 101)', rule: 'oklch(88.5% 0.016 120)', zoneInk: 'oklch(45% 0.11 135)' };
-const P = (deg, r = 11) => { const a = (deg * Math.PI) / 180; return `${(16 + r * Math.sin(a)).toFixed(3)} ${(16 - r * Math.cos(a)).toFixed(3)}`; };
-const mark = (cx, cy, scale, c) => `<g transform="translate(${cx} ${cy}) scale(${scale}) translate(-16 -16)" fill="none" stroke-linecap="round">
-  <path d="M8.2 23.8A11 11 0 1 1 23.8 23.8" stroke="${c.track}" stroke-width="2.3"/>
-  <path d="M${P(-12)}A11 11 0 0 1 ${P(36)}" stroke="${c.zone}" stroke-width="2.3"/>
-  <g transform="rotate(12 16 16.6)">
-    <path d="M16 7.5c3.5 2.8 3.7 6.4 0 9.1c-3.7-2.7-3.5-6.3 0-9.1z" fill="${c.leaf}"/>
-    <path d="M16 10v5.4" stroke="${c.rib}" stroke-width=".7"/>
-  </g>
-  <circle cx="16" cy="16.6" r="1.35" fill="${c.leaf}"/>
-</g>`;
-const svg = (size, bg, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="${bg}"/>${body}</svg>`;
+function pt(cx, cy, r, deg) {
+  const a = (deg * Math.PI) / 180;
+  return [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+}
+function arcPath(cx, cy, r, a1, a2) {
+  const [x1, y1] = pt(cx, cy, r, a1);
+  const [x2, y2] = pt(cx, cy, r, a2);
+  const large = Math.abs(a2 - a1) > 180 ? 1 : 0;
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+function ticksSvg(cx, cy, rInner, rOuter, majorColor, minorColor) {
+  const parts = [];
+  for (let i = 0; i <= 12; i++) {
+    const deg = -135 + i * 22.5;
+    const major = i % 3 === 0;
+    const ri = major ? rInner - 8 : rInner;
+    const [x1, y1] = pt(cx, cy, ri, deg);
+    const [x2, y2] = pt(cx, cy, rOuter, deg);
+    parts.push(`<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="${major ? majorColor : minorColor}" stroke-width="${major ? 8 : 5}" stroke-linecap="round"/>`);
+  }
+  return parts.join('\n');
+}
 
-const icon = svg(1024, T.pine, mark(512, 540, 25, { track: T.track, zone: T.lime, leaf: T.lime, rib: T.pine }));
-const splash = svg(2732, T.paper, mark(1366, 1380, 13, { track: T.rule, zone: T.zoneInk, leaf: T.pine, rib: T.paper }));
+// Precision botanical VPD dial mark: deep pine instrument backdrop, glowing citrus-lime target zone,
+// and sculptural split-tone droplet-leaf pointer aimed cleanly into the zone.
+export const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="72%" fx="50%" fy="36%">
+      <stop offset="0%" stop-color="#1c5042"/>
+      <stop offset="55%" stop-color="#0f3128"/>
+      <stop offset="100%" stop-color="#081c17"/>
+    </radialGradient>
+    <radialGradient id="plateGrad" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#1f5849" stop-opacity="0.58"/>
+      <stop offset="75%" stop-color="#0d2b23" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#071914" stop-opacity="0.88"/>
+    </radialGradient>
+    <linearGradient id="zoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ebffb2"/>
+      <stop offset="45%" stop-color="#ccf56c"/>
+      <stop offset="100%" stop-color="#9ad936"/>
+    </linearGradient>
+    <filter id="limeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="20" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="needleShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#04120e" flood-opacity="0.7"/>
+    </filter>
+    <linearGradient id="leafLeft" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#fafbf2"/>
+      <stop offset="55%" stop-color="#e5f9ae"/>
+      <stop offset="100%" stop-color="#c6f06a"/>
+    </linearGradient>
+    <linearGradient id="leafRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ccf46f"/>
+      <stop offset="65%" stop-color="#98d635"/>
+      <stop offset="100%" stop-color="#6da922"/>
+    </linearGradient>
+    <linearGradient id="pivotRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf8f0"/>
+      <stop offset="100%" stop-color="#d5d3c4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bgGrad)"/>
+
+  <circle cx="512" cy="536" r="402" fill="url(#plateGrad)" stroke="#2f7060" stroke-opacity="0.5" stroke-width="4"/>
+  <circle cx="512" cy="536" r="394" fill="none" stroke="#061511" stroke-opacity="0.6" stroke-width="5"/>
+
+  ${ticksSvg(512, 536, 362, 378, 'rgba(246,245,236,0.56)', 'rgba(246,245,236,0.24)')}
+
+  <!-- Recessed 270-degree dial track -->
+  <path d="${arcPath(512, 536, 304, -135, 135)}" fill="none" stroke="#061612" stroke-width="78" stroke-linecap="round" opacity="0.72"/>
+  <path d="${arcPath(512, 536, 304, -135, 135)}" fill="none" stroke="#2d6859" stroke-width="64" stroke-linecap="round"/>
+  <path d="${arcPath(512, 536, 304, -135, 135)}" fill="none" stroke="#3a7d6c" stroke-width="54" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- Glowing Target Zone Arc (-16 deg to +48 deg) -->
+  <path d="${arcPath(512, 536, 304, -16, 48)}" fill="none" stroke="#bef257" stroke-width="76" stroke-linecap="round" opacity="0.3" filter="url(#limeGlow)"/>
+  <path d="${arcPath(512, 536, 304, -16, 48)}" fill="none" stroke="url(#zoneGrad)" stroke-width="68" stroke-linecap="round"/>
+  <path d="${arcPath(512, 536, 314, -12, 44)}" fill="none" stroke="#f6ffd8" stroke-width="7" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Sculptural Droplet-Leaf Pointer aimed cleanly into the sweet spot (+16 deg) with crisp gap to arc -->
+  <g transform="rotate(16 512 536)" filter="url(#needleShadow)">
+    <path d="M 512 284 C 436 364, 422 456, 512 536 C 602 456, 588 364, 512 284 Z" fill="#09211a" stroke="#09211a" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M 512 284 C 436 364, 422 456, 512 536 Z" fill="url(#leafLeft)"/>
+    <path d="M 512 284 C 588 364, 602 456, 512 536 Z" fill="url(#leafRight)"/>
+    <path d="M 512 346 L 512 508" stroke="#0f3128" stroke-width="11" stroke-linecap="round" opacity="0.78"/>
+  </g>
+
+  <!-- Precision Center Pivot Jewel -->
+  <circle cx="512" cy="536" r="64" fill="#081d17"/>
+  <circle cx="512" cy="536" r="50" fill="url(#pivotRing)"/>
+  <circle cx="512" cy="536" r="24" fill="#0f3128"/>
+  <circle cx="505" cy="529" r="7" fill="#cdf56d" opacity="0.92"/>
+
+  <!-- Minimal equilibrium dot at bottom opening -->
+  <circle cx="512" cy="774" r="14" fill="#2f6b5c"/>
+  <circle cx="512" cy="774" r="6" fill="#cdf56d" opacity="0.8"/>
+</svg>`;
+
+export const splashSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="2732" height="2732" viewBox="0 0 2732 2732">
+  <defs>
+    <linearGradient id="sZone" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c6f266"/>
+      <stop offset="100%" stop-color="#76bf24"/>
+    </linearGradient>
+    <linearGradient id="sLeafL" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#1e5648"/>
+      <stop offset="100%" stop-color="#11362c"/>
+    </linearGradient>
+    <linearGradient id="sLeafR" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#154136"/>
+      <stop offset="100%" stop-color="#0b241d"/>
+    </linearGradient>
+  </defs>
+  <!-- Exact warm ivory match to LaunchScreen.storyboard (0.965, 0.961, 0.925 = #f6f5ec) -->
+  <rect width="2732" height="2732" fill="#f6f5ec"/>
+  <g transform="translate(1366 1366) scale(0.84) translate(-512 -536)">
+    <path d="${arcPath(512, 536, 304, -135, 135)}" fill="none" stroke="#dfe1d5" stroke-width="64" stroke-linecap="round"/>
+    <path d="${arcPath(512, 536, 304, -16, 48)}" fill="none" stroke="url(#sZone)" stroke-width="68" stroke-linecap="round"/>
+    <g transform="rotate(16 512 536)">
+      <path d="M 512 284 C 436 364, 422 456, 512 536 Z" fill="url(#sLeafL)"/>
+      <path d="M 512 284 C 588 364, 602 456, 512 536 Z" fill="url(#sLeafR)"/>
+      <path d="M 512 346 L 512 508" stroke="#ccf56c" stroke-width="11" stroke-linecap="round"/>
+    </g>
+    <circle cx="512" cy="536" r="56" fill="#f6f5ec"/>
+    <circle cx="512" cy="536" r="44" fill="#12382e"/>
+    <circle cx="512" cy="536" r="17" fill="#ccf56c"/>
+  </g>
+</svg>`;
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vpd-icon-'));
 function render(markup, size, out) {
@@ -76,6 +194,8 @@ const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k =
 function crc(buf) { let c = 0xffffffff; for (const b of buf) c = crcTable[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
 function chunk(name, data) { const n = Buffer.from(name, 'ascii'), l = Buffer.alloc(4), c = Buffer.alloc(4); l.writeUInt32BE(data.length); c.writeUInt32BE(crc(Buffer.concat([n, data]))); return Buffer.concat([l, n, data, c]); }
 
-render(icon, 1024, path.join(assets, 'AppIcon.appiconset/AppIcon-512@2x.png'));
-render(splash, 2732, ['splash-2732x2732.png', 'splash-2732x2732-1.png', 'splash-2732x2732-2.png'].map((f) => path.join(assets, 'Splash.imageset', f)));
-fs.rmSync(tmp, { recursive: true, force: true });
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  render(iconSvg, 1024, path.join(assets, 'AppIcon.appiconset/AppIcon-512@2x.png'));
+  render(splashSvg, 2732, ['splash-2732x2732.png', 'splash-2732x2732-1.png', 'splash-2732x2732-2.png'].map((f) => path.join(assets, 'Splash.imageset', f)));
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
