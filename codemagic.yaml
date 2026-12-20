@@ -74,8 +74,10 @@ workflows:
       vars:
         REQUIRE_RELEASE_CONFIG: "1"
       ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.mastergrowbot.vpdcalculatorai
+        provisioning_profiles:
+          - vpdcalculatorai_app_store
+        certificates:
+          - LLC Distribution Cert
     scripts:
       - name: Install and test
         script: |
