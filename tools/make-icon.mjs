@@ -59,15 +59,15 @@ export const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" hei
       <stop offset="45%" stop-color="#ccf56c"/>
       <stop offset="100%" stop-color="#9ad936"/>
     </linearGradient>
-    <filter id="limeGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="20" result="blur"/>
+    <filter id="limeGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feGaussianBlur stdDeviation="22" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <filter id="needleShadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#04120e" flood-opacity="0.7"/>
+    <filter id="needleShadow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#04120e" flood-opacity="0.72"/>
     </filter>
     <linearGradient id="leafLeft" x1="20%" y1="0%" x2="80%" y2="100%">
       <stop offset="0%" stop-color="#fafbf2"/>
