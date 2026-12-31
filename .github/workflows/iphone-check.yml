@@ -1,0 +1,73 @@
+# Runs the real app in iPhone simulators: compiles it, uses it from the welcome to the export (tests/ios/selftest.js),
+# taps the photo button like a finger would, and saves pictures to the branches iphone-check-shots-<phone>.
+# Free on a public repository; needs no secrets and never calls the paid AI. Not in the shipped app.
+name: iPhone check
+on:
+  push:
+    branches: [android, main]
+    paths: ['artifact/**', 'app/**', 'ios/**', 'tests/ios/**', 'tools/build-www.mjs', 'package*.json', 'capacitor.config.json', '.github/workflows/iphone-check.yml']
+permissions:
+  contents: write
+concurrency:
+  group: iphone-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        phone: [small, large]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - name: Build the app
+        run: |
+          set -eu
+          npm ci
+          CONVEX_SITE_URL=https://example.invalid npm run build
+          npx cap sync ios
+          cp tests/ios/selftest.js ios/App/App/public/selftest.js
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build -quiet
+      - name: Start the iPhone
+        run: |
+          set -eu
+          xcrun simctl list devices available | grep -i iphone
+          if [ "${{ matrix.phone }}" = small ]; then P='iPhone (SE|16e|17e)'; else P='iPhone [0-9]+ Pro Max'; fi
+          ID=$(xcrun simctl list devices available | grep -E "$P" | tail -1 | grep -oE '[0-9A-F-]{36}')
+          echo "ID=$ID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
+          xcrun simctl status_bar "$ID" override --time 9:41 --batteryState charged --batteryLevel 100
+      - name: Tap the photo button like a finger
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          set -eu
+          mkdir -p shots
+          APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/App.app)
+          xcrun simctl install "$ID" "$APP"
+          brew tap mobile-dev-inc/tap >/dev/null && brew install mobile-dev-inc/tap/maestro >/dev/null
+          printf 'appId: com.mastergrowbot.vpdcalculatorai\n---\n- launchApp\n- extendedWaitUntil:\n    visible: "Snap my thermometer"\n    timeout: 40000\n- tapOn: "Snap my thermometer"\n- waitForAnimationToEnd:\n    timeout: 6000\n- takeScreenshot: shots/0-after-the-photo-button\n' > tap.yaml
+          maestro --device "$ID" test tap.yaml
+      - name: Use the app
+        run: |
+          set -eu
+          mkdir -p shots
+          APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/App.app)
+          xcrun simctl terminate "$ID" com.mastergrowbot.vpdcalculatorai 2>/dev/null || true
+          xcrun simctl uninstall "$ID" com.mastergrowbot.vpdcalculatorai 2>/dev/null || true
+          node -e "const fs=require('fs'),f=process.argv[1]+'/public/index.html';fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('</body>','<script src=\"selftest.js\"></script></body>'))" "$APP"
+          grep -c 'selftest.js' "$APP/public/index.html"
+          xcrun simctl install "$ID" "$APP"
+          node tests/ios/run.mjs "$ID"
+      - name: Save the pictures
+        if: always()
+        run: |
+          set -eu
+          git config user.name "github-actions"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -r shots "$RUNNER_TEMP/s"; B=iphone-check-shots-${{ matrix.phone }}
+          git checkout -q --orphan "$B"; git rm -rfq --cached . >/dev/null; find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +; mkdir shots; cp -r "$RUNNER_TEMP/s/." shots/
+          git add shots; git commit -qm "iPhone check pictures [skip ci]"; git push -qf origin "$B"

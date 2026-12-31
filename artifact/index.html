@@ -1016,10 +1016,11 @@ function roomCmp(rooms,rows,smp){if(rooms.length<2&&!smp)return'';
  if(!S.pro)return`<section class="rc"><h2 style="margin:0">Compare rooms</h2><p class="sub">See each room’s latest VPD side by side with Pro.</p><button id="rcPro" data-act="pro" data-arg="compare">See Pro</button></section>`;
  const L=rooms.map(r=>({r,row:rows.filter(x=>x.room===r.id).sort((a,b)=>b.at-a.at)[0]})).filter(x=>x.row);
  if(L.length<2)return`<section class="rc"><h2 style="margin:0">Compare rooms</h2><p class="sub">Save a reading in a second room to compare.</p></section>`;
- const[A,B]=L,both=A.row.leaf!=null&&B.row.leaf!=null,f=r=>both?leafVpd(r,r.leaf):airVpd(r),va=f(A.row),vb=f(B.row),d=Number((vb-va).toFixed(2)),hrs=Math.abs(A.row.at-B.row.at)/36e5;
+ const z=zone(),both=L.every(x=>x.row.leaf!=null),V=L.map(x=>({...x,v:both?leafVpd(x.row,x.row.leaf):airVpd(x.row)})),t=V.map(x=>x.row.at),hrs=(Math.max(...t)-Math.min(...t))/36e5,off=x=>Math.max(z.lo-x.v,x.v-z.hi,0),W=V.reduce((a,b)=>off(b)>off(a)?b:a),[A,B]=V,d=Number((B.v-A.v).toFixed(2)),bad=zstat(W.v,z)!=='in';
+ const say=V.length===2?`${esc(B.r.name)} is ${d===0?'the same as':`${Math.abs(d).toFixed(2)} kPa ${d<0?'lower':'higher'} than`} ${esc(A.r.name)}.`:bad?`${esc(W.r.name)} is furthest from your ${esc(z.s.toLowerCase())} zone.`:`All ${V.length} are in your ${esc(z.s.toLowerCase())} zone.`;
  return`<section class="rc dk2" id="rc"><div class="wh"><h2 style="margin:0">Compare rooms</h2>${smp||!REL?`<span class="tag ex">${smp?'Example':'Pro preview'}</span>`:''}</div>
-<div class="rcg">${[[A,va],[B,vb]].map(([x,v])=>`<div class="rcc"><span class="rn">${esc(x.r.name)}</span><span class="rl">${both?'Leaf':'Air'} VPD</span><b>${k2(v)}</b><span class="ru">kPa, ${esc(fRel(x.row.at))}</span></div>`).join('')}</div>
-<p>${esc(B.r.name)} is ${d===0?'the same as':`${Math.abs(d).toFixed(2)} kPa ${d<0?'lower':'higher'} than`} ${esc(A.r.name)}. Latest reading in each room, taken ${hrs<1?'under an hour':trim(hrs,0)+' hours'} apart, not at the same moment.</p></section>`}
+<div class="rcg">${V.map(x=>`<div class="rcc"><span class="rn">${esc(x.r.name)}</span><span class="rl">${both?'Leaf':'Air'} VPD</span><b>${k2(x.v)}</b><span class="ru">kPa, ${esc(fRel(x.row.at))}</span><span>${zChip(x.v,z)}</span></div>`).join('')}</div>
+<p>${say} Latest reading in each room, taken ${hrs<1?'under an hour':hrs<48?trim(hrs,0)+' hours':Math.round(hrs/24)+' days'} apart, not at the same moment.</p></section>`}
 
 /* ---------- Settings ---------- */
 const rateUrl=()=>S.plat==='android'?CFG.androidReviewUrl:CFG.storeReviewUrl,termsUrl=()=>S.plat==='android'?CFG.androidTermsUrl:CFG.termsUrl;
@@ -1221,7 +1222,7 @@ let camFor='ob';
 const CAMK='vpd-cam',camMark=on=>{try{on?localStorage.setItem(CAMK,Date.now()):localStorage.removeItem(CAMK)}catch(e){}};
 function camLost(){try{const t=+localStorage.getItem(CAMK);localStorage.removeItem(CAMK);return t>0&&Date.now()-t<6e5}catch(e){return false}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)camMark(false)});
-function openCam(who){camFor=who;S.snapOk=true;save();camMark(true);const c=$('#cam');c.value='';c.click()}
+function openCam(who){camFor=who;S.snapOk=true;save();if(S.plat==='android')camMark(true);const c=$('#cam');c.value='';c.click()}
 /* The scanning screen opens at once; the photo drops in when the phone has made it smaller. */
 const showSnap=img=>{const c=$('.sncam.run');if(c&&!c.querySelector('img'))c.insertAdjacentHTML('afterbegin',`<img src="${img}" alt="Your photo">`)};
 async function snapOb(file){const o=S.ob;if(!o)return;const id=o.sid=(o.sid||0)+1,live=()=>S.ob===o&&o.sid===id;let img='';Object.assign(o,{air:null,rh:null,mm:null,conf:false,edited:false,touched:false});
