@@ -1,0 +1,31 @@
+INFO welcome drawn at (ms) {"first":[696,696],"largest":[696,700,8316]}
+PASS native bridge says android
+PASS welcome screen shows
+PASS the example opens with its numbers
+PASS Back steps back inside the welcome
+PASS the photo button opens the camera app, not a file list
+PASS leaving for another app and coming back keeps the camera open
+INFO camera steps ["shutter_button","done_button"]
+PASS the picture is shown in the app
+PASS without the AI, typing takes over
+INFO plans pace {"fps":61,"paint":["first-paint 2364","first-contentful-paint 2364"]}
+PASS plans show and name Google Play
+INFO home pace {"fps":61,"paint":["first-paint 364","first-contentful-paint 364"]}
+PASS no sideways scroll
+PASS tab bar is on screen
+PASS light view: light strips
+PASS the note stays in view above the keyboard
+INFO typed Can on high
+PASS the tab bar returns after typing
+PASS a typed note is saved
+PASS turning on the reminder opens no phone settings page
+PASS the daily reminder is scheduled
+PASS Back leaves settings
+PASS Back returns to the calculator
+PASS lights-off view: no bright strips
+PASS strips return to light
+PASS Back on the main screen leaves the app
+PASS coming back keeps the readings
+PASS the icon and a reminder return to the same screen
+PASS a restarted screen is not blank
+PASS no crashes
