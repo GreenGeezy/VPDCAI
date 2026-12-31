@@ -1,0 +1,1 @@
+Snap a photo of your thermometer. AI reads it and gives you the exact humidity to set, what to change first, and how humid it gets when the lights go off.

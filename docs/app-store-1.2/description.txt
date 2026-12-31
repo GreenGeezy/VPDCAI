@@ -1,0 +1,51 @@
+Snap a photo of your thermometer. AI reads the temperature and humidity, and VPD Calculator AI tells you if the air is right for your plants, the exact humidity to set and what to change first.
+
+Not next to your plants? Type the numbers instead.
+
+It works for grow tents, grow rooms, greenhouses, hydroponics and houseplants.
+
+WHAT YOU GET
+• AI photo reader: point your camera at your thermometer and hygrometer, check the numbers, done. Up to 70 photos every 7 days
+• What to change first: steps for your own exhaust fan, dehumidifier, humidifier or heater
+• Tonight's humidity: see how high it climbs when the lights go off, and the number to reach first
+• VPD calculator: leaf VPD and air VPD from your temperature and relative humidity (RH), in °F or °C
+• Exact fix: the humidity or temperature that puts you back in the zone
+• VPD chart: an interactive map of temperature and humidity, colored for your growth stage
+• Dew point: know when water could form on your plants
+• Stage targets: seedlings and clones, veg and leafy plants, flowering and fruiting, or your own range
+• Every space side by side: compare tents, rooms and greenhouses, each against its own stage
+• Grow log: save readings with a note on what you changed, and see how much of your week was in the zone
+• DLI calculator: turn PPFD and light hours into daily light
+• CSV export for your own records
+• Lights-off view: a dim green screen for checking plants in the dark
+
+WHAT IS VPD?
+Vapor pressure deficit (VPD) is how strongly the air pulls water out of your leaves. Too low, and plants drink slowly while mold risk goes up. Too high, and leaves close up to save water. A good VPD helps your plants drink and grow at a steady pace.
+
+AI THAT USES YOUR NUMBERS
+Ask what changed between two readings, or get a recap of your week. The AI picks what matters most and what to check next. Every number you see comes from your own readings. Up to 8 AI insights every 7 days.
+
+HOW TO USE IT
+1. Take a photo of any thermometer and hygrometer with a display, or type the numbers.
+2. Pick your growth stage and the gear you have.
+3. Follow the steps, then check again in 30 minutes.
+
+The app reads your thermometer. It does not measure the air itself. A leaf temperature from an infrared thermometer makes your result more exact, and the app works without one.
+
+PRIVATE
+Your readings stay on your iPhone. No account and no ads. AI is optional. An insight sends a few numbers, and a thermometer photo sends only that photo, to AI services that keep no copy. Your notes, names and location are never sent.
+
+VPD CALCULATOR AI PRO
+Pro is required to use the app, as a subscription or as a one-time purchase:
+• Pro Yearly: $29.99/year, with a 3-day free trial for eligible new subscribers
+• Pro Weekly: $3.99/week, with a 3-day free trial for eligible new subscribers
+• Pro Pay Once: $49.99 one time, with no trial and nothing to renew
+Prices vary by region and are shown before you buy.
+
+Payment is charged to your Apple Account at confirmation of purchase or at the end of the free trial. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in iPhone Settings > Apple Account > Subscriptions.
+
+VPD targets are guides, not rules. Adjust them to your plants.
+
+Support: vpdcalculatorai@icloud.com
+Privacy Policy: https://vpdcalculatorai.mastergrowbot.com/privacy
+Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
