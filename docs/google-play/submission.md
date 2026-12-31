@@ -39,6 +39,6 @@ RevenueCat (project 6e7b3c8c) already has all three under the Play Store app, at
 4. Once live: Google Play button on the websites, next to the App Store one.
 
 ## State on 2026-12-31
-- Version 9 (1.1) is on internal testing. The store page, data safety, category, tags (Calculator, House & home, Tools), 178 countries and the public release are saved in Publishing overview, not sent.
+- Version 9 (1.1) is on internal testing. The store page, data safety, category, tags (Calculator, House & home, Tools), 178 countries, age rating and the public release were sent for review on 2026-12-31. Managed publishing is off, so approval puts the app live.
 - Every store picture and the icon are marked as made with AI, because all of them show AI-made artwork.
-- Left: age rating form, then send for review. The Convex backend and `site/` are live with the new photo reader; deploy them together again if the number of models changes.
+- Age rating answers: all other app types; online content yes (AI results come from our server); digital goods yes; everything else no. The Convex backend and `site/` are live with the new photo reader; deploy them together again if the number of models changes.
