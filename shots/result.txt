@@ -1,0 +1,49 @@
+PASS the phone side answers as an iPhone
+PASS welcome shows
+PASS welcome: no other phone or store named
+PASS welcome: fits the width
+PASS welcome words
+PASS a photo is read
+PASS the photo was made smaller and is a JPEG
+PASS photo result: no other phone or store named
+PASS photo result: fits the width
+PASS stage: no other phone or store named
+PASS stage: fits the width
+PASS answer: no other phone or store named
+PASS answer: fits the width
+PASS says too humid
+PASS lights-off answer
+PASS lights off: no other phone or store named
+PASS lights off: fits the width
+PASS goal: no other phone or store named
+PASS goal: fits the width
+PASS gear: no other phone or store named
+PASS gear: fits the width
+PASS plan: no other phone or store named
+PASS plan: fits the width
+PASS plans open
+PASS plans: no other phone or store named
+PASS plans: fits the width
+PASS plans promise only what exists
+PASS terms, privacy and restore are there
+PASS calculator: no other phone or store named
+PASS calculator: fits the width
+PASS history: no other phone or store named
+PASS history: fits the width
+PASS all three spaces are compared
+PASS more than 60 readings are kept
+PASS a reading has a note field
+PASS the note is saved
+PASS chart: no other phone or store named
+PASS chart: fits the width
+PASS light: no other phone or store named
+PASS light: fits the width
+PASS lights-off view: no other phone or store named
+PASS lights-off view: fits the width
+PASS a photo works from inside the app
+PASS the reading is saved
+PASS settings: no other phone or store named
+PASS settings: fits the width
+PASS the export has every reading and the note
+PASS screens looked at: 6
+PASS both runs finished (RELAUNCH, DONE)

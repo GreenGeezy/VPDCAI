@@ -1,0 +1,180 @@
+2026-12-31 21:59:55.960 App[24358:75596] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/A1A70056-8531-4E08-904B-B405ED12AC34/data/Containers/Data/Application/1DB8FC3D-24DD-4222-8232-5DBEBBE8959F/Library/Cookies/com.mastergrowbot.vpdcalculatorai.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  To Native ->  Preferences set 10580466
+⚡️  To Native ->  Preferences set 10580467
+⚡️  WebView loaded
+⚡️  TO JS undefined
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS the phone side answers as an iPhone
+⚡️  [log] - SELFTEST PASS welcome shows
+⚡️  [log] - SELFTEST PASS welcome: no other phone or store named
+⚡️  [log] - SELFTEST PASS welcome: fits the width
+⚡️  [log] - SELFTEST PASS welcome words
+⚡️  [log] - SELFTEST SHOT 1-welcome
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Preferences set 10580468
+⚡️  To Native ->  Haptics impact 10580469
+⚡️  TO JS undefined
+⚡️  TO JS undefined
+⚡️  [debug] - [VPD Calculator AI] haptic light
+⚡️  To Native ->  Haptics impact 10580470
+⚡️  TO JS undefined
+⚡️  [debug] - [VPD Calculator AI] haptic success, photo read
+⚡️  To Native ->  Haptics notification 10580471
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS a photo is read
+⚡️  [log] - SELFTEST PASS the photo was made smaller and is a JPEG
+⚡️  [log] - SELFTEST PASS photo result: no other phone or store named
+⚡️  [log] - SELFTEST PASS photo result: fits the width
+⚡️  [log] - SELFTEST SHOT 2-photo-read
+⚡️  [debug] - [VPD Calculator AI] haptic light
+⚡️  To Native ->  Haptics impact 10580472
+⚡️  TO JS undefined
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Haptics impact 10580473
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS stage: no other phone or store named
+⚡️  [log] - SELFTEST PASS stage: fits the width
+⚡️  [log] - SELFTEST SHOT 3-stage
+⚡️  [debug] - [VPD Calculator AI] haptic light
+⚡️  To Native ->  Haptics impact 10580474
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS answer: no other phone or store named
+⚡️  [log] - SELFTEST PASS answer: fits the width
+⚡️  [log] - SELFTEST PASS says too humid
+⚡️  [log] - SELFTEST SHOT 4-answer
+⚡️  [debug] - [VPD Calculator AI] haptic light
+⚡️  To Native ->  Haptics impact 10580475
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS lights-off answer
+⚡️  [log] - SELFTEST PASS lights off: no other phone or store named
+⚡️  [log] - SELFTEST PASS lights off: fits the width
+⚡️  [log] - SELFTEST SHOT 5-lights-off
+⚡️  [debug] - [VPD Calculator AI] haptic light
+⚡️  To Native ->  Haptics impact 10580476
+⚡️  TO JS undefined
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Haptics impact 10580477
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS goal: no other phone or store named
+⚡️  To Native ->  Haptics impact 10580478
+⚡️  [log] - SELFTEST PASS goal: fits the width
+⚡️  [debug] - [VPD Calculator AI] haptic light
+⚡️  TO JS undefined
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Haptics impact 10580479
+⚡️  TO JS undefined
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Haptics impact 10580480
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS gear: no other phone or store named
+⚡️  [log] - SELFTEST PASS gear: fits the width
+⚡️  [log] - SELFTEST SHOT 6-gear
+⚡️  [debug] - [VPD Calculator AI] haptic success, plan ready
+⚡️  To Native ->  Haptics notification 10580481
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS plan: no other phone or store named
+⚡️  [log] - SELFTEST PASS plan: fits the width
+⚡️  [log] - SELFTEST SHOT 7-plan
+⚡️  [debug] - [VPD Calculator AI] haptic success
+⚡️  To Native ->  Haptics notification 10580482
+⚡️  TO JS undefined
+⚡️  To Native ->  Preferences set 10580483
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS plans open
+⚡️  [log] - SELFTEST PASS plans: no other phone or store named
+⚡️  [log] - SELFTEST PASS plans: fits the width
+⚡️  [log] - SELFTEST PASS plans promise only what exists
+⚡️  [log] - SELFTEST PASS terms, privacy and restore are there
+⚡️  [log] - SELFTEST SHOT 8-plans
+⚡️  To Native ->  Preferences set 10580484
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST RELAUNCH
+com.mastergrowbot.vpdcalculatorai: 24358
+2026-12-31 22:01:14.126 App[27644:82883] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/A1A70056-8531-4E08-904B-B405ED12AC34/data/Containers/Data/Application/1DB8FC3D-24DD-4222-8232-5DBEBBE8959F/Library/Cookies/com.mastergrowbot.vpdcalculatorai.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  To Native ->  Preferences set 32507552
+⚡️  TO JS undefined
+⚡️  WebView loaded
+⚡️  [log] - SELFTEST PASS calculator: no other phone or store named
+⚡️  [log] - SELFTEST PASS calculator: fits the width
+⚡️  [log] - SELFTEST SHOT 9-calculator
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Haptics impact 32507553
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS history: no other phone or store named
+⚡️  [log] - SELFTEST PASS history: fits the width
+⚡️  [log] - SELFTEST PASS all three spaces are compared
+⚡️  [log] - SELFTEST PASS more than 60 readings are kept
+⚡️  [log] - SELFTEST SHOT 10-history
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Haptics impact 32507554
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS a reading has a note field
+⚡️  To Native ->  Preferences set 32507555
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS the note is saved
+⚡️  [log] - SELFTEST SHOT 11-note
+⚡️  To Native ->  Haptics impact 32507556
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS chart: no other phone or store named
+⚡️  [log] - SELFTEST PASS chart: fits the width
+⚡️  [log] - SELFTEST SHOT 12-chart
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Preferences set 32507557
+⚡️  To Native ->  Haptics impact 32507558
+⚡️  TO JS undefined
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS light: no other phone or store named
+⚡️  [log] - SELFTEST PASS light: fits the width
+⚡️  [log] - SELFTEST SHOT 13-light
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Haptics impact 32507559
+⚡️  TO JS undefined
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Preferences set 32507560
+⚡️  To Native ->  Haptics impact 32507561
+⚡️  TO JS undefined
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS lights-off view: no other phone or store named
+⚡️  [log] - SELFTEST PASS lights-off view: fits the width
+⚡️  [log] - SELFTEST SHOT 14-dark-view
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Preferences set 32507562
+⚡️  To Native ->  Haptics impact 32507563
+⚡️  TO JS undefined
+⚡️  TO JS undefined
+⚡️  To Native ->  Preferences set 32507564
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  TO JS undefined
+⚡️  To Native ->  Haptics impact 32507565
+⚡️  TO JS undefined
+⚡️  [debug] - [VPD Calculator AI] haptic success, photo read
+⚡️  To Native ->  Haptics notification 32507566
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS a photo works from inside the app
+⚡️  [log] - SELFTEST SHOT 15-photo-in-app
+⚡️  [debug] - [VPD Calculator AI] haptic success
+⚡️  To Native ->  Preferences set 32507567
+⚡️  To Native ->  Preferences set 32507568
+⚡️  To Native ->  Haptics notification 32507569
+⚡️  TO JS undefined
+⚡️  TO JS undefined
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS the reading is saved
+⚡️  To Native ->  Haptics impact ⚡️  [debug] - [VPD Calculator AI] haptic selection
+32507570
+⚡️  TO JS undefined
+⚡️  To Native ->  Haptics impact 32507571
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS settings: no other phone or store named
+⚡️  [log] - SELFTEST PASS settings: fits the width
+⚡️  [log] - SELFTEST SHOT 16-settings
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Haptics impact 32507572
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS the export has every reading and the note
+⚡️  [log] - SELFTEST PASS screens looked at: 6
+⚡️  [log] - SELFTEST DONE
