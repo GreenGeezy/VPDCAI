@@ -358,6 +358,10 @@ details{margin-top:var(--space-xs)}summary{cursor:pointer;min-height:var(--hit);
 .hbr .tr i{position:absolute;inset:0;border-radius:var(--radius-xs);background:var(--color-accent-text);transform-origin:0 50%;transform:scaleX(var(--f,0));transition:transform var(--dur-short) var(--ease-out)}
 .hbr .tr i.o{background:var(--color-muted)}
 .hbr b{color:var(--color-ink);text-align:right}
+.lma{display:flex;gap:var(--space-xs);flex-wrap:wrap;margin-top:var(--space-md)}.lma button{flex:1 1 9rem}
+.lma .pri{background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary);font-weight:var(--w-semi)}
+.lmt{font-size:var(--text-sm);font-weight:var(--w-semi);border-radius:var(--radius-pill);padding:var(--space-2xs) var(--space-sm)}.lmt.in{background:var(--color-hl);color:var(--color-accent-text)}.lmt.low,.lmt.high{background:var(--color-warn-bg);color:var(--color-warn)}
+.lmb{position:relative;height:14px;border-radius:var(--radius-pill);background:var(--dial-track);margin:var(--space-sm) 0}.lmb .z{position:absolute;inset:0 auto 0 var(--a);width:var(--b);background:var(--dial-zone-on);border-radius:var(--radius-pill)}.lmb .p{position:absolute;top:-5px;left:var(--p);width:4px;height:24px;margin-left:-2px;border-radius:2px;background:var(--dial-base);opacity:0}.lmb.on .p{opacity:1}
 .rev{margin-top:var(--space-sm)}
 .rev.bad{background:var(--color-warn-bg);color:var(--color-warn);border-radius:var(--radius-sm);padding:var(--space-sm);display:flex;gap:var(--space-xs)}
 .mapc .map{margin:var(--space-xs) 0 var(--space-3xs)}
@@ -555,6 +559,14 @@ const sat=t=>0.6108*Math.exp(17.27*t/(t+237.3));
 const okT=t=>fin(t)&&t>=-40&&t<=70,okRH=r=>fin(r)&&r>=0&&r<=100,okH=h=>fin(h)&&h>=0&&h<=24,okP=p=>fin(p)&&p>=0&&p<=10000;
 function airVpd(s){return okT(s.air)&&okRH(s.rh)?sat(s.air)*(1-s.rh/100):null}
 function leafVpd(s,l){return okT(s.air)&&okRH(s.rh)&&l!=null&&okT(l)?sat(l)-sat(s.air)*s.rh/100:null}
+// Light meter. A phone sensor reads lux (light as eyes see it); plants use PPFD. The factor depends on the lamp.
+// PPFD per lux from published tables: daylight .0183 (AGi32/CIE D65) to .0185 (Apogee), white LED .0143 to .0181,
+// metal halide .0144 to .0163, HPS .0117 to .0122. Purple LEDs are mostly invisible to a lux sensor, so no factor is honest.
+const LAMPS={led:{n:'White LED',f:.0155},sun:{n:'Sunlight',f:.0183},hps:{n:'HPS',f:.012},mh:{n:'Metal halide',f:.015},purple:{n:'Purple LED',f:null}};
+const LIGHT={prop:[150,300],veg:[400,600],flower:[800,1050]};
+function ppfdFromLux(lux,lamp){const l=LAMPS[lamp];return l&&l.f!=null&&typeof lux==='number'&&isFinite(lux)&&lux>=0?Math.round(lux*l.f):null}
+function median(a){if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+function lightBand(p,stage){const r=LIGHT[stage];if(p==null||!r)return null;return p<r[0]?'low':p>r[1]?'high':'in'}
 function dli(p,h){return p!=null&&h!=null&&okP(p)&&okH(h)?p*h*.0036:null}
 function hoursFor(t,p){if(!(fin(t)&&t>0))return{err:'target'};if(!(p!=null&&okP(p)&&p>0))return{err:'ppfd'};const h=t/(p*.0036);return{h,ok:h<=24,max:p*24*.0036}}
 function delta(a,b,p){const d=Number((a-b).toFixed(p));return d===0?'Unchanged':(d>0?'+':'')+d.toFixed(p)}
@@ -600,8 +612,8 @@ const S={tab:'calculate',sub:'',unitF:false,leafMode:'measured',compareAir:false
  pro:false,elig:'eligible',plat:'ios',offline:false,quota:false,notifDenied:false,storageOff:false,badAt:0,repAt:0,
  haptics:true,remind:false,consent:false,aiUses:[],days:[],comps:0,lastSig:'',reviews:[],log:[],
  insOpen:false,focusK:'',withDate:false,showText:false,target:'',ai:null,plan:'year',payFeat:'',tests:null,demo:false,scrollTo:'',
- stage:'veg',custom:{lo:.8,hi:1.2},onboarded:false,space:'tent',toolSub:'map',ob:null,paid:false,night:false,goal:null};
-const PERSIST=['unitF','leafMode','base','cand','baseKind','baseAt','pairIds','rows','rooms','room','sampleEdits','pro','elig','plat','haptics','remind','consent','aiUses','days','comps','lastSig','reviews','withDate','target','stage','custom','onboarded','space','toolSub','night','goal','badAt','repAt','newGrower'];
+ stage:'veg',custom:{lo:.8,hi:1.2},onboarded:false,space:'tent',toolSub:'map',lamp:'led',ob:null,paid:false,night:false,goal:null};
+const PERSIST=['unitF','lamp','leafMode','base','cand','baseKind','baseAt','pairIds','rows','rooms','room','sampleEdits','pro','elig','plat','haptics','remind','consent','aiUses','days','comps','lastSig','reviews','withDate','target','stage','custom','onboarded','space','toolSub','night','goal','badAt','repAt','newGrower'];
 /* ---------- target zones (guideline leaf VPD ranges, user-adjustable) ---------- */
 const STAGES={prop:{n:'Seedlings and clones',s:'Seedling',g:'seedlings',lo:.4,hi:.8,d:'Humid air while roots form'},veg:{n:'Veg and leafy plants',s:'Veg',g:'veg',lo:.8,hi:1.2,d:'Herbs, greens, houseplants and veg'},flower:{n:'Flowering and fruiting',s:'Flower',g:'flower',lo:1.2,hi:1.6,d:'Drier air as flowers and fruit fill out'},custom:{n:'Custom range',s:'target',g:'your range',d:'Your own range'}};
 function zone(id=S.stage){const st=STAGES[id]||STAGES.veg,c=id==='custom'?S.custom:st;return{id,lo:c.lo,hi:c.hi,n:st.n,s:st.s,g:st.g}}
@@ -627,7 +639,7 @@ function load(){if(!storageOK)return;try{const raw=localStorage.getItem(KEY);if(
  S.rows=(Array.isArray(S.rows)?S.rows:[]).filter(validRow);if(!Array.isArray(S.rooms)||!S.rooms.length)S.rooms=[{id:'r1',name:'Room 1'}];if(!S.rooms.some(r=>r.id===S.room))S.room=S.rooms[0].id;
  if(!validSetup(S.base)||!validSetup(S.cand)){S.base={...EX};S.cand={...EX};S.baseKind='example';S.baseAt=null}
  ['aiUses','days','reviews'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(typeof S.sampleEdits!=='object'||!S.sampleEdits)S.sampleEdits={};
- if(!STAGES[S.stage])S.stage='veg';if(!S.custom||!fin(S.custom.lo)||!fin(S.custom.hi)||S.custom.lo<0||S.custom.hi>3||S.custom.lo>=S.custom.hi)S.custom={lo:.8,hi:1.2};if(!['map','light'].includes(S.toolSub))S.toolSub='map'}catch(e){}}
+ if(!STAGES[S.stage])S.stage='veg';if(!S.custom||!fin(S.custom.lo)||!fin(S.custom.hi)||S.custom.lo<0||S.custom.hi>3||S.custom.lo>=S.custom.hi)S.custom={lo:.8,hi:1.2};if(!LAMPS[S.lamp])S.lamp='led';if(!['map','light','meter'].includes(S.toolSub))S.toolSub='map'}catch(e){}}
 
 /* ---------- helpers ---------- */
 const strip=s=>({air:s.air,leaf:s.leaf??null,rh:s.rh,ppfd:s.ppfd??null,hours:s.hours??null});
@@ -644,9 +656,9 @@ function findRow(id){return S.rows.find(r=>r.id===id)||sampleRows().find(r=>r.id
 function rv(r){const l=r.leaf!=null?leafVpd(r,r.leaf):null;return l!=null?{v:l,k:'leaf'}:{v:airVpd(r),k:'air'}}
 function log(type,detail){S.log.unshift({t:Date.now(),type,detail:detail||''});S.log=S.log.slice(0,40);try{console.debug('[VPD Calculator AI]',type,detail||'')}catch(e){}const el=$('#evlog');if(el)el.innerHTML=logHTML()}
 /* ---------- config: preview in the browser and the artifact, release inside the native app ---------- */
-const CFG=Object.assign({release:false,aiEndpoint:'',termsUrl:'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',privacyUrl:'',supportUrl:'',storeReviewUrl:'',trialReminder:true},window.VPD_CONFIG||{});
+const CFG=Object.assign({release:false,aiEndpoint:'',termsUrl:'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',privacyUrl:'',supportUrl:'',storeReviewUrl:'',trialReminder:false},window.VPD_CONFIG||{});
 const REL=!!CFG.release,NAT=()=>window.VPDNative||null;
-const PRICES={week:{n:3.99,s:'$3.99',c:'USD'},year:{n:29.99,s:'$29.99',c:'USD'}};
+const PRICES={week:{n:3.99,s:'$3.99',c:'USD'},year:{n:29.99,s:'$29.99',c:'USD'},life:null};if(!REL)PRICES.life={n:49.99,s:'$49.99',c:'USD'}; // the store build shows Pay once only when the store sells it
 const money=(n,c)=>{try{return new Intl.NumberFormat(undefined,{style:'currency',currency:c}).format(n)}catch(e){return'$'+n.toFixed(2)}};
 /* haptics: the iOS 18 Safari switch-control tap, navigator.vibrate on Android, and an event-log line either way */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -778,7 +790,7 @@ function pill(){const p=$('#pill'),same=sameSetup(S.base,S.cand);let t,c;
  if(S.entry){t='Entering readings';c='wi'}else if(S.pairIds&&same){t='Measured';c='me'}else if(S.pairIds){t='Two readings';c='me'}
  else if(S.baseKind==='example'){t=same?'Example':'Example what-if';c='ex'}else if(S.baseKind==='measured'){t=same?'Measured':'What-if';c=same?'me':'wi'}else{t='Locked what-if';c='wi'}
  p.textContent=t;p.className='pill '+c}
-function dock(){const d=$('#dock');if(!(S.tab==='calculate'||S.tab==='tools')){d.hidden=true;d.innerHTML='';return}d.hidden=false;
+function dock(){const d=$('#dock');if(!(S.tab==='calculate'||(S.tab==='tools'&&S.toolSub!=='meter'))){d.hidden=true;d.innerHTML='';return}d.hidden=false;
  if(S.entry&&S.tab==='calculate')d.innerHTML=`<div><button id="entCancel" data-act="entry-cancel">Cancel</button><button class="pri save" id="saveBtn" data-act="entry-save" disabled><span>Save reading</span></button></div>`;
  else d.innerHTML=`<div><button id="restoreBtn" data-act="restore" aria-label="Restore baseline values">Restore</button><button id="holdBtn" class="hold" aria-describedby="holdHelp">Hold for original</button><button id="lockBtn" data-act="lock" aria-label="Lock current values as the baseline">Lock</button><span id="holdHelp" hidden>Press and hold to see the original values, release to return to your change. The Original button toggles it instead.</span></div>`;
  dockState();updSave()}
@@ -989,6 +1001,9 @@ function runTests(){const T=[],t=(n,f)=>{let ok=false;try{ok=!!f()}catch(e){}T.p
  t('Reverse hours catches zero PPFD',()=>hoursFor(20,0).err==='ppfd');
  t('30 mol at 300 PPFD flags 27.8 h as impossible',()=>{const r=hoursFor(30,300);return!r.ok&&r.h.toFixed(1)==='27.8'});
  t('100% RH keeps negative leaf VPD',()=>L({...b,rh:100})<0);
+ t('56,000 lux of white LED is about 868 PPFD',()=>ppfdFromLux(56000,'led')===868);
+ t('Purple LEDs never show a PPFD',()=>ppfdFromLux(56000,'purple')===null);
+ t('868 PPFD is in range for flower and too strong for seedlings',()=>lightBand(868,'flower')==='in'&&lightBand(868,'prop')==='high'&&lightBand(868,'custom')===null);
  t('Invalid inputs are rejected',()=>[{rh:101},{air:NaN},{leaf:Infinity}].every(x=>L({...b,...x})===null)&&dli(-1,12)===null&&dli(300,25)===null);
  t('Differences are rounded once',()=>delta(0.924,1.241,2)==='-0.32'&&delta(12.96,12.96,1)==='Unchanged');
  t('Veg zone at 25 °C air, 24 °C leaf: 57 to 69% RH, aim 63%',()=>{const r=solve({...b,_e:1},zone('veg'));return r.ok&&r.lo===57&&r.hi===69&&r.mid===63});
@@ -1005,7 +1020,8 @@ function runTests(){const T=[],t=(n,f)=>{let ok=false;try{ok=!!f()}catch(e){}T.p
 function testHTML(){const p=S.tests.filter(x=>x[1]).length;return`<p><b>${p} of ${S.tests.length} passed</b> in this browser.</p><ul class="tests">${S.tests.map(([n,ok])=>`<li><b class="${ok?'':'f'}">${ok?'Pass':'Fail'}</b><span>${esc(n)}</span></li>`).join('')}</ul>`}
 
 /* ---------- Tools ---------- */
-function vTools(){const seg=`<div class="segc wide" role="group" aria-label="Tool"><button id="ts-map" data-act="tool" data-arg="map" aria-pressed="${S.toolSub==='map'}">VPD map</button><button id="ts-light" data-act="tool" data-arg="light" aria-pressed="${S.toolSub==='light'}">Daily light</button></div>`;
+function vTools(){const seg=`<div class="segc wide" role="group" aria-label="Tool"><button id="ts-meter" data-act="tool" data-arg="meter" aria-pressed="${S.toolSub==='meter'}">Light meter</button><button id="ts-map" data-act="tool" data-arg="map" aria-pressed="${S.toolSub==='map'}">VPD map</button><button id="ts-light" data-act="tool" data-arg="light" aria-pressed="${S.toolSub==='light'}">Daily light</button></div>`;
+ if(S.toolSub==='meter')return vMeter(seg);
  if(S.toolSub==='map')return`<h1 id="h-tools" tabindex="-1">VPD map</h1><p class="sub">Every temperature and humidity at once, shaded against your zone. Tap a square to try it.</p>${seg}
 <section class="dc mapc" aria-label="VPD map"><div class="zrow">${stgBtn('stgBtn2')}<span id="mzs"></span></div><div class="map" id="map"></div>
 <div class="lg" aria-hidden="true"><span><i class="lo"></i>Too humid</span><span><i class="in"></i>In zone</span><span><i class="hi"></i>Too dry</span></div><p class="airline" id="mapCap"></p></section>
@@ -1019,6 +1035,31 @@ function vTools(){const seg=`<div class="segc wide" role="group" aria-label="Too
 <h2>Hours for a target DLI</h2><div class="ctl"><div class="ct"><label for="tgt">Target DLI</label><span class="nf"><input class="num" id="tgt" inputmode="decimal" autocomplete="off" value="${esc(S.target)}" placeholder="—"><span class="u">mol/m²/day</span></span></div></div>
 <div id="rev" class="rev" aria-live="polite"></div><button id="useH" data-act="use-hours" hidden>Use these hours</button>
 <p class="note">Uses the PPFD above and assumes it stays constant while the light is on.</p>`}
+const LM={on:false,buf:[],lux:null,max:null,err:'',held:false};let lmTimer=0;
+const meterPpfd=()=>ppfdFromLux(LM.lux,S.lamp);
+function vMeter(seg){return`<h1 id="h-tools" tabindex="-1">Grow light meter</h1>${seg}<p class="sub">${S.plat==='ios'?'Lay white paper at the top of your plant. Point the back camera at it so the paper fills the view, and keep your shadow off it.':'Lay your phone flat at the top of your plant, screen facing the light. Keep your hand and shadow away.'}</p>
+<section class="dc lm" aria-label="Light meter"><div class="zrow"><button class="stg" id="stgBtn3" data-act="stage-open" aria-haspopup="dialog"><b>${esc(S.stage==='custom'?'Pick a stage':zone().s)}</b>${CHEV}</button><span id="lmS"></span></div><p class="ltl">Plant light (PPFD)</p><p class="ltv"><b id="lmP">—</b><span>µmol/m²/s</span></p>
+<div class="lmb" id="lmB" aria-hidden="true"><i class="z"></i><i class="p"></i></div><p class="airline" id="lmT"></p>
+<div class="st"><div><span>Light</span><b id="lmL">—</b></div><div><span>Hours on</span><b id="lmH">—</b></div><div><span>Daily light</span><b id="lmD">—</b></div></div>
+<div class="lma"><button class="pri" id="lmGo" data-act="lm-go"></button><button id="lmUse" data-act="lm-use" hidden>Save to my setup</button></div></section>
+<h2 id="lampH">What’s your light?</h2><div class="segc full" role="group" aria-labelledby="lampH">${Object.entries(LAMPS).map(([k,l])=>`<button id="lamp-${k}" data-act="lamp" data-arg="${k}" aria-pressed="${S.lamp===k}">${l.n}</button>`).join('')}</div>
+<p class="note" id="lampN"></p><section class="ctls" aria-label="Light hours">${ctl('hours')}</section>`}
+function updMeter(){if(!$('#lmP'))return;const p=meterPpfd(),r=LIGHT[S.stage],b=lightBand(p,S.stage),z=zone(),top=Math.max(1200,r?r[1]*1.3:0),purple=S.lamp==='purple',full=LM.max&&LM.lux!=null&&LM.lux>=LM.max*.98,d=dli(p,S.cand.hours);
+ $('#lmP').textContent=p==null?'—':p.toLocaleString('en-US');$('#lmL').textContent=LM.lux==null?'—':(LM.lux>=1000?(LM.lux/1000).toFixed(LM.lux>=1e4?0:1)+'k':Math.round(LM.lux))+' lux';$('#lmH').textContent=S.cand.hours==null?'—':trim(S.cand.hours)+' h';$('#lmD').textContent=d==null?'—':d.toFixed(1);
+ $('#lmS').innerHTML=b?`<b class="lmt ${b}">${b==='in'?'On target':b==='low'?'Too low':'Too strong'}</b>`:'';
+ const bar=$('#lmB');bar.hidden=!r;if(r){bar.style.setProperty('--a',(r[0]/top*100)+'%');bar.style.setProperty('--b',((r[1]-r[0])/top*100)+'%');bar.style.setProperty('--p',p==null?'0%':Math.min(100,p/top*100)+'%');bar.classList.toggle('on',p!=null)}
+ const T=$('#lmT');T.className='airline'+(b==='in'?' hl':'');
+ T.textContent=LM.err?LM.err:purple?'Purple LEDs give off light a phone can’t see, so any number here would be wrong. Use a PAR meter for this light.':full?'This is the most your phone’s sensor can read. The real light may be stronger.':p==null?(r?`Target for ${z.g}: ${r[0]} to ${r[1].toLocaleString('en-US')}.`:'Pick a growth stage to see a target.'):b==='in'?`Right in the range for ${z.g}: ${r[0]} to ${r[1].toLocaleString('en-US')}.`:b==='low'?`Lower the light or turn it up. ${z.s} plants do well at ${r[0]} to ${r[1].toLocaleString('en-US')}.`:b==='high'?`Raise the light or dim it. ${z.s} plants do well at ${r[0]} to ${r[1].toLocaleString('en-US')}.`:'Pick a growth stage to see a target.';
+ const g=$('#lmGo');g.textContent=LM.on?'Hold this reading':LM.lux==null?'Measure my light':'Measure again';g.disabled=purple;$('#lmUse').hidden=!(p!=null&&!LM.on);
+ $('#lampN').textContent=purple?'':'Phone readings are estimates. Use the same phone each time so you can compare spots. Targets are for plants that like strong light. Most houseplants need less.';
+ for(const k of['hours']){const row=$('#row-'+k);if(row)$('#was-'+k).textContent=''}
+ dockState();pill()}
+function lmFeed(lux){if(!LM.on||!(lux>=0))return;LM.buf.push(lux);if(LM.buf.length>8)LM.buf.shift();LM.lux=median(LM.buf);updMeter()}
+async function lmStart(){LM.err='';LM.buf=[];const nb=NAT();LM.on=true;updMeter();
+ if(REL){let r=null;try{r=nb&&nb.lightStart?await nb.lightStart(lmFeed):null}catch(e){}if(!r||!r.ok){LM.on=false;LM.err=r&&r.reason==='denied'?'The light meter needs the camera. Turn it on in Settings, under VPD AI.':'This phone doesn’t have a light sensor we can read. You can still type in a PPFD under Daily light.';updMeter()}else LM.max=r.max||null;return}
+ let n=0;clearInterval(lmTimer);lmTimer=setInterval(()=>lmFeed(56000+Math.sin(++n/3)*900),250)}
+function lmStop(){if(!LM.on)return;LM.on=false;clearInterval(lmTimer);const nb=NAT();if(REL&&nb&&nb.lightStop)nb.lightStop()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&LM.on){lmStop();updMeter()}});
 function updTools(){if(!$('#tV'))return;const a=S.base,c=S.peek?S.base:S.cand,db=dli(a.ppfd,a.hours),dc=dli(c.ppfd,c.hours);
  setNum($('#tV'),dc==null?'—':dc.toFixed(1));setNum($('#tB'),db==null?'—':db.toFixed(1));setNum($('#tC'),dc==null?'—':dc.toFixed(1));$('#tNL').textContent=S.peek?'Original':'Now';
  const dd=db!=null&&dc!=null?delta(dc,db,1):'—';$('#tD').innerHTML=dIcon(dd==='—'?null:dd==='Unchanged'?0:Number(dd))+`<span>${esc(minus(dd))}</span>`;
@@ -1168,28 +1209,28 @@ function openSheet(html,cls){const a=document.activeElement;openerId=(Date.now()
 function closeSheet(){const sc=$('#scrim');if(sc.hidden)return;if(sc.querySelector('.pw')&&!sc.querySelector('.pwd')&&!S.pro&&!S.demo)return;const wasOb=S.payFeat==='onboard'&&!!sc.querySelector('.pw');sc.hidden=true;sc.innerHTML='';sc.className='scrim';S.payFeat='';['#app','#dock','#tabs'].forEach(s=>{$(s).inert=false});const o=openerId&&document.getElementById(openerId);(o||$('#view h1')||$('#view')).focus({preventScroll:!!o});openerId='';
  if(wasOb)toast(`You’re set. The shaded arc on the dial is your ${zone().s} zone.`);taskDone&&maybeReview()}
 const FEAT={ai:'AI explanations',room:'more rooms',export:'export',compare:'room comparison',settings:'Pro'};
-const PWI={ai:HOW.ai,week:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h2M14 14.5h2"/>',rooms:'<rect x="3.5" y="4" width="7" height="7" rx="2"/><rect x="13.5" y="4" width="7" height="7" rx="2"/><rect x="3.5" y="13" width="7" height="7" rx="2"/><rect x="13.5" y="13" width="7" height="7" rx="2"/>',hist:'<path d="M12 4v10M8 10l4 4 4-4"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/>'};
+const PWI={light:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',ai:HOW.ai,week:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h2M14 14.5h2"/>',rooms:'<rect x="3.5" y="4" width="7" height="7" rx="2"/><rect x="13.5" y="4" width="7" height="7" rx="2"/><rect x="3.5" y="13" width="7" height="7" rx="2"/><rect x="13.5" y="13" width="7" height="7" rx="2"/>',hist:'<path d="M12 4v10M8 10l4 4 4-4"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/>'};
 const PWH={onboard:z=>[S.newGrower?'Start your first grow dialed in.':(GOALS[S.goal]&&GOALS[S.goal].p)||(z.id==='prop'?'Stay dialed in from clone to harvest.':'Stay dialed in until harvest.'),'Pro remembers every reading and tells you what changed and why.'],
  ai:()=>['Know exactly what changed.','Pro compares two readings and explains the difference in plain words.'],
  room:()=>['Every tent, side by side.','Track each tent or room and spot the one that’s drifting.'],
  export:()=>['Keep your whole grow log.','Pro keeps every reading and exports it as CSV.']};
 PWH.compare=PWH.room;PWH.settings=PWH.onboard;
-function paySheet(){const el=S.elig==='eligible',un=S.elig==='unknown',tr=el||un,y=S.plan==='year',P=PRICES[y?'year':'week'],per=y?'year':'week',price=`${P.s}/${per}`,
+function paySheet(){const el=S.elig==='eligible',un=S.elig==='unknown',tr=el||un,life=S.plan==='life'&&!!PRICES.life,y=S.plan==='year'||(S.plan==='life'&&!life),P=life?PRICES.life:PRICES[y?'year':'week'],per=y?'year':'week',price=`${P.s}/${per}`,
  wk=money(PRICES.year.n/52,PRICES.year.c),off=Math.floor((1-PRICES.year.n/(PRICES.week.n*52))*100),
  dd=n=>new Date(Date.now()+n*DAY).toLocaleDateString(undefined,{month:'long',day:'numeric'}),end=dd(3),rem=dd(2),ios=S.plat==='ios',
  acct=ios?'Apple Account':'Google Play',cancel=ios?'Cancel anytime in Settings under your name, then Subscriptions.':'Cancel anytime in Google Play under Payments and subscriptions.',
  [hd,sb]=(PWH[S.payFeat]||PWH.onboard)(zone()),zz=zone(),sol=solve(S.cand,zz),pp=`<p class="pwp">Your ${esc(zz.id==='custom'?'custom':S.newGrower&&zz.id==='veg'?'starter':zz.s.toLowerCase())} plan: ${sol&&sol.ok?`aim for ${sol.mid}% humidity`:zr(zz)}</p>`,
- ben=[['ai','Leaf VPD & exact humidity fix','Stage zones and the exact RH to aim for in seconds.'],['week','AI explains what changed','Clear recaps from your numbers. Zero-retention privacy.'],['rooms','Every tent side by side','Track every grow space and spot climate swings early.'],['hist','Full grow log & CSV export','Week-in-zone history, notes, and offline storage.']],
+ ben=[['light','Grow light meter','See if your light is too weak, too strong or right for the stage.'],['ai','Leaf VPD & exact humidity fix','Stage zones and the exact RH to aim for in seconds.'],['week','AI explains what changed','Clear recaps from your numbers. Zero-retention privacy.'],['rooms','Every tent side by side','Track every grow space and spot climate swings early.'],['hist','Full grow log & CSV export','Week-in-zone history, notes, and offline storage.']],
  p2=(id,name,sub,big,perl,badge)=>`<button role="radio" id="pl-${id}" class="p2" data-act="plan" data-arg="${id}" aria-checked="${S.plan===id}" aria-label="${name}, ${big} ${perl}" aria-describedby="pl-${id}-d">${badge?`<span class="bdg">${badge}</span>`:''}<span class="rd" aria-hidden="true"></span><span class="pm"><b>${name}</b><span id="pl-${id}-d">${sub}${badge?`<span class="sr">. ${badge}</span>`:''}</span></span><span class="pp"><b>${big}</b><span>${perl}</span></span></button>`;
  return`<div class="pwt"><div class="pwbar">${S.pro?'<button class="pwx" id="payClose" data-act="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>':'<span></span>'}${REL?'':'<span class="pwv">Preview</span>'}<button class="link pwr" id="prstTop" data-act="pinfo" data-arg="restore">Restore</button></div>${dialArt('pa')}<h2 class="pwh" id="shT" tabindex="-1">${esc(hd)}</h2><p class="pws">${esc(sb)}</p>${pp}</div>
 <div class="pwb"><ul class="ben">${ben.map(([i,b,s])=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${PWI[i]}</svg></i><div><b>${b}</b><span>${s}</span></div></li>`).join('')}</ul>
-<div class="p2l" role="radiogroup" aria-label="Choose a plan">${p2('year','Yearly',tr?`${wk} a week, 3 days free`:`Just ${wk} a week`,PRICES.year.s,'per year',off>0?`Save ${off}%`:'')}${p2('week','Weekly',tr?'3 days free, cancel anytime':'Cancel anytime',PRICES.week.s,'per week','')}</div>
-${tr?`<ol class="tline" aria-label="How the free trial works"><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0"/><rect x="5" y="11" width="14" height="9" rx="2.5"/></svg></i><div><b>Today</b><span>Full access unlocked. Nothing is charged today${un?' for eligible subscribers':''}.</span></div></li>${CFG.trialReminder?`<li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></svg></i><div><b>${esc(rem)}</b><span>A reminder before your trial ends, if notifications are on.</span></div></li>`:''}<li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5l-5.3 2.9 1.2-6-4.5-4.1 6-.7z"/></svg></i><div><b>${esc(end)}</b><span>You’re charged ${P.s} for the ${per} unless you cancel at least 24 hours before.</span></div></li></ol>`:''}
+<div class="p2l" role="radiogroup" aria-label="Choose a plan">${p2('year','Yearly',tr?`${wk} a week, 3 days free`:`Just ${wk} a week`,PRICES.year.s,'per year',off>0?`Save ${off}%`:'')}${p2('week','Weekly',tr?'3 days free, cancel anytime':'Cancel anytime',PRICES.week.s,'per week','')}${PRICES.life?p2('life','Pay once','Yours to keep. Nothing renews.',PRICES.life.s,'one time',''):''}</div>
+${tr&&!life?`<ol class="tline" aria-label="How the free trial works"><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0"/><rect x="5" y="11" width="14" height="9" rx="2.5"/></svg></i><div><b>Today</b><span>Full access unlocked. Nothing is charged today${un?' for eligible subscribers':''}.</span></div></li>${CFG.trialReminder?`<li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></svg></i><div><b>${esc(rem)}</b><span>A reminder before your trial ends, if notifications are on.</span></div></li>`:''}<li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5l-5.3 2.9 1.2-6-4.5-4.1 6-.7z"/></svg></i><div><b>${esc(end)}</b><span>You’re charged ${P.s} for the ${per} unless you cancel at least 24 hours before.</span></div></li></ol>`:''}
 <p class="pwtrust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2.5"/></svg><span>Billed through ${ios?'Apple':'Google Play'}. No account needed, and your readings stay on your phone.</span></p></div>
-<div class="pwf"><button class="pri pwc" id="buyBtn" data-act="buy"><span>${tr?'Start 3-day free trial':`Subscribe for ${price}`}</span><small>${el?`Then ${price}. Renews automatically.`:un?`3-day free trial if eligible, then ${price}. Renews automatically.`:'Renews automatically. Cancel anytime.'}</small></button>${REL?'':'<p class="pwprev">Preview, nothing is charged</p>'}</div>
-<div class="pwl"><p class="terms">${el?`Payment is charged to your ${acct} when the 3-day trial ends on ${esc(end)}, unless you cancel at least 24 hours before.`:un?`If you’re eligible for the 3-day free trial, payment is charged to your ${acct} when the trial ends on ${esc(end)}, unless you cancel at least 24 hours before. Otherwise it is charged at confirmation.`:`Payment is charged to your ${acct} at confirmation.`} Your subscription renews automatically at ${price} until canceled. ${cancel}</p>
+<div class="pwf"><button class="pri pwc" id="buyBtn" data-act="buy"><span>${life?`Buy once for ${P.s}`:tr?'Start 3-day free trial':`Subscribe for ${price}`}</span><small>${life?'One payment. No subscription.':el?`Then ${price}. Renews automatically.`:un?`3-day free trial if eligible, then ${price}. Renews automatically.`:'Renews automatically. Cancel anytime.'}</small></button>${REL?'':'<p class="pwprev">Preview, nothing is charged</p>'}</div>
+<div class="pwl"><p class="terms">${life?`${P.s} is charged once to your ${acct} at confirmation. This is a one-time purchase and it does not renew.`:`${el?`Payment is charged to your ${acct} when the 3-day trial ends on ${esc(end)}, unless you cancel at least 24 hours before.`:un?`If you’re eligible for the 3-day free trial, payment is charged to your ${acct} when the trial ends on ${esc(end)}, unless you cancel at least 24 hours before. Otherwise it is charged at confirmation.`:`Payment is charged to your ${acct} at confirmation.`} Your subscription renews automatically at ${price} until canceled. ${cancel}`}</p>
 <div class="links"><button class="link" id="ptrm" data-act="pinfo" data-arg="terms">Terms of Use</button><button class="link" id="pprv" data-act="pinfo" data-arg="privacy">Privacy Policy</button><button class="link" id="prst" data-act="pinfo" data-arg="restore">Restore</button><button class="link" id="pmng" data-act="pinfo" data-arg="manage">Manage</button></div>
-<p class="note" id="payNote" role="status" style="text-align:center"></p></div>`}function payDone(){return`<div class="pwd"><div class="ckb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></div><h2 id="shT" tabindex="-1">You’re in. Welcome to Pro.</h2><p>Why it changed, your week in zone, every tent and your full grow log are open.</p><p class="note" id="payNote" role="status">${REL?'Manage or cancel anytime in your phone’s Settings.':'Preview only: nothing was purchased and nothing was charged. Turn Pro preview off anytime in History, then Settings.'}</p><button class="pri pwc" id="doneBtn" data-act="close"><span>Start dialing in</span></button></div>`}
+<p class="note" id="payNote" role="status" style="text-align:center"></p></div>`}function payDone(){return`<div class="pwd"><div class="ckb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></div><h2 id="shT" tabindex="-1">You’re in. Welcome to Pro.</h2><p>Why it changed, your week in zone, every tent and your full grow log are open.</p><p class="note" id="payNote" role="status">${REL?S.plan==='life'?'Bought once. Nothing renews.':'Manage or cancel anytime in your phone’s Settings.':'Preview only: nothing was purchased and nothing was charged. Turn Pro preview off anytime in History, then Settings.'}</p><button class="pri pwc" id="doneBtn" data-act="close"><span>Start dialing in</span></button></div>`}
 function payArt(inst){const z=zone(),v=Number(((z.lo+z.hi)/2).toFixed(2)),a=$('#pa');if(!a)return;
  if(inst||RM||S.demo){a.classList.add('still');setArt('pa',v,z);$('#pa-v').textContent=k2(v);a.classList.add('inz');a.getBoundingClientRect();a.classList.remove('still');return}
  setTimeout(()=>{setArt('pa',v,z);countUp($('#pa-v'),0,v,1100)},180);setTimeout(()=>{const b=$('#pa');b&&b.classList.add('inz')},1200)}
@@ -1215,7 +1256,7 @@ function maybeReview(){if(!taskDone)return;clearTimeout(rvT);rvT=setTimeout(()=>
  if(!idle){if(S.tab==='calculate')maybeReview();return}taskDone=false;const now=Date.now(),last=S.reviews.length?Math.max(...S.reviews):0,since=last?(now-last)/DAY:9999,yr=S.reviews.filter(t=>now-t<365*DAY).length,win=now-winAt<120000&&zstat(cmp().c)==='in',neg=now-(S.badAt||0)<DAY||now-(S.repAt||0)<30*DAY||!!S.offline||!!S.storageOff;
  if(eligibleForReview(S.days.length,S.comps,true,since,win,neg,yr)){S.reviews.push(now);save();{const nb=NAT();if(REL&&nb&&nb.requestReview)nb.requestReview();else toast('Preview: right here, after your win, the app asks iOS or Android for its own rating prompt. No custom pop-up.')}log('reviewEligible',`${S.days.length} usage days, ${S.comps} comparisons. The app would now call the native review API. No custom UI.`)}},1500)}
 function afterEdit(){dragging=false;completeComparison();announce(S.tab==='tools'&&S.toolSub==='light'?`Daily light ${$('#tV')?.textContent} mol per square meter per day.`:spoken());reveal($('#why'));save()}
-function upd(){if(S.tab==='calculate')updCalc();else if(S.tab==='tools')(S.toolSub==='map'?updMap():updTools());else pill()}
+function upd(){if(S.tab==='calculate')updCalc();else if(S.tab==='tools')(S.toolSub==='map'?updMap():S.toolSub==='meter'?updMeter():updTools());else pill()}
 function saveEntry(){const e=S.entry;if(!(entryValid()&&e.conf))return;pushUndo();const row={id:'m'+Date.now().toString(36),at:Date.now(),room:S.room,air:e.air,rh:e.rh,leaf:e.leaf};const prev=S.rows;S.rows=[row,...S.rows].slice(0,60);
  if(!save()){S.rows=prev;undoStack.pop();toast('Couldn’t save on this device. Nothing was written.',false,true);log('storage','write failed, nothing saved');return}
  S.base={air:row.air,rh:row.rh,leaf:row.leaf,ppfd:null,hours:null};S.cand={...S.base};S.baseKind='measured';S.baseAt=row.at;S.pairIds=null;S.leafMode=row.leaf==null?'unknown':'measured';save();haptic('success');taskDone=true;if(zstat(cmp().c)==='in')winAt=Date.now();maybeReview();
@@ -1243,11 +1284,14 @@ const ACT={
  why:()=>{if(!S.peek&&!S.entry&&!sameSetup(S.base,S.cand))replay();announce(spoken())},
  'entry-cancel':()=>{S.entry=null;render();($('#p-entry')||$('#p-add')||$('#h-calc')).focus()},
  'entry-save':()=>saveEntry(),
- tool:a=>{if(S.toolSub===a)return;S.toolSub=a;save();haptic('selection');render()},
+ tool:a=>{if(S.toolSub===a)return;lmStop();S.toolSub=a;save();haptic('selection');render()},
  map:a=>{const[t,r]=String(a).split('|').map(Number);if(!okT(t)||!okRH(r))return;pushUndo();const c=S.cand,off=S.leafMode==='measured'&&c.leaf!=null?c.air-c.leaf:null;
   S.cand={...c,air:t,rh:r};if(off!=null)S.cand.leaf=Number((t-off).toFixed(4));S.pairIds=null;S.peek=S.peekLock=false;haptic('selection');render();completeComparison();announce(spoken());toast(`Trying ${fv('air',t)} and ${r}%: ${k2(cmp().c)} kPa.`,true)},
  'stage-open':()=>openSheet(stageSheet()),
  stage:id=>{if(!STAGES[id])return;S.stage=id;save();haptic('selection');$('#scrim .sheet').innerHTML=stageSheet();$('#st-'+id).focus();render();announce(`${zone().n}, ${zr(zone())}.`)},
+ lamp:k=>{if(!LAMPS[k])return;S.lamp=k;if(k==='purple')lmStop();save();haptic('selection');render()},
+ 'lm-go':()=>{if(LM.on){lmStop();haptic('success');updMeter();announce(`${meterPpfd()} micromoles.`)}else{haptic('light');lmStart()}},
+ 'lm-use':()=>{const p=meterPpfd();if(p==null)return;pushUndo();S.cand.ppfd=p;S.pairIds=null;S.toolSub='light';render();afterEdit();toast(`PPFD set to ${p}.`,true)},
  'clear-ppfd':()=>{S.cand.ppfd=null;render();afterEdit()},
  'ins-open':()=>{S.insOpen=!S.insOpen;render()},
  chip:k=>{S.focusK=k;S.insOpen=true;haptic('selection');render();replayPair();const r=$('#tr-'+k);r&&!RM&&r.animate&&r.animate([{opacity:.3},{opacity:1}],{duration:400})},
@@ -1264,7 +1308,7 @@ const ACT={
  pro:f=>openPay(f),
  plan:p=>{S.plan=p;haptic('selection');const sh=$('#scrim .sheet'),y=sh.scrollTop;sh.innerHTML=paySheet();payArt(true);sh.scrollTop=y;$('#pl-'+p).focus({preventScroll:true})},
  buy:async()=>{const nb=NAT();if(REL&&nb&&nb.purchase){const b=$('#buyBtn');b.disabled=true;b.setAttribute('aria-busy','true');let r;try{r=await nb.purchase(S.plan)}catch(e){r={error:String(e&&e.message||e)}}if(!b.isConnected)return;b.disabled=false;b.removeAttribute('aria-busy');
-  if(r&&r.active){const trial=S.elig==='eligible';S.pro=true;S.elig='ineligible';save();haptic('success','purchase');if(trial&&CFG.trialReminder&&nb.trialReminder){const pl=PRICES[S.plan==='year'?'year':'week'];nb.trialReminder(Date.now()+2*DAY,`${pl.s}/${S.plan==='year'?'year':'week'}`).catch(()=>{})}const sh=$('#scrim .sheet');sh.innerHTML=payDone();sh.scrollTop=0;$('#shT').focus();log('purchase',S.plan);render()}
+  if(r&&r.active){const trial=S.elig==='eligible';S.pro=true;S.elig='ineligible';save();haptic('success','purchase');if(trial&&S.plan!=='life'&&CFG.trialReminder&&nb.trialReminder){const pl=PRICES[S.plan==='year'?'year':'week'];nb.trialReminder(Date.now()+2*DAY,`${pl.s}/${S.plan==='year'?'year':'week'}`).catch(()=>{})}const sh=$('#scrim .sheet');sh.innerHTML=payDone();sh.scrollTop=0;$('#shT').focus();log('purchase',S.plan);render()}
   else if(!(r&&r.cancelled)){haptic('warning');$('#payNote').textContent=r&&r.pending?'Your purchase is waiting for approval. Pro opens as soon as it goes through.':'The purchase didn’t finish. Try again, or tap Restore if you already subscribed.'}return}
  S.pro=true;save();haptic('success');const sh=$('#scrim .sheet');sh.innerHTML=payDone();sh.scrollTop=0;$('#shT').focus();log('purchase','Preview only: nothing was charged');render()},
  'ob-next':()=>{const o=S.ob;if(!o)return;const nm=OBS[o.step];if(nm==='stage'&&!o.stage)return;if(nm==='goal'&&!o.goal)return;if(nm==='plan'){obFinish();return}o.step++;if(OBS[o.step]==='plan')haptic('success','plan ready');else haptic('light');obRender(1)},
@@ -1354,7 +1398,7 @@ function render(){const ae=document.activeElement,fid=ae&&ae!==document.body&&ae
  if(S.night)de.dataset.theme='night';else delete de.dataset.theme;de.classList.toggle('shot',!!S.demo);const nb=$('#nightBtn');if(nb)nb.setAttribute('aria-pressed',String(!!S.night));
  $('#view').innerHTML=S.tab==='calculate'?vCalc():S.tab==='insights'?vIns():S.tab==='history'?(S.sub==='settings'?vSet():vHist()):vTools();
  document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.arg===S.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- dock();if(S.tab==='calculate')updCalc();else if(S.tab==='tools')(S.toolSub==='map'?updMap():updTools());else pill();drawCharts();
+ dock();if(S.tab==='calculate')updCalc();else if(S.tab==='tools')(S.toolSub==='map'?updMap():S.toolSub==='meter'?updMeter():updTools());else pill();drawCharts();
  if(fid){const el=document.getElementById(fid);if(el&&el!==document.activeElement&&!el.closest('[inert]'))el.focus({preventScroll:true})}
  if(S.scrollTo){const el=$(S.scrollTo);S.scrollTo='';el&&setTimeout(()=>window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-(parseFloat(getComputedStyle(el).scrollMarginTop)||0))),150)}
  maybeReview()}
@@ -1368,6 +1412,7 @@ const SHOTS={
  'shot-lever':()=>{S.tab='calculate';S.base={...EX,rh:70};S.cand={...EX,rh:70};S.baseKind='example';S.leafMode='measured';S.scrollTo='#fix'},
  'shot-night':()=>{S.tab='calculate';S.stage='flower';S.base={...EX};S.cand={...EX,rh:60};S.baseKind='example';S.leafMode='measured';S.night=true},
  'shot-zone':()=>{S.tab='calculate';S.base={...EX};S.cand={...EX};S.baseKind='example';S.leafMode='measured';S.scrollTo='#zoneAnchor'},
+ 'shot-meter':()=>{S.stage='flower';S.lamp='led';S.tab='tools';S.toolSub='meter';S.base={...EX};S.cand={...EX,hours:12};S.baseKind='example';LM.on=false;LM.err='';LM.lux=56000;LM.max=null},
  'shot-map':()=>{S.tab='tools';S.toolSub='map';S.base={...EX};S.cand={...EX,rh:63};S.baseKind='example';S.leafMode='measured'},
  'shot-onboard':()=>{S.tab='calculate';S.base={...EX};S.cand={...EX};S.baseKind='example';return'welcome'},
  'shot-paywall':()=>{S.tab='calculate';S.pro=false;S.elig='eligible';S.plan='year';S.base={...EX};S.cand={...EX};S.baseKind='example';return'paywall'}};
@@ -1387,7 +1432,7 @@ async function nativeBoot(){const nb=NAT();if(!nb)return;try{if(nb.init)await nb
  if(storageOK&&!localStorage.getItem(KEY)&&nb.load){const raw=await nb.load();if(raw){localStorage.setItem(KEY,raw);load();if(S.onboarded&&S.ob){S.ob=null;obHide()}}}
  const opt=(f)=>f?Promise.resolve().then(f).catch(e=>{log('native',String(e&&e.message||e));return null}):null;
  const[ent,off,el]=await Promise.all([opt(nb.entitled),opt(nb.offerings),opt(nb.eligibility)]);
- if(ent!=null)S.pro=!!ent;if(off)for(const k of['week','year'])if(off[k]&&off[k].s)PRICES[k]=off[k];if(el)S.elig=el;save();if(!S.ob){render();const sh=$('#scrim .sheet');if(S.pro){if(sh&&sh.classList.contains('pw'))closeSheet()}else if(S.onboarded&&!S.demo){if(sh&&sh.classList.contains('pw')){sh.innerHTML=paySheet();payArt(true)}else openPay('onboard')}}}catch(e){log('native','startup sync failed: '+(e&&e.message||e))}}
+ if(ent!=null)S.pro=!!ent;if(off)for(const k of['week','year','life'])if(off[k]&&off[k].s)PRICES[k]=off[k];if(el)S.elig=el;save();if(!S.ob){render();const sh=$('#scrim .sheet');if(S.pro){if(sh&&sh.classList.contains('pw'))closeSheet()}else if(S.onboarded&&!S.demo){if(sh&&sh.classList.contains('pw')){sh.innerHTML=paySheet();payArt(true)}else openPay('onboard')}}}catch(e){log('native','startup sync failed: '+(e&&e.message||e))}}
 async function nativeInfo(a){const nb=NAT(),note=t=>{const n=$('#payNote');if(n)n.textContent=t;else toast(t)};
  if(a==='terms')return nb.open(CFG.termsUrl);if(a==='privacy')return nb.open(CFG.privacyUrl);if(a==='support')return nb.open(CFG.supportUrl);if(a==='rate')return CFG.storeReviewUrl&&nb.open(CFG.storeReviewUrl);if(a==='manage')return nb.manage();
  if(a==='restore'){note('Restoring your purchases…');try{const ok=await nb.restore();S.pro=!!ok;save();render();if(ok){haptic('success','restored');closeSheet();toast('Pro restored. Welcome back.')}else note('No active subscription was found for this account.')}catch(e){note('Restore didn’t finish. Check your connection and try again.')}}}

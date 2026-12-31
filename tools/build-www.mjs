@@ -33,7 +33,7 @@ export function releaseConfig(e = env) {
     privacyUrl: e.PRIVACY_URL || '',
     supportUrl: e.SUPPORT_URL || '',
     storeReviewUrl: /^\d+$/.test(appId) ? `https://apps.apple.com/app/id${appId}?action=write-review` : '',
-    trialReminder: true,
+    trialReminder: false,
   };
 }
 

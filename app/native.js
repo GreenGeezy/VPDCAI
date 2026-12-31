@@ -1,7 +1,7 @@
 // Native bridge for the store build. Bundled by tools/build-www.mjs into www/native.js and exposed
 // as window.VPDNative before the app script runs. The app (artifact/index.html) calls only these
 // methods, and only when VPD_CONFIG.release is true, so the browser prototype never touches them.
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 import { Preferences } from '@capacitor/preferences';
 import { LocalNotifications } from '@capacitor/local-notifications';
@@ -14,6 +14,8 @@ import { Purchases } from '@revenuecat/purchases-capacitor';
 const BACKUP_KEY = 'vpd-calculator-ai.v1';
 const REMIND_ID = 1001;
 const TRIAL_ID = 1002;
+const LightMeter = registerPlugin('LightMeter');
+let lightListener = null;
 let cfg = {};
 let configured = false;
 let current = null; // RevenueCat current offering
@@ -40,7 +42,7 @@ async function loadOffering() {
   return current;
 }
 
-const pkgFor = (off, plan) => (plan === 'year' ? off.annual : off.weekly) ||
+const pkgFor = (off, plan) => plan === 'life' ? off.lifetime || null : (plan === 'year' ? off.annual : off.weekly) ||
   off.availablePackages.find((p) => p.packageType === (plan === 'year' ? 'ANNUAL' : 'WEEKLY'));
 
 async function permission() {
@@ -71,6 +73,19 @@ window.VPDNative = {
     run().catch(() => {});
   },
 
+  // Android reads its own light sensor. iPhone reads the back camera's exposure on white paper.
+  async lightStart(onLux) {
+    if (lightListener) await lightListener.remove();
+    lightListener = await LightMeter.addListener('lux', (e) => onLux(e.lux));
+    const r = await LightMeter.start();
+    if (!r.ok) { await lightListener.remove(); lightListener = null; }
+    return r;
+  },
+  async lightStop() {
+    if (lightListener) { await lightListener.remove(); lightListener = null; }
+    await LightMeter.stop().catch(() => {});
+  },
+
   // WebView storage can be cleared by the OS under pressure; keep a durable copy in UserDefaults.
   save(json) { Preferences.set({ key: BACKUP_KEY, value: json }).catch(() => {}); },
   async load() { const r = await Preferences.get({ key: BACKUP_KEY }); return r.value || null; },
@@ -87,7 +102,7 @@ window.VPDNative = {
     const off = await loadOffering();
     if (!off) return null;
     const out = {};
-    for (const plan of ['week', 'year']) {
+    for (const plan of ['week', 'year', 'life']) {
       const p = pkgFor(off, plan);
       if (p) out[plan] = { n: p.product.price, s: p.product.priceString, c: p.product.currencyCode };
     }

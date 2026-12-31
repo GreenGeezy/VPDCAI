@@ -111,12 +111,18 @@ workflows:
         submit_to_app_store: false
 
   android-debug:
-    name: Android debug APK (later; not needed for the iOS launch)
+    name: Android debug APK (compile check, nothing is published)
     instance_type: mac_mini_m2
     max_build_duration: 30
     environment:
       node: 24
       java: 21
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: light-meter
+          include: true
     scripts:
       - name: Install, test and sync
         script: |
