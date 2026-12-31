@@ -1,0 +1,84 @@
+// Drives the debug app on an emulator through adb and the WebView's own debugging port.
+// Usage: node tests/android/phone.mjs <adb> <apk> <api>
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+const [adb, apk, api] = process.argv.slice(2);
+const PKG = 'com.mastergrowbot.vpdcalculatorai';
+const sh = (...a) => execFileSync(adb, a, { encoding: 'utf8', maxBuffer: 6e7 });
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+fs.mkdirSync('shots', { recursive: true });
+const shot = (n) => fs.writeFileSync(`shots/${api}-${n}.png`, execFileSync(adb, ['exec-out', 'screencap', '-p'], { maxBuffer: 6e7 }));
+const out = [];
+const ok = (n, v, x = '') => { out.push(`${v ? 'PASS' : 'FAIL'} ${n}${v ? '' : ' ' + JSON.stringify(x)}`); console.log(out.at(-1)); };
+const front = () => { try { return sh('shell', 'dumpsys activity activities').match(/(?:topResumedActivity|mResumedActivity)[^\n]*/)?.[0] || ''; } catch (e) { return ''; } };
+
+let ws, seq = 0; const pend = new Map();
+async function attach() {
+  for (let i = 0; i < 40; i++) {
+    try {
+      const pid = sh('shell', 'pidof', PKG).trim();
+      sh('forward', 'tcp:9222', `localabstract:webview_devtools_remote_${pid}`);
+      const t = (await (await fetch('http://127.0.0.1:9222/json')).json()).find((x) => x.type === 'page');
+      ws = new WebSocket(t.webSocketDebuggerUrl);
+      await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+      ws.onmessage = (m) => { const d = JSON.parse(m.data); if (pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };
+      return;
+    } catch (e) { await wait(1500); }
+  }
+  throw new Error('no WebView to attach to');
+}
+const js = async (expression) => {
+  const id = ++seq; ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true } }));
+  const d = await new Promise((r, j) => { pend.set(id, r); setTimeout(() => j(new Error('timeout ' + expression.slice(0, 60))), 15000); });
+  if (d.result.exceptionDetails) throw new Error(d.result.exceptionDetails.exception?.description || 'js error');
+  return d.result.result.value;
+};
+const tap = (sel) => js(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return false;e.click();return true})()`);
+const back = async () => { sh('shell', 'input', 'keyevent', 'KEYCODE_BACK'); await wait(900); };
+
+try {
+  sh('logcat', '-c'); sh('install', '-r', apk);
+  sh('shell', 'settings put global window_animation_scale 0'); sh('shell', 'settings put secure immersive_mode_confirmations confirmed');
+  sh('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1');
+  await wait(1200); shot('1-splash'); await attach(); await wait(3500); shot('2-welcome');
+  console.log('WebView', await js('navigator.userAgent.match(/Chrome\\/[\\d.]+/)[0]'));
+  ok('native bridge says android', (await js('VPDNative.platform')) === 'android');
+  ok('welcome screen shows', await js("!document.querySelector('#ob').hidden"));
+  await tap('[data-act=ob-next]'); await wait(700); await back();
+  ok('Back steps back inside the welcome', (await js("!document.querySelector('#obBack')")) && front().includes(PKG), front());
+
+  // The plans, as a new grower sees them (no Google account here, so the store itself can't answer).
+  const now = Date.now(), H = 36e5, r = (id, h, rh, room = 'r1') => ({ id, at: now - h * H, room, air: 25, leaf: 24, rh });
+  const state = (pro) => ({ v: 1, unitF: true, onboarded: true, pro, stage: 'flower', toolSub: 'map', leafMode: 'measured', base: { air: 25, leaf: 24, rh: 55, ppfd: null, hours: null }, cand: { air: 25, leaf: 24, rh: 55, ppfd: null, hours: null }, baseKind: 'measured', baseAt: now, rooms: [{ id: 'r1', name: '4x4 Tent' }, { id: 'r2', name: 'Veg Tent' }], room: 'r1', rows: [r('a', 1, 55), r('b', 25, 58), r('c', 50, 52), r('d', 2, 65, 'r2')] });
+  const seed = async (pro) => { await js(`localStorage.setItem('vpd-calculator-ai.v1',${JSON.stringify(JSON.stringify(state(pro)))});setTimeout(()=>location.reload(),50);1`); await wait(3500); };
+  await seed(false); shot('3-plans');
+  ok('plans show and name Google Play', (await js("(document.querySelector('.pw')||{}).textContent||''")).includes('Billed through Google Play'));
+  await seed(true); await wait(500); shot('4-home');
+  const box = await js(`(()=>{const t=document.querySelector('.top b').getBoundingClientRect(),n=document.querySelector('#tabs button').getBoundingClientRect(),s=getComputedStyle(document.documentElement);return{titleTop:t.top,tabsBottom:n.bottom,h:innerHeight,top:s.getPropertyValue('--safe-area-inset-top'),bottom:s.getPropertyValue('--safe-area-inset-bottom'),wide:document.documentElement.scrollWidth>innerWidth}})()`);
+  console.log('layout', JSON.stringify(box)); ok('no sideways scroll', !box.wide, box); ok('tab bar is on screen', box.tabsBottom <= box.h, box);
+
+  await tap('#tabs button[data-arg=history]'); await wait(500); shot('5-history');
+  await tap('.hrb'); await wait(400);
+  await js("(()=>{const e=document.querySelector('[data-note]');e.scrollIntoView({block:'center'});e.focus();return 1})()"); await wait(300);
+  sh('shell', 'input', 'text', 'Fan%son%shigh'); await wait(900); shot('6-note-keyboard'); await back(); await wait(300);
+  await js('document.activeElement&&document.activeElement.blur()'); await wait(300);
+  ok('a typed note is saved', (await js("JSON.parse(localStorage.getItem('vpd-calculator-ai.v1')).rows.some(r=>r.note==='Fan on high')")), await js("localStorage.getItem('vpd-calculator-ai.v1')"));
+  await tap('#setBtn'); await wait(500); shot('7-settings');
+  if (+api >= 33) sh('shell', 'pm', 'grant', PKG, 'android.permission.POST_NOTIFICATIONS');
+  await tap('#sw-remind'); await wait(2500);
+  ok('turning on the reminder opens no phone settings page', front().includes(PKG), front());
+  ok('the daily reminder is scheduled', sh('shell', 'dumpsys alarm').includes(PKG) && (await js("document.querySelector('#sw-remind').getAttribute('aria-checked')")) === 'true');
+  await back(); ok('Back leaves settings', await js("!document.querySelector('#h-set')"));
+  await back(); ok('Back returns to the calculator', await js("!!document.querySelector('#h-calc')"));
+  await tap('#nightBtn'); await wait(700); shot('8-lights-off'); await tap('#nightBtn'); await wait(300);
+  await back(); await wait(1200); ok('Back on the main screen leaves the app', !front().includes(PKG), front());
+  sh('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); await wait(2500);
+  ok('coming back keeps the readings', (await js("JSON.parse(localStorage.getItem('vpd-calculator-ai.v1')).rows.length")) === 4);
+  sh('shell', 'cmd uimode night yes'); await wait(1500); shot('9-phone-dark-mode'); sh('shell', 'cmd uimode night no');
+  sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); await wait(1200); sh('shell', 'input swipe 540 2000 540 500 250'); await wait(1800); shot('10-app-drawer');
+} catch (e) { ok('run finished', false, String(e && e.stack || e).slice(0, 600)); try { shot('error'); } catch (x) { /* no screen */ } }
+const crash = sh('logcat', '-d').split('\n').filter((l) => /FATAL EXCEPTION|ANR in/.test(l) || (/AndroidRuntime/.test(l) && l.includes(PKG)));
+ok('no crashes', !crash.length, crash.slice(0, 8));
+fs.writeFileSync('shots/log-errors.txt', sh('logcat', '-d').split('\n').filter((l) => /Capacitor|chromium|AndroidRuntime/.test(l)).slice(-250).join('\n'));
+fs.writeFileSync('shots/result.txt', out.join('\n') + '\n');
+process.exit(out.some((l) => l.startsWith('FAIL')) ? 1 : 0);

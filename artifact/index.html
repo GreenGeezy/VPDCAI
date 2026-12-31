@@ -324,6 +324,7 @@ ul.hl{list-style:none;margin:var(--space-sm) 0 0;padding:0}
 .hrb .hd{font-weight:var(--w-semi)}.hrb .hv{grid-column:1;color:var(--color-muted);font-size:var(--text-sm);font-weight:var(--w-regular)}
 .hrb b{grid-column:2;grid-row:1/3;align-self:center;font-family:var(--font-display);font-size:var(--text-lg);text-align:right}.hrb b small{display:block;font-size:var(--text-xs);color:var(--color-muted);font-weight:var(--w-regular)}
 .ha{display:flex;flex-wrap:wrap;gap:var(--space-xs);padding:0 var(--space-2xs) var(--space-sm)}.ha>*{flex:1 1 auto}
+.ha .room1{flex:1 1 100%}.hn{grid-column:1/-1;font-size:var(--text-sm);color:var(--color-muted);overflow-wrap:anywhere}
 .ha .ef{flex:1 1 100%;padding:var(--space-2xs) 0;border:0}
 details{margin-top:var(--space-xs)}summary{cursor:pointer;min-height:var(--hit);display:flex;align-items:center;font-weight:var(--w-semi)}
 .rcg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md);margin:var(--space-sm) 0}
@@ -635,6 +636,7 @@ function load(){if(!storageOK)return;try{const raw=localStorage.getItem(KEY);if(
 const strip=s=>({air:s.air,leaf:s.leaf??null,rh:s.rh,ppfd:s.ppfd??null,hours:s.hours??null});
 const rowSetup=r=>({air:r.air,leaf:r.leaf??null,rh:r.rh,ppfd:null,hours:null,_e:1});
 const sameSetup=(a,b)=>['air','leaf','rh','ppfd','hours'].every(k=>(a[k]??null)===(b[k]??null));
+const MAXROWS=5000; // about four years at three readings a day
 const rowsAll=()=>S.demo?[]:S.rows;
 const rowsIn=()=>rowsAll().filter(r=>r.room===S.room).sort((a,b)=>b.at-a.at);
 const curRoom=()=>S.rooms.find(r=>r.id===S.room)||S.rooms[0];
@@ -852,7 +854,7 @@ function shareSection(){const r=baRows();return`<h2>Before and after card</h2><f
 <div class="two"><button class="pri" id="copyBtn" data-act="copy">Copy summary</button><button id="showTxt" data-act="show-text" aria-expanded="${S.showText}">${S.showText?'Hide text':'Show text'}</button></div>
 <label class="chk"><input type="checkbox" id="withDate" ${S.withDate?'checked':''}><span>Include today’s date</span></label>
 ${S.showText?`<label class="sr" for="shareTxt">Summary text</label><textarea id="shareTxt" readonly rows="10">${esc(shareText())}</textarea>`:''}
-<p class="note">Nothing is shared automatically. In the app, Share asks first, then opens the share sheet. No location or personal details are added.</p>`}
+<p class="note">${REL?'Nothing is shared until you copy it.':'Nothing is shared automatically. In the app, Share asks first, then opens the share sheet.'} No location or personal details are added.</p>`}
 function sampleRecap(){const a=leafVpd(EX,24),b=leafVpd({...EX,rh:65},24);
  return`<article class="sample" id="ai-sample" aria-labelledby="sr-h"><div class="wh"><h3 id="sr-h" style="margin:0">Sample AI recap</h3><span class="tag ex">Example</span></div>
 <p class="big"><span>Leaf VPD</span><b>${k2(b-a)} kPa</b></p><div class="chart" data-chart="pair" data-a="${a}" data-b="${b}" data-la="Mon" data-lb="Tue"></div>
@@ -933,11 +935,11 @@ function vHist(){const smp=S.histMode==='sample',rooms=smp?SROOMS:S.rooms,rid=sm
  if(!rr.length)h+=`<div class="empty"><p><b>No measured readings${S.rooms.length>1?' in this room':''} yet.</b></p><p class="sub">Readings you save with Enter readings appear here. Examples and what-ifs never do.</p><button class="pri" id="h-add" data-act="path-entry">Add reading</button></div>`;
  else{h+=wk.nd>=3?weekCard(wk,smp):`<section class="card2"><h2 style="margin:0">Weekly recap</h2><p>Needs readings on 3 different days within 7. You have ${wk.nd} so far.</p><div class="dots" aria-label="${wk.nd} of 3 days">${[0,1,2].map(i=>`<span class="${i<wk.nd?'on':''}"></span>`).join('')}<span style="border:0;width:auto;height:auto" class="note">${wk.nd} of 3 days</span></div><p class="note">Recaps only use days you measured. Nothing is filled in.</p></section>`;
   const recent=rr.filter(r=>Date.now()-r.at<7*DAY),older=rr.filter(r=>Date.now()-r.at>=7*DAY);
-  h+=`<h2>Readings</h2><ul class="hl">${recent.map(r=>rowHTML(r,smp)).join('')}</ul>${older.length?`<details><summary>Older readings (${older.length}), kept on this device</summary><ul class="hl">${older.map(r=>rowHTML(r,smp)).join('')}</ul></details>`:''}`}
+  h+=`<h2>Readings</h2><ul class="hl">${recent.map(r=>rowHTML(r,smp)).join('')}</ul>${older.length?`<details><summary>Older readings (${older.length}), kept on this device</summary><ul class="hl">${older.slice(0,200).map(r=>rowHTML(r,smp)).join('')}</ul>${older.length>200?'<p class="note">Showing the newest 200. Export CSV in Settings has every reading.</p>':''}</details>`:''}`}
  if(!S.pro)h+=roomCmp(rooms,all,smp);return h}
 function rowHTML(r,smp){const x=rv(r),o=S.open===r.id;
- return`<li class="hr"><button class="hrb" id="rb-${r.id}" data-act="row-open" data-arg="${r.id}" aria-expanded="${o}"><span class="hd">${esc(fWhen(r.at))}</span><span class="hv">${fv('air',r.air)}, ${fv('rh',r.rh)}, leaf ${r.leaf==null?'unknown':fv('leaf',r.leaf)}</span><b>${k2(x.v)}<small>kPa ${x.k}</small></b></button>
-${o?`<div class="ha">${smp?['air','rh','leaf'].map(k=>`<div class="ef"><label for="se-${r.id}-${k}">${LBL[k]}</label><span class="nf"><input class="num" id="se-${r.id}-${k}" data-s="${r.id}|${k}" inputmode="decimal" value="${r[k]==null?'':trim(toD(k,r[k]))}"><span class="u">${unitOf(k)}</span></span></div>`).join(''):''}
+ return`<li class="hr"><button class="hrb" id="rb-${r.id}" data-act="row-open" data-arg="${r.id}" aria-expanded="${o}"><span class="hd">${esc(fWhen(r.at))}</span><span class="hv">${fv('air',r.air)}, ${fv('rh',r.rh)}, leaf ${r.leaf==null?'unknown':fv('leaf',r.leaf)}</span>${r.note?`<span class="hn">${esc(r.note)}</span>`:''}<b>${k2(x.v)}<small>kPa ${x.k}</small></b></button>
+${o?`<div class="ha">${smp?['air','rh','leaf'].map(k=>`<div class="ef"><label for="se-${r.id}-${k}">${LBL[k]}</label><span class="nf"><input class="num" id="se-${r.id}-${k}" data-s="${r.id}|${k}" inputmode="decimal" value="${r[k]==null?'':trim(toD(k,r[k]))}"><span class="u">${unitOf(k)}</span></span></div>`).join(''):`<div class="room1"><label for="nt-${r.id}">Note</label><input id="nt-${r.id}" data-note="${r.id}" value="${esc(r.note||'')}" maxlength="140" autocomplete="off" placeholder="What did you change?"></div>`}
 <button id="ub-${r.id}" data-act="use-base" data-arg="${r.id}">Use as baseline</button><button id="cl-${r.id}" data-act="cmp-latest" data-arg="${r.id}">Compare with latest</button>${smp?'':`<button id="dr-${r.id}" data-act="del-row" data-arg="${r.id}">Delete</button>`}</div>`:''}</li>`}
 function weekCard(wk,smp){const hollow=wk.used.some(r=>rv(r).k==='air'),f=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
  return`<section class="wk" id="wk"><div class="wh"><h2>This week</h2>${smp?'<span class="tag ex">Example</span>':''}</div>
@@ -954,7 +956,7 @@ function roomCmp(rooms,rows,smp){if(rooms.length<2&&!smp)return'';
  const L=rooms.map(r=>({r,row:rows.filter(x=>x.room===r.id).sort((a,b)=>b.at-a.at)[0]})).filter(x=>x.row);
  if(L.length<2)return`<section class="rc"><h2 style="margin:0">Compare rooms</h2><p class="sub">Save a reading in a second room to compare.</p></section>`;
  const[A,B]=L,both=A.row.leaf!=null&&B.row.leaf!=null,f=r=>both?leafVpd(r,r.leaf):airVpd(r),va=f(A.row),vb=f(B.row),d=Number((vb-va).toFixed(2)),hrs=Math.abs(A.row.at-B.row.at)/36e5;
- return`<section class="rc dk2" id="rc"><div class="wh"><h2 style="margin:0">Compare rooms</h2><span class="tag ex">${smp?'Example':'Pro preview'}</span></div>
+ return`<section class="rc dk2" id="rc"><div class="wh"><h2 style="margin:0">Compare rooms</h2>${smp||!REL?`<span class="tag ex">${smp?'Example':'Pro preview'}</span>`:''}</div>
 <div class="rcg">${[[A,va],[B,vb]].map(([x,v])=>`<div class="rcc"><span class="rn">${esc(x.r.name)}</span><span class="rl">${both?'Leaf':'Air'} VPD</span><b>${k2(v)}</b><span class="ru">kPa, ${esc(fRel(x.row.at))}</span></div>`).join('')}</div>
 <p>${esc(B.r.name)} is ${d===0?'the same as':`${Math.abs(d).toFixed(2)} kPa ${d<0?'lower':'higher'} than`} ${esc(A.r.name)}. Latest reading in each room, taken ${hrs<1?'under an hour':trim(hrs,0)+' hours'} apart, not at the same moment.</p></section>`}
 
@@ -968,9 +970,9 @@ function vSet(){const sw=(k,label,desc,dis)=>`<div class="swr"><button role="swi
 <section class="grp"><h2>Units</h2>${seg('su','unit',[['c','°C'],['f','°F']],S.unitF?'f':'c','Temperature unit')}<p class="note">Temperatures are kept in °C at full precision, so switching back and forth never drifts.</p></section>
 <section class="grp"><h2>Target zone</h2><p>${esc(zone().n)}: ${zr(zone())} leaf VPD.</p><div class="two"><button id="zoneSet" data-act="stage-open">Change target zone</button><button id="replayOb" data-act="ob-replay">Replay welcome</button></div><p class="note">Guideline ranges, not rules. Adjust them to your plants.</p></section>
 <section class="grp"><h2>Display and haptics</h2>${sw('night','Lights-off view','A dim green screen for checking your tent during the dark period. The moon button at the top does the same.')}${sw('haptics','Haptic feedback','A light tap on every button, a tick as you move a slider, a success tap when you land in your zone and a warning when you drift out.'+(REL?'':' Works on iPhone with Safari 18 or later and on most Android phones. Desktop browsers and some embedded previews can’t vibrate, so every tap is also listed in the event log below.'))}</section>
-<section class="grp"><h2>Reminders</h2>${S.notifDenied?`<p class="banner warn">${WARN}<span>Notifications are off for VPD Calculator AI in your phone’s Settings, so reminders can’t appear. Everything else still works.</span></p>`:''}${sw('remind','Remind me to log a reading',n?'Optional. In the app, your phone asks for permission only when you turn this on.':'Available after your first saved reading.',!n||S.notifDenied)}</section>
+<section class="grp"><h2>Reminders</h2>${S.notifDenied?`<p class="banner warn">${WARN}<span>Notifications are off for VPD Calculator AI in your phone’s Settings, so reminders can’t appear. Everything else still works.</span></p>`:''}${sw('remind','Remind me to log a reading',n?(REL?'Optional. Your phone asks for permission when you turn this on.':'Optional. In the app, your phone asks for permission only when you turn this on.'):'Available after your first saved reading.',!n||S.notifDenied)}</section>
 <section class="grp"><h2>Subscription</h2><p>${S.pro?(REL?'Pro is active. Thank you for supporting the app.':'Pro preview is on. It’s design only; nothing was purchased.'):'An active Pro subscription unlocks the full app. Eligible new subscribers start with a 3-day free trial.'}</p><div class="two"><button id="seePro" data-act="pro" data-arg="settings">View Plans</button><button id="mng" data-act="info" data-arg="manage">Manage</button></div><button class="link" id="rstP" data-act="info" data-arg="restore">Restore purchases</button><p class="note">Your saved readings stay stored locally on your device.</p></section>
-<section class="grp"><h2>Your data</h2><p>${pl(n,'measured reading')} stored on this device${storageOK?'':' (this browser keeps them only until you close the page)'}.</p><div class="two"><button id="exp" data-act="export">Export CSV</button><button id="delAll" data-act="del-all" ${n?'':'disabled'}>Delete all readings</button></div><div id="expOut"></div>${S.consent?`<p class="note">You agreed to send de-identified numbers for AI explanations.</p><button id="revoke" data-act="revoke">Withdraw AI consent</button>`:''}</section>
+<section class="grp"><h2>Your data</h2><p>${pl(n,'measured reading')} stored on this device${storageOK?'':(REL?' only until you close the app, because your phone is blocking storage':' (this browser keeps them only until you close the page)')}.</p><div class="two"><button id="exp" data-act="export">Export CSV</button><button id="delAll" data-act="del-all" ${n?'':'disabled'}>Delete all readings</button></div><div id="expOut"></div>${S.consent?`<p class="note">You agreed to send de-identified numbers for AI explanations.</p><button id="revoke" data-act="revoke">Withdraw AI consent</button>`:''}</section>
 <section class="grp"><h2>Help</h2><div class="two"><button id="sup" data-act="info" data-arg="support">Contact support</button><button id="prv" data-act="info" data-arg="privacy">Privacy</button></div><div class="two"><button id="trm" data-act="info" data-arg="terms">Terms</button>${!REL||rateUrl()?`<button id="rate" data-act="info" data-arg="rate">Rate ${S.plat==='android'?'on Google Play':'in the App Store'}</button>`:''}</div></section>
 <section class="grp"><h2>How it’s calculated</h2><p class="math">e(T) = 0.6108 × exp(17.27 × T ∕ (T + 237.3)) kPa, T in °C<br>Air VPD = e(air) × (1 − RH/100)<br>Leaf VPD = e(leaf) − e(air) × RH/100<br>DLI = PPFD × hours × 0.0036 mol/m²/day<br>Dew point = 237.3 × a ∕ (17.27 − a), where a = ln(e ∕ 0.6108) and e = e(air) × RH/100</p><p class="note">Negative leaf VPD is kept and flagged as possible condensation. Missing values are left out, never treated as zero. Differences are rounded once, from the unrounded values.</p></section>
 ${REL?'':`<section class="grp"><h2>Design and QA</h2><p class="note">Prototype-only controls. They aren’t in the shipped app.</p>
@@ -1164,7 +1166,7 @@ function obHide(){const el=$('#ob');el.hidden=true;el.innerHTML='';document.docu
 function obFinish(){const o=S.ob;if(!o)return;S.stage=obZid(o.stage);S.newGrower=o.stage==='new';S.goal=o.goal||S.goal||null;S.space=o.space;if(S.rooms.length===1&&/^Room \d+$/.test(S.rooms[0].name))S.rooms[0].name=SPACES[o.space].n;
  S.leafMode=o.leafKnown?'measured':'unknown';
  if(o.touched||o.conf){const s={air:o.air,rh:o.rh,leaf:o.leafKnown?o.leaf:null,ppfd:null,hours:null};S.pairIds=null;S.compareAir=false;
-  if(o.conf){const row={id:'m'+Date.now().toString(36),at:Date.now(),room:S.room,air:s.air,rh:s.rh,leaf:s.leaf};S.rows=[row,...S.rows].slice(0,60);S.base={...s};S.cand={...s};S.baseKind='measured';S.baseAt=row.at;haptic('success')}
+  if(o.conf){const row={id:'m'+Date.now().toString(36),at:Date.now(),room:S.room,air:s.air,rh:s.rh,leaf:s.leaf};S.rows=[row,...S.rows].slice(0,MAXROWS);S.base={...s};S.cand={...s};S.baseKind='measured';S.baseAt=row.at;haptic('success')}
   else{S.base={...s};S.cand={...s};S.baseKind='locked';S.baseAt=null}}
  S.onboarded=true;S.ob=null;S.tab='calculate';S.sub='';save();
  obHide();
@@ -1223,7 +1225,7 @@ function maybeReview(){if(!taskDone)return;clearTimeout(rvT);rvT=setTimeout(()=>
  if(eligibleForReview(S.days.length,S.comps,true,since,win,neg,yr)){S.reviews.push(now);save();{const nb=NAT();if(REL&&nb&&nb.requestReview)nb.requestReview();else toast('Preview: right here, after your win, the app asks iOS or Android for its own rating prompt. No custom pop-up.')}log('reviewEligible',`${S.days.length} usage days, ${S.comps} comparisons. The app would now call the native review API. No custom UI.`)}},1500)}
 function afterEdit(){dragging=false;completeComparison();announce(S.tab==='tools'&&S.toolSub==='light'?`Daily light ${$('#tV')?.textContent} mol per square meter per day.`:spoken());reveal($('#why'));save()}
 function upd(){if(S.tab==='calculate')updCalc();else if(S.tab==='tools')(S.toolSub==='map'?updMap():updTools());else pill()}
-function saveEntry(){const e=S.entry;if(!(entryValid()&&e.conf))return;pushUndo();const row={id:'m'+Date.now().toString(36),at:Date.now(),room:S.room,air:e.air,rh:e.rh,leaf:e.leaf};const prev=S.rows;S.rows=[row,...S.rows].slice(0,60);
+function saveEntry(){const e=S.entry;if(!(entryValid()&&e.conf))return;pushUndo();const row={id:'m'+Date.now().toString(36),at:Date.now(),room:S.room,air:e.air,rh:e.rh,leaf:e.leaf};const prev=S.rows;S.rows=[row,...S.rows].slice(0,MAXROWS);
  if(!save()){S.rows=prev;undoStack.pop();toast('Couldn’t save on this device. Nothing was written.',false,true);log('storage','write failed, nothing saved');return}
  S.base={air:row.air,rh:row.rh,leaf:row.leaf,ppfd:null,hours:null};S.cand={...S.base};S.baseKind='measured';S.baseAt=row.at;S.pairIds=null;S.leafMode=row.leaf==null?'unknown':'measured';save();haptic('success');taskDone=true;if(zstat(cmp().c)==='in')winAt=Date.now();maybeReview();
  const b=$('#saveBtn');if(b){b.classList.add('done');b.innerHTML=CHECK+'<span>Saved</span>'}announce('Reading saved on this device.');
@@ -1305,7 +1307,7 @@ const ACT={
  plat:v=>{S.plat=v;haptic('selection');save();render()},
  'sim-days':()=>{const n=new Date();for(const i of[1,2]){const d=dkey(new Date(n.getFullYear(),n.getMonth(),n.getDate()-i));if(!S.days.includes(d))S.days.unshift(d)}save();render();toast('Added two earlier usage days for testing.')},
  'run-tests':()=>{S.tests=runTests();render();const p=S.tests.filter(x=>x[1]).length;announce(`${p} of ${S.tests.length} checks passed.`)},
- export:()=>{if(!S.pro){openPay('export');return}const csv=['recorded_at,room,air_c,rh_pct,leaf_c,leaf_vpd_kpa,air_vpd_kpa',...S.rows.map(r=>[new Date(r.at).toISOString(),'"'+(S.rooms.find(x=>x.id===r.room)||{name:''}).name.replace(/"/g,'""')+'"',r.air,r.rh,r.leaf??'',r.leaf==null?'':leafVpd(r,r.leaf).toFixed(3),airVpd(r).toFixed(3)].join(','))].join('\n');
+ export:()=>{if(!S.pro){openPay('export');return}const csv=['recorded_at,room,air_c,rh_pct,leaf_c,leaf_vpd_kpa,air_vpd_kpa,note',...S.rows.map(r=>[new Date(r.at).toISOString(),'"'+(S.rooms.find(x=>x.id===r.room)||{name:''}).name.replace(/"/g,'""')+'"',r.air,r.rh,r.leaf??'',r.leaf==null?'':leafVpd(r,r.leaf).toFixed(3),airVpd(r).toFixed(3),r.note?'"'+r.note.replace(/"/g,'""')+'"':''].join(','))].join('\n');
   {const nb=NAT();if(REL&&nb&&nb.shareCsv){nb.shareCsv(csv).catch(()=>toast('Couldn’t open the share sheet. Copy the text below instead.',false,true))}}
   const out=$('#expOut');out.innerHTML=`<label class="sr" for="csvT">CSV</label><textarea id="csvT" readonly rows="6">${esc(csv)}</textarea>`;try{navigator.clipboard.writeText(csv).then(()=>toast('CSV copied.'),()=>toast('Select the text to copy it.'))}catch(e){toast('Select the text to copy it.')}},
  revoke:()=>{S.consent=false;save();render();toast('AI consent withdrawn. Nothing will be sent.')},
@@ -1335,12 +1337,14 @@ document.addEventListener('input',e=>{const t=e.target;lastAct=Date.now();
  if(t.dataset.z){const k=t.dataset.z,n=Number(t.value.trim().replace(',','.')),e=$('#zErr'),lo=k==='lo'?n:S.custom.lo,hi=k==='hi'?n:S.custom.hi;
   if(!fin(n)||t.value.trim()===''||lo<0||hi>3||lo>=hi){e.hidden=false;e.textContent='Use 0 to 3 kPa, with From below To.';t.setAttribute('aria-invalid','true');return}
   e.hidden=true;['#zlo','#zhi'].forEach(q=>$(q)?.removeAttribute('aria-invalid'));S.custom={lo,hi};save();upd();const cd=$('#st-custom-d');if(cd)cd.textContent=`${zr(zone('custom'))}. ${STAGES.custom.d}`;return}
+ if(t.dataset.note){const r=S.rows.find(x=>x.id===t.dataset.note);if(r){const v=t.value.trim().slice(0,140);if(v)r.note=v;else delete r.note}return}
  if(t.id==='roomName'){curRoom().name=t.value.trim().slice(0,24)||'Room';return}});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.k){if(t.type!=='range'){const k=t.dataset.k;if($('#err-'+k)&&!$('#err-'+k).hidden&&S.cand[k]!=null){t.value=trim(toD(k,S.cand[k]));err(k,`Kept ${fv(k,S.cand[k])}.`);setTimeout(()=>err(k,''),2500)}else if(S.cand[k]!=null)t.value=trim(toD(k,S.cand[k]))}afterEdit();return}
  if(t.id==='e-conf'){S.entry.conf=t.checked;haptic('selection');updSave();return}
  if(t.id==='ob-conf'){S.ob.conf=t.checked;haptic('selection');return}
  if(t.id==='withDate'){S.withDate=t.checked;save();render();return}
+ if(t.dataset.note){save();return}
  if(t.id==='roomName'){save();render();return}
  if(t.id==='tgt'){save();return}
  if(t.dataset.s){save();render();return}});

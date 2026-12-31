@@ -1,0 +1,65 @@
+# Runs the app on two emulated Android phones: installs it, taps through it, presses the real Back button,
+# checks the reminder, and saves pictures to the branch phone-check-shots. Free on a public repository; needs no secrets.
+name: Android phone check
+on:
+  push:
+    branches: [android]
+    paths-ignore: ['docs/**', 'site/**', 'store-assets/**', '**.md']
+permissions:
+  contents: write
+concurrency:
+  group: phone-check
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci && npm test && npm run build && npx cap sync android
+      - run: cd android && chmod +x gradlew && ./gradlew :app:assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v5
+        with: { name: apk, path: android/app/build/outputs/apk/debug/app-debug.apk, retention-days: 3 }
+  phone:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        api: [36, 29]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v6
+        with: { name: apk }
+      - name: Start an Android ${{ matrix.api }} phone
+        run: |
+          set -eu
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          B="$ANDROID_HOME/cmdline-tools/latest/bin"; IMG="system-images;android-${{ matrix.api }};google_apis;x86_64"
+          yes | "$B/sdkmanager" --licenses >/dev/null || true
+          "$B/sdkmanager" "emulator" "platform-tools" "$IMG" >/dev/null
+          echo no | "$B/avdmanager" create avd -n phone -k "$IMG" -d pixel_6 --force
+          export ANDROID_AVD_HOME="$HOME/.config/.android/avd"; [ -d "$ANDROID_AVD_HOME" ] || export ANDROID_AVD_HOME="$HOME/.android/avd"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > emu.log 2>&1 &
+          "$ANDROID_HOME/platform-tools/adb" wait-for-device
+          for i in $(seq 1 90); do [ "$("$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done
+          "$ANDROID_HOME/platform-tools/adb" shell getprop ro.build.version.release
+      - name: Use the app
+        run: node tests/android/phone.mjs "$ANDROID_HOME/platform-tools/adb" app-debug.apk ${{ matrix.api }}
+      - name: Save the pictures
+        if: always()
+        run: |
+          set -eu
+          git config user.name "github-actions"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -r shots "$RUNNER_TEMP/s"; B=phone-check-shots-${{ matrix.api }}
+          git checkout -q --orphan "$B"; git rm -rfq . >/dev/null; rm -rf shots app-debug.apk emu.log; mkdir shots; cp -r "$RUNNER_TEMP/s/." shots/
+          git add shots; git commit -qm "Phone check pictures [skip ci]"; git push -qf origin "$B"

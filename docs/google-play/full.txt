@@ -1,0 +1,42 @@
+Is the air right for your plants? Type in your temperature and humidity, and VPD Calculator AI shows your leaf VPD, the target zone for your growth stage, and the exact humidity to set.
+
+It works for grow tents, grow rooms, greenhouses, hydroponics and houseplants.
+
+WHAT IS VPD?
+Vapor pressure deficit (VPD) is how strongly the air pulls water out of your leaves. Too low, and plants drink slowly while mold risk goes up. Too high, and leaves close up to save water. A good VPD helps your plants drink and grow at a steady pace.
+
+WHAT YOU GET
+• VPD calculator: leaf VPD and air VPD from your temperature and relative humidity (RH), in °F or °C
+• Exact fix: the humidity or temperature that puts you back in the zone
+• VPD chart: an interactive map of temperature and humidity, colored for your growth stage
+• Dew point: know when water could form on your plants
+• Stage targets: seedlings and clones, veg and leafy plants, flowering and fruiting, or your own range
+• Every space side by side: compare tents, rooms and greenhouses
+• Grow log: save readings with their date and time, and see how much of your week was in the zone
+• DLI calculator: turn PPFD and light hours into daily light
+• CSV export for your own records
+• Lights-off view: a dim green screen for checking plants in the dark
+
+AI THAT USES YOUR NUMBERS
+Ask what changed between two readings, or get a recap of your week. The AI picks what matters most and what to check next. Every number you see comes from your own readings. Up to 8 AI insights every 7 days.
+
+HOW TO USE IT
+1. Read the temperature and humidity from any thermometer and hygrometer.
+2. Type them in and pick your growth stage.
+3. Set your humidifier, dehumidifier or fan to the target the app gives you.
+
+The app does not measure the air itself. A leaf temperature from an infrared thermometer makes your result more exact, and the app works without one.
+
+PRIVATE
+Your readings stay on your phone. No account and no ads. AI insights are optional and send only a few numbers, never your notes, names or location.
+
+VPD CALCULATOR AI PRO
+Pro is required to use the app. Pick the plan that suits you:
+• Yearly or weekly plan, with a 3-day free trial for new subscribers
+• Pay once and keep it, with nothing to renew
+You see the price before you buy. Plans renew automatically unless you cancel before the trial or period ends. Cancel anytime in Google Play under Payments and subscriptions.
+
+VPD targets are guides, not rules. Adjust them to your plants.
+
+Questions or ideas? Email vpdcalculatorai@icloud.com
+Privacy: https://vpdcalculatorai.mastergrowbot.com/privacy
