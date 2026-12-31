@@ -183,7 +183,7 @@ Propose these to the founder with expected cost and payoff:
 3. Keep Yearly as the highlighted default. Watch trial-to-paid in RevenueCat. Add win-back offers once there is data.
 4. Answer reviews. The app asks for ratings only after real use, through Apple's prompt.
 5. Custom product pages per audience (tents, greenhouses, hydroponics).
-6. Android later: `android/` exists but isn't tested and still has default icons.
+6. Android: own icons, Back button, Google Play wording and signing are in (branch `android`); see `codemagic.yaml` for `android-check` and `android-release`.
 
 ## 6. When you're done
 

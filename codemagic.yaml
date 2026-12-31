@@ -1,4 +1,4 @@
-# Codemagic CI for VPD Calculator AI (Capacitor 8, iOS first).
+# Codemagic CI for VPD Calculator AI (Capacitor 8, iPhone and Android).
 #
 # ios-check    every push: tests, release web bundle, unsigned simulator compile. Needs no credentials.
 # ios-release  manual: signed App Store build, uploaded to App Store Connect (TestFlight). Needs:
@@ -11,6 +11,9 @@
 #       SUPPORT_URL          public support page (or a mailto: link)
 #       APP_STORE_ID         numeric Apple ID of the app record (App Store Connect > App Information)
 #       TERMS_URL            optional; defaults to Apple's standard EULA
+# android-release  manual: signed app bundle for Google Play. Needs the vpd_release group with REVENUECAT_ANDROID_KEY
+#   (RevenueCat's public Google key, goog_...) and the Android keystore stored in Codemagic as "production".
+# android-check  manual: the same build without that key, only to prove it compiles.
 # convex-deploy  manual: deploys convex/ (functions, schema, hourly cleanup) to production. Needs an
 #   environment variable group named convex_deploy with CONVEX_DEPLOY_KEY (a production deploy key from
 #   the Convex dashboard, Settings > Deploy keys), marked secure.
@@ -110,26 +113,73 @@ workflows:
         submit_to_testflight: false
         submit_to_app_store: false
 
-  android-debug:
-    name: Android debug APK (later; not needed for the iOS launch)
+  android-release:
+    name: Android release for Google Play
     instance_type: mac_mini_m2
-    max_build_duration: 30
+    max_build_duration: 45
     environment:
       node: 24
       java: 21
-    scripts:
-      - name: Install, test and sync
+      groups:
+        - vpd_release
+      vars:
+        RELEASE_PLATFORM: android
+        REQUIRE_RELEASE_CONFIG: "1"
+      android_signing:
+        - production
+    scripts: &android_scripts
+      - name: Install and test
         script: |
           set -eu
           npm ci
           npm test
+      - name: Install the Android 16 SDK
+        script: |
+          set -eu
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/share/android-sdk}}"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
+          printf 'sdk.dir=%s\n' "$SDK_ROOT" > android/local.properties
+      - name: Build the release web bundle and sync Android
+        script: |
+          set -eu
           npm run build
           npx cap sync android
-      - name: Build debug APK
+      - name: Build the signed app bundle and an installable copy
         script: |
           set -eu
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
-    artifacts:
-      - android/app/build/outputs/apk/debug/*.apk
+          ./gradlew :app:lintVitalRelease :app:bundleRelease :app:assembleRelease --no-daemon
+      - name: Check what was built
+        script: |
+          set -eu
+          BT="$(ls -d "${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/share/android-sdk}}"/build-tools/36.0.0)"
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          "$BT/apksigner" verify --print-certs "$APK" | grep -E "SHA-256 digest" | head -1
+          "$BT/aapt2" dump badging "$APK" | grep -E "^package|sdkVersion|targetSdkVersion|uses-permission|application-label:" | tee android/app/build/outputs/build-facts.txt
+          grep -q "com.android.vending.BILLING" android/app/build/outputs/build-facts.txt
+          ! grep -qE "SCHEDULE_EXACT_ALARM|AD_ID|CAMERA|LOCATION" android/app/build/outputs/build-facts.txt
+    artifacts: &android_artifacts
+      - android/app/build/outputs/bundle/release/*.aab
+      - android/app/build/outputs/apk/release/*.apk
+      - android/app/build/outputs/build-facts.txt
+
+  # Same build without the Google purchase key, to prove the code compiles and signs. It can't sell: never publish it.
+  android-check:
+    name: Android compile check (never publish this one)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      node: 24
+      java: 21
+      groups:
+        - vpd_release
+      vars:
+        RELEASE_PLATFORM: android
+        REQUIRE_RELEASE_CONFIG: "0"
+      android_signing:
+        - production
+    scripts: *android_scripts
+    artifacts: *android_artifacts

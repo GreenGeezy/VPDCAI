@@ -33,6 +33,8 @@ export function releaseConfig(e = env) {
     privacyUrl: e.PRIVACY_URL || '',
     supportUrl: e.SUPPORT_URL || '',
     storeReviewUrl: /^\d+$/.test(appId) ? `https://apps.apple.com/app/id${appId}?action=write-review` : '',
+    androidTermsUrl: e.ANDROID_TERMS_URL || 'https://play.google.com/about/play-terms/',
+    androidReviewUrl: 'https://play.google.com/store/apps/details?id=com.mastergrowbot.vpdcalculatorai',
     trialReminder: false,
   };
 }
@@ -61,10 +63,12 @@ async function main() {
     bundle: true, format: 'iife', platform: 'browser', target: ['safari15', 'chrome100'],
     minify: true, legalComments: 'none', outfile: path.join(out, 'native.js'), logLevel: 'warning',
   });
-  const missing = ['aiEndpoint', 'revenuecatIosKey', 'privacyUrl', 'supportUrl', 'storeReviewUrl'].filter((k) => !cfg[k]);
+  // An Android release needs the Google key instead of the two Apple values.
+  const need = env.RELEASE_PLATFORM === 'android' ? ['aiEndpoint', 'revenuecatAndroidKey', 'privacyUrl', 'supportUrl'] : ['aiEndpoint', 'revenuecatIosKey', 'privacyUrl', 'supportUrl', 'storeReviewUrl'];
+  const missing = need.filter((k) => !cfg[k]);
   console.log(`www/ built (release ${cfg.release ? 'on' : 'off'})${missing.length ? '. Not set yet: ' + missing.join(', ') : ''}`);
   if (cfg.release && env.REQUIRE_RELEASE_CONFIG === "1" && missing.length) {
-    console.error('REQUIRE_RELEASE_CONFIG=1: release builds need CONVEX_SITE_URL, REVENUECAT_IOS_KEY, PRIVACY_URL, SUPPORT_URL and APP_STORE_ID.');
+    console.error(`REQUIRE_RELEASE_CONFIG=1: this release build is missing ${missing.join(', ')}.`);
     process.exit(1);
   }
 }

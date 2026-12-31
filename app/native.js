@@ -1,7 +1,7 @@
 // Native bridge for the store build. Bundled by tools/build-www.mjs into www/native.js and exposed
 // as window.VPDNative before the app script runs. The app (artifact/index.html) calls only these
 // methods, and only when VPD_CONFIG.release is true, so the browser prototype never touches them.
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, SystemBars } from '@capacitor/core';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 import { Preferences } from '@capacitor/preferences';
 import { LocalNotifications } from '@capacitor/local-notifications';
@@ -95,11 +95,13 @@ window.VPDNative = {
   },
 
   // Apple decides intro-offer eligibility per subscription group; check the annual product.
+  // Google Play only returns offers this account can still use, so a free phase means eligible.
   async eligibility() {
-    if (platform !== 'ios' || !(await ready())) return 'unknown';
+    if (!(await ready())) return 'unknown';
     const off = await loadOffering();
     const p = off && (pkgFor(off, 'year') || pkgFor(off, 'week'));
     if (!p) return 'unknown';
+    if (platform === 'android') return p.product.defaultOption && p.product.defaultOption.freePhase ? 'eligible' : 'ineligible';
     const id = p.product.identifier;
     const r = await Purchases.checkTrialOrIntroductoryPriceEligibility({ productIdentifiers: [id] });
     const st = r && r[id] && r[id].status;
@@ -125,6 +127,22 @@ window.VPDNative = {
     if (!(await ready())) throw new Error('not_configured');
     const { customerInfo } = await Purchases.restorePurchases();
     return entitlementOf(customerInfo);
+  },
+
+  // Google reviewers can't use a trial. The pass is a RevenueCat customer ID with Pro granted from the
+  // dashboard, so nothing secret ships in the app and removing the grant switches it off.
+  async reviewPass(code) {
+    const id = String(code || '').trim().toLowerCase();
+    if (!/^play-review-[a-z0-9]{8,40}$/.test(id) || !(await ready())) return false;
+    const { customerInfo } = await Purchases.logIn({ appUserID: id });
+    if (entitlementOf(customerInfo)) return true;
+    await Purchases.logOut().catch(() => {});
+    return false;
+  },
+
+  // Dark status bar icons on the light app, light ones in the lights-off view. Android only; iOS is unchanged.
+  bars(night) {
+    if (platform === 'android') SystemBars.setStyle({ style: night ? 'DARK' : 'LIGHT' }).catch(() => {});
   },
 
   async appUserId() {
@@ -154,6 +172,8 @@ window.VPDNative = {
         id: REMIND_ID,
         title: 'Quick VPD check',
         body: 'Log today’s temperature and humidity to keep your week in zone.',
+        // Without this, Android opens its "Alarms & reminders" settings page before scheduling.
+        ...(platform === 'android' ? { isExactNotification: false } : {}),
         schedule: { on: { hour: 19, minute: 0 }, allowWhileIdle: true },
       }],
     });
