@@ -848,7 +848,7 @@ function vCalc(){const rs=rowsIn(),last=rs[0];let h='';
   return`<section class="entry ctls" aria-label="Your readings"><div class="ch"><h2>Your readings</h2>${unitSeg()}</div>${f('air','Air temperature')}${f('rh','Relative humidity')}${f('leaf','Leaf temperature',1)}
 <label class="chk"><input type="checkbox" id="e-conf" ${e.conf?'checked':''}><span>I measured these values</span></label><p class="note">Saved readings stay on this device. Examples and what-ifs never go into your history.</p></section>`};
  const sb=(t,c)=>`<button class="${c} snbtn" id="p-snap" data-act="snap">${CAM}${t}</button>${S.snapOk?'':'<p class="note" id="snNote">Your photo goes to an AI service to be read. No copy is kept.</p>'}`,sn=S.snap;
- if(S.entry&&sn)h+=`<h1 id="h-calc" tabindex="-1">${esc(calcHead())}</h1><p class="sub">${sn.st==='reading'?'This takes a few seconds.':sn.st==='done'?'Fix a number if it’s off, then save.':snErr(sn.err)[1]}</p>${sn.img?camPhoto(sn.img,sn.st==='reading',sn.st==='reading'?'AI is reading the display':sn.st==='done'?'Read by AI from your photo':'Your photo'):''}${sn.st==='reading'?'':entryBox()}${sn.st==='reading'||(sn.err&&!SNRETRY.includes(sn.err))?'':sb('Take another photo','')}`;
+ if(S.entry&&sn)h+=`<h1 id="h-calc" tabindex="-1">${esc(calcHead())}</h1><p class="sub">${sn.st==='reading'?'This takes a few seconds.':sn.st==='done'?'Fix a number if it’s off, then save.':snErr(sn.err)[1]}</p>${sn.img||sn.st==='reading'?camPhoto(sn.img,sn.st==='reading',sn.st==='reading'?'AI is reading the display':sn.st==='done'?'Read by AI from your photo':'Your photo'):''}${sn.st==='reading'?'':entryBox()}${sn.st==='reading'||(sn.err&&!SNRETRY.includes(sn.err))?'':sb('Take another photo','')}`;
  else if(S.entry)h+=`<h1 id="h-calc" tabindex="-1">Enter your readings</h1><p class="sub">Copy them from your thermometer and hygrometer. Leaf temperature is optional.</p>`;
  else if(last)h+=`<h1 id="h-calc" tabindex="-1">${esc(calcHead())}</h1><div class="last"><p class="sub">Last reading <b>${esc(fWhen(last.at))}</b></p><p class="lv">${fv('air',last.air)} air, ${fv('rh',last.rh)} RH, leaf ${last.leaf==null?'unknown':fv('leaf',last.leaf)}</p>${sb('Snap my thermometer','pri')}<div class="two"><button id="p-add" data-act="path-entry">Type a reading</button><button id="p-try" data-act="try">Try a change</button></div><p class="sub" id="ctx">${esc(ctxText())}</p></div>`;
  else h+=`<h1 id="h-calc" tabindex="-1">${esc(calcHead())}</h1><p class="sub" id="ctx">${esc(ctxText())}</p>${sb('Snap my thermometer','pri')}<div class="paths"><button id="p-entry" data-act="path-entry">Type my readings</button><button id="p-air" data-act="path-air" aria-pressed="${S.compareAir}">Air vs leaf</button></div>`;
@@ -1190,16 +1190,19 @@ const CAMK='vpd-cam',camMark=on=>{try{on?localStorage.setItem(CAMK,Date.now()):l
 function camLost(){try{const t=+localStorage.getItem(CAMK);localStorage.removeItem(CAMK);return t>0&&Date.now()-t<6e5}catch(e){return false}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)camMark(false)});
 function openCam(who){camFor=who;S.snapOk=true;save();camMark(true);const c=$('#cam');c.value='';c.click()}
+/* The scanning screen opens at once; the photo drops in when the phone has made it smaller. */
+const showSnap=img=>{const c=$('.sncam.run');if(c&&!c.querySelector('img'))c.insertAdjacentHTML('afterbegin',`<img src="${img}" alt="Your photo">`)};
 async function snapOb(file){const o=S.ob;if(!o)return;const id=o.sid=(o.sid||0)+1,live=()=>S.ob===o&&o.sid===id;let img='';Object.assign(o,{air:null,rh:null,conf:false,edited:false,touched:false});
+ o.scan={st:'reading',img};o.step=1;obRender(1);haptic('light');announce('Reading your photo.');
  try{img=await shrinkPhoto(file)}catch(e){if(live()){o.scan={st:'fail',err:'unreadable'};o.step=1;obRender(1)}return}
- if(!live())return;o.scan={st:'reading',img};o.step=1;obRender(1);haptic('light');announce('Reading your photo.');const t0=Date.now(),x=snResult(await readPhoto(img));
+ if(!live())return;o.scan.img=img;showSnap(img);const t0=Date.now(),x=snResult(await readPhoto(img));
  if(!x.err)await new Promise(ok=>setTimeout(ok,Math.max(0,(RM?0:1100)-(Date.now()-t0))));if(!live())return;
  if(x.err){o.scan={st:'fail',img,err:x.err};haptic('warning');announce(snErr(x.err)[0])}
  else{if(x.unit)S.unitF=x.unit==='F';o.air=x.air;o.rh=x.rh;o.touched=true;o.conf=true;o.scan={st:'done',img,check:x.check};haptic('success','photo read');announce(`Read ${x.air==null?'no temperature':fv('air',x.air)} and ${x.rh==null?'no humidity':fv('rh',x.rh)}. Check the numbers.`)}
  obRender(2)}
-async function snapApp(file){const id=Date.now();S.entry={air:null,rh:null,leaf:null,conf:false};S.peek=S.peekLock=false;S.compareAir=false;S.tab='calculate';S.sub='';let img='';
- try{img=await shrinkPhoto(file)}catch(e){S.snap={id,st:'fail',err:'unreadable',check:[]};render();return}
- S.snap={id,st:'reading',img,check:[]};render();window.scrollTo(0,0);const x=snResult(await readPhoto(img));if(!S.entry||!S.snap||S.snap.id!==id)return;
+async function snapApp(file){const id=Date.now();S.entry={air:null,rh:null,leaf:null,conf:false};S.peek=S.peekLock=false;S.compareAir=false;S.tab='calculate';S.sub='';let img='';S.snap={id,st:'reading',img,check:[]};render();window.scrollTo(0,0);
+ try{img=await shrinkPhoto(file)}catch(e){if(S.entry&&S.snap&&S.snap.id===id){S.snap={id,st:'fail',err:'unreadable',check:[]};render()}return}
+ if(!S.entry||!S.snap||S.snap.id!==id)return;S.snap.img=img;showSnap(img);const x=snResult(await readPhoto(img));if(!S.entry||!S.snap||S.snap.id!==id)return;
  if(x.err){S.snap={id,st:'fail',img,err:x.err,check:[]};haptic('warning')}else{if(x.unit)S.unitF=x.unit==='F';if(S.entry.air==null)S.entry.air=x.air;if(S.entry.rh==null)S.entry.rh=x.rh;S.entry.conf=true;S.snap={id,st:'done',img,check:x.check};haptic('success','photo read')}
  render();announce(x.err?snErr(x.err)[0]:'Photo read. Check the numbers, then save.')}
 const camPhoto=(img,run,tag)=>`<div class="sncam${run?' run':''}">${img?`<img src="${img}" alt="Your photo">`:''}<i class="snscan" aria-hidden="true"></i><span class="sntag">${tag}</span></div>`;

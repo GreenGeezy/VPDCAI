@@ -32,8 +32,13 @@ jobs:
         with: { distribution: temurin, java-version: 21, cache: gradle }
       - run: npm ci && npm run build && npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew :app:assembleDebug --no-daemon
+      # The same app with the emoji font loader left in, to show what the Play services check is for.
+      - run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk app-debug.apk
+          sed -i '/EmojiCompatInitializer/d' android/app/src/main/AndroidManifest.xml
+          cd android && ./gradlew :app:assembleDebug --no-daemon -q && cp app/build/outputs/apk/debug/app-debug.apk ../app-emoji.apk
       - uses: actions/upload-artifact@v5
-        with: { name: apk, path: android/app/build/outputs/apk/debug/app-debug.apk, retention-days: 3 }
+        with: { name: apk, path: 'app-*.apk', retention-days: 3 }
   phone:
     needs: build
     runs-on: ubuntu-latest
@@ -70,5 +75,5 @@ jobs:
           set -eu
           git config user.name "github-actions"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp -r shots "$RUNNER_TEMP/s"; B=phone-check-shots-${{ matrix.api }}
-          git checkout -q --orphan "$B"; git rm -rfq . >/dev/null; rm -rf shots app-debug.apk emu.log; mkdir shots; cp -r "$RUNNER_TEMP/s/." shots/
+          git checkout -q --orphan "$B"; git rm -rfq . >/dev/null; rm -rf shots app-*.apk emu.log; mkdir shots; cp -r "$RUNNER_TEMP/s/." shots/
           git add shots; git commit -qm "Phone check pictures [skip ci]"; git push -qf origin "$B"
