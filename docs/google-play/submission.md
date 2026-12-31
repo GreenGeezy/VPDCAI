@@ -37,3 +37,8 @@ RevenueCat (project 6e7b3c8c) already has all three under the Play Store app, at
 2. Create the app, upload to internal testing, create the products, check a purchase.
 3. App content, store page, countries, production release, send for review.
 4. Once live: Google Play button on the websites, next to the App Store one.
+
+## State on 2026-12-31
+- Version 9 (1.1) is on internal testing. The store page, data safety, category, tags (Calculator, House & home, Tools), 178 countries and the public release are saved in Publishing overview, not sent.
+- Every store picture and the icon are marked as made with AI, because all of them show AI-made artwork.
+- Left: age rating form, then send for review. Deploy the Convex backend and `site/` together.
