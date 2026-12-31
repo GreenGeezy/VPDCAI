@@ -1016,11 +1016,12 @@ function roomCmp(rooms,rows,smp){if(rooms.length<2&&!smp)return'';
  if(!S.pro)return`<section class="rc"><h2 style="margin:0">Compare rooms</h2><p class="sub">See each room’s latest VPD side by side with Pro.</p><button id="rcPro" data-act="pro" data-arg="compare">See Pro</button></section>`;
  const L=rooms.map(r=>({r,row:rows.filter(x=>x.room===r.id).sort((a,b)=>b.at-a.at)[0]})).filter(x=>x.row);
  if(L.length<2)return`<section class="rc"><h2 style="margin:0">Compare rooms</h2><p class="sub">Save a reading in a second room to compare.</p></section>`;
- const z=zone(),both=L.every(x=>x.row.leaf!=null),V=L.map(x=>({...x,v:both?leafVpd(x.row,x.row.leaf):airVpd(x.row)})),t=V.map(x=>x.row.at),hrs=(Math.max(...t)-Math.min(...t))/36e5,off=x=>Math.max(z.lo-x.v,x.v-z.hi,0),W=V.reduce((a,b)=>off(b)>off(a)?b:a),[A,B]=V,d=Number((B.v-A.v).toFixed(2)),bad=zstat(W.v,z)!=='in';
- const say=V.length===2?`${esc(B.r.name)} is ${d===0?'the same as':`${Math.abs(d).toFixed(2)} kPa ${d<0?'lower':'higher'} than`} ${esc(A.r.name)}.`:bad?`${esc(W.r.name)} is furthest from your ${esc(z.s.toLowerCase())} zone.`:`All ${V.length} are in your ${esc(z.s.toLowerCase())} zone.`;
+ // Each reading is judged by the stage it was saved for, so a veg tent isn't measured against flower. Older readings have no stage: numbers only.
+ const both=L.every(x=>x.row.leaf!=null),V=L.map(x=>({...x,z:STAGES[x.row.stage]?zone(x.row.stage):smp?zone():null,v:both?leafVpd(x.row,x.row.leaf):airVpd(x.row)})),t=V.map(x=>x.row.at),hrs=(Math.max(...t)-Math.min(...t))/36e5,hr=Math.round(hrs),off=x=>x.z?Math.max(x.z.lo-x.v,x.v-x.z.hi,0):0,W=V.reduce((a,b)=>off(b)>off(a)?b:a),hi=V.reduce((a,b)=>b.v>a.v?b:a),lo=V.reduce((a,b)=>b.v<a.v?b:a),[A,B]=V,d=Number((B.v-A.v).toFixed(2));
+ const say=V.length===2?`${esc(B.r.name)} is ${d===0?'the same as':`${Math.abs(d).toFixed(2)} kPa ${d<0?'lower':'higher'} than`} ${esc(A.r.name)}.`:W.z&&zstat(W.v,W.z)!=='in'?`${esc(W.r.name)} is furthest from its zone.`:V.every(x=>x.z)?`All ${V.length} are in their zone.`:`${esc(hi.r.name)} is highest, ${esc(lo.r.name)} is lowest.`;
  return`<section class="rc dk2" id="rc"><div class="wh"><h2 style="margin:0">Compare rooms</h2>${smp||!REL?`<span class="tag ex">${smp?'Example':'Pro preview'}</span>`:''}</div>
-<div class="rcg">${V.map(x=>`<div class="rcc"><span class="rn">${esc(x.r.name)}</span><span class="rl">${both?'Leaf':'Air'} VPD</span><b>${k2(x.v)}</b><span class="ru">kPa, ${esc(fRel(x.row.at))}</span><span>${zChip(x.v,z)}</span></div>`).join('')}</div>
-<p>${say} Latest reading in each room, taken ${hrs<1?'under an hour':hrs<48?trim(hrs,0)+' hours':Math.round(hrs/24)+' days'} apart, not at the same moment.</p></section>`}
+<div class="rcg">${V.map(x=>`<div class="rcc"><span class="rn">${esc(x.r.name)}</span><span class="rl">${both?'Leaf':'Air'} VPD</span><b>${k2(x.v)}</b><span class="ru">kPa, ${esc(fRel(x.row.at))}</span>${x.z?`<span class="ru">${x.z.id==='custom'?'Your':x.z.s} zone ${x.z.lo} to ${x.z.hi}</span><span>${zChip(x.v,x.z)}</span>`:''}</div>`).join('')}</div>
+<p>${say} Latest reading in each room, taken ${hr<1?'under an hour':hrs<48?`${hr} hour${hr===1?'':'s'}`:Math.round(hrs/24)+' days'} apart, not at the same moment.</p></section>`}
 
 /* ---------- Settings ---------- */
 const rateUrl=()=>S.plat==='android'?CFG.androidReviewUrl:CFG.storeReviewUrl,termsUrl=()=>S.plat==='android'?CFG.androidTermsUrl:CFG.termsUrl;
@@ -1315,7 +1316,7 @@ function obFinish(){const o=S.ob;if(!o)return;S.stage=obZid(o.stage);S.newGrower
  S.leafMode=o.leafKnown?'measured':'unknown';
  S.gear=o.gear.slice();
  if((o.touched||o.conf)&&okT(o.air)&&okRH(o.rh)){const s={air:o.air,rh:o.rh,leaf:o.leafKnown?o.leaf:null,ppfd:null,hours:null};S.pairIds=null;S.compareAir=false;
-  if(o.conf){const row={id:'m'+Date.now().toString(36),at:Date.now(),room:S.room,air:s.air,rh:s.rh,leaf:s.leaf};S.rows=[row,...S.rows].slice(0,MAXROWS);S.base={...s};S.cand={...s};S.baseKind='measured';S.baseAt=row.at;S.mm=o.mm?{...o.mm,id:row.id}:null;haptic('success')}
+  if(o.conf){const row={id:'m'+Date.now().toString(36),at:Date.now(),room:S.room,stage:S.stage,air:s.air,rh:s.rh,leaf:s.leaf};S.rows=[row,...S.rows].slice(0,MAXROWS);S.base={...s};S.cand={...s};S.baseKind='measured';S.baseAt=row.at;S.mm=o.mm?{...o.mm,id:row.id}:null;haptic('success')}
   else{S.base={...s};S.cand={...s};S.baseKind=o.edited?'locked':'example';S.baseAt=null}}
  S.onboarded=true;S.ob=null;S.tab='calculate';S.sub='';save();
  obHide();
@@ -1375,7 +1376,7 @@ function maybeReview(){if(!taskDone)return;clearTimeout(rvT);rvT=setTimeout(()=>
  if(eligibleForReview(S.days.length,S.comps,true,since,win,neg,yr)){S.reviews.push(now);save();{const nb=NAT();if(REL&&nb&&nb.requestReview)nb.requestReview();else toast('Preview: right here, after your win, the app asks iOS or Android for its own rating prompt. No custom pop-up.')}log('reviewEligible',`${S.days.length} usage days, ${S.comps} comparisons. The app would now call the native review API. No custom UI.`)}},1500)}
 function afterEdit(){dragging=false;completeComparison();announce(S.tab==='tools'&&S.toolSub==='light'?`Daily light ${$('#tV')?.textContent} mol per square meter per day.`:spoken());reveal($('#why'));save()}
 function upd(){if(S.tab==='calculate')updCalc();else if(S.tab==='tools')(S.toolSub==='map'?updMap():updTools());else pill()}
-function saveEntry(){const e=S.entry;if(!(entryValid()&&e.conf))return;pushUndo();const row={id:'m'+Date.now().toString(36),at:Date.now(),room:S.room,air:e.air,rh:e.rh,leaf:e.leaf};const prev=S.rows;S.rows=[row,...S.rows].slice(0,MAXROWS);
+function saveEntry(){const e=S.entry;if(!(entryValid()&&e.conf))return;pushUndo();const row={id:'m'+Date.now().toString(36),at:Date.now(),room:S.room,stage:S.stage,air:e.air,rh:e.rh,leaf:e.leaf};const prev=S.rows;S.rows=[row,...S.rows].slice(0,MAXROWS);
  if(!save()){S.rows=prev;undoStack.pop();toast('Couldn’t save on this device. Nothing was written.',false,true);log('storage','write failed, nothing saved');return}
  S.base={air:row.air,rh:row.rh,leaf:row.leaf,ppfd:null,hours:null};S.cand={...S.base};S.baseKind='measured';S.baseAt=row.at;S.mm=S.snap&&S.snap.mm?{...S.snap.mm,id:row.id}:null;S.pairIds=null;S.leafMode=row.leaf==null?'unknown':'measured';save();haptic('success');taskDone=true;if(zstat(cmp().c)==='in')winAt=Date.now();maybeReview();
  const b=$('#saveBtn');if(b){b.classList.add('done');b.innerHTML=CHECK+'<span>Saved</span>'}announce('Reading saved on this device.');
