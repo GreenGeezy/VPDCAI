@@ -11,8 +11,8 @@
 #       SUPPORT_URL          public support page (or a mailto: link)
 #       APP_STORE_ID         numeric Apple ID of the app record (App Store Connect > App Information)
 #       TERMS_URL            optional; defaults to Apple's standard EULA
-# android-release  manual: signed app bundle for Google Play. Needs the vpd_release group with REVENUECAT_ANDROID_KEY
-#   (RevenueCat's public Google key, goog_...) and the Android keystore stored in Codemagic as "production".
+# android-release  manual: signed app bundle for Google Play, with RevenueCat's public Google key (goog_...) set below.
+#   Needs the vpd_release group and the Android keystore stored in Codemagic as "production".
 # android-check  manual: the same build without that key, only to prove it compiles.
 # convex-deploy  manual: deploys convex/ (functions, schema, hourly cleanup) to production. Needs an
 #   environment variable group named convex_deploy with CONVEX_DEPLOY_KEY (a production deploy key from
@@ -132,6 +132,8 @@ workflows:
       vars:
         RELEASE_PLATFORM: android
         REQUIRE_RELEASE_CONFIG: "1"
+        # RevenueCat's public Google key: it ships inside the app and is safe to publish. Never a secret key (sk_...).
+        REVENUECAT_ANDROID_KEY: goog_NkMHBzmgLlEgGGZPntouonIqtuQ
       android_signing:
         - production
     scripts: &android_scripts

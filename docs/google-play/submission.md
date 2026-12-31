@@ -33,7 +33,7 @@ RevenueCat (project 6e7b3c8c) already has all three under the Play Store app, at
 - AI-generated content: the photo reader returns two numbers the grower confirms. For insights the AI only picks from the app's own facts; every insight has a Report button inside the app.
 
 ## Order
-1. Build `android-release` on Codemagic (needs `REVENUECAT_ANDROID_KEY` in the `vpd_release` group).
+1. Build `android-release` on Codemagic (RevenueCat's public Google key is set in `codemagic.yaml`).
 2. Create the app, upload to internal testing, create the products, check a purchase.
 3. App content, store page, countries, production release, send for review.
 4. Once live: Google Play button on the websites, next to the App Store one.
