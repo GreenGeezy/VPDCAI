@@ -42,7 +42,7 @@
 <p>You can take a photo of your thermometer instead of typing its numbers. Typing always works too. When you take a photo for this:</p>
 <ul>
 <li><strong>What is sent:</strong> that one photo, made smaller on your phone, plus your temperature unit and the anonymous subscription ID. Your phone removes the photo’s hidden details, such as location, before it is sent. The app never looks through your photo library.</li>
-<li><strong>Where it goes:</strong> to our server, hosted on Convex, which checks the photo limit and passes the photo to two AI models through OpenRouter, only to providers that keep no copy of the request (zero data retention) and do not use it for training.</li>
+<li><strong>Where it goes:</strong> to our server, hosted on Convex, which checks the photo limit and passes the photo to an AI model through OpenRouter. If that one doesn’t answer, a second model reads it instead. Both run only at providers that keep no copy of the request (zero data retention) and do not use it for training.</li>
 <li><strong>What the AI does:</strong> it reads the temperature and humidity on the display. You check the numbers before they are used.</li>
 <li><strong>What our server keeps:</strong> a one-way scrambled form of the anonymous ID, and the time and cost of the request, for 35 days. Never the photo and never the numbers in it.</li>
 </ul>

@@ -5,7 +5,7 @@ import {
   buildBody, entitlementActive, parseContent, readSettings, validateOutput, validateRequest, REPORT_REASONS,
   type Insight, type ModelProfile, type Settings,
 } from "./lib/insight";
-import { buildScanBody, mergeReadings, SCAN_MAX_BODY, SCAN_TASK, validateReading, validateScan, type Reading } from "./lib/scan";
+import { buildScanBody, checkedReading, SCAN_MAX_BODY, SCAN_TASK, validateReading, validateScan } from "./lib/scan";
 
 // POST /ai/insight  { v:1, task, facts, appUserId, idem }  ->  { ok:true, out } | { ok:false, error }
 // POST /ai/scan     { v:1, image, unit, appUserId, idem }   ->  { ok:true, reading } | { ok:false, error }
@@ -91,16 +91,16 @@ async function callModel<T>(m: ModelProfile, s: Settings, body: Record<string, u
 }
 
 /** Try each model in turn. Costs add up across attempts; a timeout keeps the full reserve. */
-async function askModels<T>(s: Settings, body: (m: ModelProfile) => Record<string, unknown>, check: (content: unknown) => T | null) {
-  let cost = 0, costKnown = true, timedOut = false, used: string | undefined, out: T | null = null;
-  for (const m of s.models) {
+async function askModels<T>(s: Settings, models: ModelProfile[], body: (m: ModelProfile) => Record<string, unknown>, check: (content: unknown) => T | null) {
+  let cost = 0, costKnown = true, timedOut = false, used: string | undefined, out: T | null = null, index = -1;
+  for (const [i, m] of models.entries()) {
     const a = await callModel(m, s, body(m), check);
     if (a.cost !== undefined) cost += a.cost; else if (!a.timedOut && a.model) costKnown = false;
     timedOut = timedOut || a.timedOut;
-    if (a.out) { out = a.out; used = a.model; break; }
+    if (a.out) { out = a.out; used = a.model; index = i; break; }
   }
   const status = out ? "done" as const : timedOut ? "timeout" as const : "failed" as const;
-  return { out, used, timedOut, status, costUsd: costKnown && !timedOut ? cost : undefined };
+  return { out, index, used, timedOut, status, costUsd: costKnown && !timedOut ? cost : undefined };
 }
 
 async function alert(thresholdUsd: number, spentUsd: number) {
@@ -144,7 +144,7 @@ http.route({
       return reply(req, 503, { ok: false, error: res.reason === "budget" ? "unavailable" : "busy" });
     }
 
-    const { out, used, timedOut, status, costUsd } = await askModels<Insight>(s, (m) => buildBody(parsed.task, parsed.facts, m, s.limits), (c) => validateOutput(c, parsed.task, parsed.facts));
+    const { out, used, timedOut, status, costUsd } = await askModels<Insight>(s, s.models, (m) => buildBody(parsed.task, parsed.facts, m, s.limits), (c) => validateOutput(c, parsed.task, parsed.facts));
     const settled = await ctx.runMutation(internal.ai.settle, { idem: parsed.idem, status, costUsd, model: used, out: out ?? undefined, alertsUsd: s.alertsUsd });
     if (settled.alertUsd != null && settled.spentUsd != null) await alert(settled.alertUsd, settled.spentUsd);
     return out ? reply(req, 200, { ok: true, out }) : reply(req, 502, { ok: false, error: timedOut ? "timeout" : "provider" });
@@ -168,7 +168,7 @@ http.route({
     const pro = (await hasPro(p.appUserId, s)) === true;
     const res = await ctx.runMutation(internal.ai.reserve, {
       userKey: await sha256(`vpd:${p.appUserId}`), idem: p.idem, task: pro ? SCAN_TASK : `${SCAN_TASK}_free`,
-      reserveUsd: s.reservePerCallUsd * s.models.length, monthlyCapUsd: s.monthlyCapUsd, globalPerHour: s.globalPerHour,
+      reserveUsd: s.reservePerCallUsd * s.scan.models.length, monthlyCapUsd: s.monthlyCapUsd, globalPerHour: s.globalPerHour,
       weeklyLimit: pro ? s.scan.proPerWeek : s.scan.freePerWeek,
       ...(pro ? {} : { free: { capUsd: s.scan.freeCapUsd, perHour: s.scan.freePerHour } }),
     });
@@ -177,13 +177,9 @@ http.route({
       if (res.reason === "bad_request") return reply(req, 400, { ok: false, error: "bad_request" });
       return reply(req, 503, { ok: false, error: res.reason === "budget" ? "unavailable" : "busy" });
     }
-    // Two models read the photo at the same time; mergeReadings marks whatever they don't agree on.
-    const got = await Promise.all(s.models.slice(0, 2).map((m) => callModel<Reading>(m, s, buildScanBody(p.image, m, s.limits), (c) => validateReading(c, p.unit))));
-    const out = mergeReadings(got[0]?.out ?? null, got[1]?.out ?? null);
-    const timedOut = got.some((a) => a.timedOut), used = got.filter((a) => a.out).map((a) => a.model).join(" + ") || undefined;
-    const known = !timedOut && got.every((a) => a.cost !== undefined || !a.model);
-    const costUsd = known ? got.reduce((n, a) => n + (a.cost ?? 0), 0) : undefined;
-    const status = out ? "done" : timedOut ? "timeout" : "failed";
+    // One strong model reads the photo. The backup only gets a turn when the first gives no usable reply.
+    const got = await askModels(s, s.scan.models, (m) => buildScanBody(p.image, m, s.scan.limits), (c) => validateReading(c, p.unit));
+    const { status, costUsd, used, timedOut } = got, out = got.out ? checkedReading(got.out, got.index > 0) : null;
     const settled = await ctx.runMutation(internal.ai.settle, { idem: p.idem, status, costUsd, model: used, alertsUsd: s.alertsUsd });
     if (settled.alertUsd != null && settled.spentUsd != null) await alert(settled.alertUsd, settled.spentUsd);
     return out ? reply(req, 200, { ok: true, reading: out }) : reply(req, 502, { ok: false, error: timedOut ? "timeout" : "provider" });

@@ -10,6 +10,7 @@ Vapor pressure deficit (VPD) is how strongly the air pulls water out of your lea
 WHAT YOU GET
 • AI photo reader: point your camera at your thermometer and hygrometer, check the numbers, done. Up to 70 photos every 7 days
 • What to change first: steps for your own exhaust fan, dehumidifier, humidifier or heater
+• Tonight’s humidity: see how high it climbs when the lights go off, and the number to reach first
 • VPD calculator: leaf VPD and air VPD from your temperature and relative humidity (RH), in °F or °C
 • Exact fix: the humidity or temperature that puts you back in the zone
 • VPD chart: an interactive map of temperature and humidity, colored for your growth stage

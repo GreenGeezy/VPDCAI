@@ -98,6 +98,7 @@ They are listed in a workable order; run them in parallel where you can. Each ha
   - `anthropic/claude-haiku-5.5` on Amazon Bedrock or Google Vertex, with `openai/gpt-6-luna` on Azure as fallback. About $0.12 per 1,000 insights.
   - Gemini Flash models were ruled out because their zero-retention endpoints keep safety retention, and they cost about 8x more.
   - The reasoning is in `convex/lib/insight.ts` (the comment above `KNOWN`).
+- **Photo reading** uses its own models: `openai/gpt-6.1-terra` on Azure, with `anthropic/claude-haiku-5.5` as backup. About $2.35 per 1,000 photos, about 2 seconds each. Change them with `OPENROUTER_SCAN_MODELS`; the price ceilings are `AI_SCAN_MAX_PRICE_IN` (1.25) and `AI_SCAN_MAX_PRICE_OUT` (6). `AI_MONTHLY_CAP_USD` covers photos and insights together.
 - **To change models:** set `OPENROUTER_MODELS`. Make sure the new model's providers are pinned in `KNOWN` the same way. With a terminal, `npm run ai:eval` scores models on 12 test cases for under $0.25.
 
 ### 4.4 Subscriptions: App Store Connect and RevenueCat

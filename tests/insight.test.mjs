@@ -116,6 +116,9 @@ test('settings default to safe values and the kill switch is off unless enabled'
   assert.equal(d.monthlyCapUsd, 3.5);
   assert.deepEqual(d.alertsUsd, [2, 3]);
   assert.deepEqual(d.models.map((m) => m.id), ['anthropic/claude-haiku-5.5', 'openai/gpt-6-luna']);
+  assert.deepEqual(d.scan.models.map((m) => m.id), ['openai/gpt-6.1-terra', 'anthropic/claude-haiku-5.5']);
+  assert.ok(d.scan.models.every((m) => m.only?.length), 'photo models only run where prompts are never kept');
+  assert.deepEqual(readSettings({ OPENROUTER_MODELS: 'a/b', OPENROUTER_SCAN_MODELS: 'e/f' }).scan.models.map((m) => m.id), ['e/f']);
   const c = readSettings({ AI_ENABLED: 'true', OPENROUTER_MODELS: 'a/b, c/d', AI_WEEKLY_LIMIT: '3' });
   assert.equal(c.enabled, true);
   assert.deepEqual(c.models.map((m) => m.id), ['a/b', 'c/d']);

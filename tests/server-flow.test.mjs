@@ -272,19 +272,21 @@ const scan = async (body = {}) => {
 };
 
 test('a new grower gets a free photo reading, and nothing about it is stored', async () => {
-  rcActive = false; orReplies = [reply(READ, 0.0003), reply(READ, 0.0002, 'openai/gpt-6-luna')];
+  rcActive = false; orReplies = [reply(READ, 0.0023, 'openai/gpt-6.1-terra')];
   const r = await scan();
   assert.deepEqual(r.body.reading.check, []);
   assert.equal(r.status, 200);
   assert.equal(r.body.reading.status, 'ok');
   assert.equal(r.body.reading.rh, 72);
   assert.ok(Math.abs(r.body.reading.air - 26.111) < 0.01);
+  assert.deepEqual(calls.or.map((b) => b.model), ['openai/gpt-6.1-terra'], 'one strong model reads the photo');
   const sent = calls.or[0];
   assert.equal(sent.provider.zdr, true);
   assert.equal(sent.provider.data_collection, 'deny');
+  assert.deepEqual(sent.provider.only, ['azure']);
   assert.equal(JSON.stringify(sent).includes('RCAnonymousID'), false);
   const [u] = db.tables.aiUsage;
-  assert.ok(Math.abs(u.costUsd - 0.0005) < 1e-9, 'both readings are counted');
+  assert.ok(Math.abs(u.costUsd - 0.0023) < 1e-9, 'the reading is counted');
   assert.equal(u.out, undefined);
   assert.equal(JSON.stringify(db.tables).includes('/9j/'), false, 'the photo is never stored');
   assert.equal(JSON.stringify(db.tables).includes('26.1'), false, 'the reading is never stored');
@@ -292,19 +294,19 @@ test('a new grower gets a free photo reading, and nothing about it is stored', a
 
 test('free photo readings stop after three, and Pro keeps its own allowance', async () => {
   rcActive = false;
-  for (let i = 0; i < 3; i++) { orReplies = [reply(READ), reply(READ)]; assert.equal((await scan()).status, 200); }
+  for (let i = 0; i < 3; i++) { orReplies = [reply(READ)]; assert.equal((await scan()).status, 200); }
   const r = await scan();
   assert.deepEqual([r.status, r.body.error], [403, 'not_pro']);
-  assert.equal(calls.or.length, 6, 'no model call once the free ones are used');
+  assert.equal(calls.or.length, 3, 'no model call once the free ones are used');
   rcActive = true; process.env.AI_SCAN_WEEKLY_PRO = '5';
-  for (let i = 0; i < 2; i++) { orReplies = [reply(READ), reply(READ)]; assert.equal((await scan()).status, 200); }
+  for (let i = 0; i < 2; i++) { orReplies = [reply(READ)]; assert.equal((await scan()).status, 200); }
   assert.deepEqual([(await scan()).body.error], ['quota']);
   assert.equal((await post({})).status, 200, 'photo readings never use up the weekly insights');
 });
 
 test('free readings can only use their own share of the budget and of each hour', async () => {
   rcActive = false; process.env.AI_SCAN_FREE_CAP_USD = '0.009';
-  orReplies = [reply(READ, 0.003), reply(READ, 0.002)]; assert.equal((await scan()).status, 200);
+  orReplies = [reply('sorry', 0.003), reply(READ, 0.002)]; assert.equal((await scan()).status, 200);
   assert.equal((await scan({ appUserId: '$RCAnonymousID:other-person' })).body.error, 'unavailable');
   rcActive = true; assert.equal((await post({})).status, 200, 'subscribers still get answers');
   rcActive = false; process.env.AI_SCAN_FREE_CAP_USD = '3'; process.env.AI_SCAN_FREE_PER_HOUR = '1';
@@ -317,16 +319,16 @@ test('bad photo requests are refused before any model call', async () => {
   assert.equal(calls.or.length, 0);
 });
 
-test('models that disagree, or a single answer, put a check mark on the number', async () => {
-  orReplies = [reply(READ), reply({ ...READ, humidity: 12 })];
+test('the backup only reads when the first model gives nothing usable, and its numbers are marked', async () => {
+  orReplies = [reply({ ...READ, temperatureLow: 65, temperatureHigh: 82, humidityLow: 48, humidityHigh: 86 })];
   let g = (await scan()).body.reading;
-  assert.deepEqual([g.rh, g.check], [72, ['rh']]);
-  orReplies = [reply('sorry'), reply(READ, 0.0002, 'openai/gpt-6-luna')];
+  assert.deepEqual([g.rh, g.check, g.span.rhLo, g.span.rhHi, calls.or.length], [72, [], 48, 86, 1]);
+  orReplies = [reply('sorry'), reply(READ, 0.0002, 'anthropic/claude-haiku-5.5')];
   g = (await scan()).body.reading;
-  assert.deepEqual([g.rh, g.check], [72, ['air', 'rh']]);
-  orReplies = [reply({ ...READ, humidity: null, status: 'partial' }), reply(READ)];
+  assert.deepEqual([g.rh, g.check, calls.or.length], [72, ['air', 'rh'], 3]);
+  orReplies = [reply({ ...READ, humidity: null, status: 'partial' })];
   g = (await scan()).body.reading;
-  assert.deepEqual([g.status, g.rh, g.check], ['ok', 72, ['rh']]);
+  assert.deepEqual([g.status, g.rh, g.check], ['partial', null, []], 'a number the model could not read is asked for, not filled in');
   orReplies = [reply('sorry'), reply('sorry')];
   assert.deepEqual([(await scan()).status], [502]);
 });

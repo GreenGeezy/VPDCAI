@@ -127,9 +127,14 @@ export interface ModelProfile { id: string; temperature?: number; reasoning?: Re
 const KNOWN: Record<string, Omit<ModelProfile, "id">> = {
   "anthropic/claude-haiku-5.5": { only: ["amazon-bedrock", "google-vertex"] },
   "openai/gpt-6-luna": { only: ["azure"], reasoning: { effort: "low", exclude: true } },
+  "openai/gpt-6.1-terra": { only: ["azure"], reasoning: { effort: "none", exclude: true } },
   "mistralai/mistral-small-3.2-24b-instruct": { temperature: 0 },
 };
 export const DEFAULT_MODELS = ["anthropic/claude-haiku-5.5", "openai/gpt-6-luna"];
+// Photo reading needs better eyes. On 28 real thermometer photos (December 2026) GPT-6.1 Terra misread no number in
+// about 2 seconds for $2.35 per 1,000 photos. Claude Haiku 5.5 misread 5 and GPT-6 Luna 10, at $0.39 and $0.29.
+// GPT-6.2 Sol and Claude Sonnet 5.6 also misread none, but cost about twice as much. Haiku is the backup.
+export const DEFAULT_SCAN_MODELS = ["openai/gpt-6.1-terra", "anthropic/claude-haiku-5.5"];
 export const profileFor = (id: string): ModelProfile => ({ id, ...(KNOWN[id] ?? {}) });
 
 export interface Limits { maxTokens: number; maxPriceIn: number; maxPriceOut: number }
@@ -207,13 +212,14 @@ export function entitlementActive(subscriber: unknown, entitlement: string, now:
 
 export interface Settings {
   enabled: boolean; models: ModelProfile[]; monthlyCapUsd: number; reservePerCallUsd: number; weeklyLimit: number;
-  globalPerHour: number; scan: { proPerWeek: number; freePerWeek: number; freePerHour: number; freeCapUsd: number }; alertsUsd: number[]; entitlement: string; limits: Limits; perModelTimeoutMs: number;
+  globalPerHour: number; scan: { models: ModelProfile[]; limits: Limits; proPerWeek: number; freePerWeek: number; freePerHour: number; freeCapUsd: number }; alertsUsd: number[]; entitlement: string; limits: Limits; perModelTimeoutMs: number;
 }
 const num = (s: string | undefined, d: number) => { const n = Number(s); return s != null && s !== "" && Number.isFinite(n) ? n : d; };
 
 /** Read tunables from Convex environment variables. Missing values fall back to safe defaults. */
 export function readSettings(env: Record<string, string | undefined>): Settings {
-  const ids = (env.OPENROUTER_MODELS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  const list = (v: string | undefined) => (v ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  const ids = list(env.OPENROUTER_MODELS), scanIds = list(env.OPENROUTER_SCAN_MODELS);
   return {
     enabled: env.AI_ENABLED === "true",
     models: (ids.length ? ids : DEFAULT_MODELS).slice(0, 3).map(profileFor),
@@ -223,6 +229,8 @@ export function readSettings(env: Record<string, string | undefined>): Settings 
     globalPerHour: num(env.AI_GLOBAL_PER_HOUR, 300),
     // Photo readings: a grower's first ones are free, then they are part of Pro.
     scan: {
+      models: (scanIds.length ? scanIds : DEFAULT_SCAN_MODELS).slice(0, 2).map(profileFor),
+      limits: { maxTokens: 1500, maxPriceIn: num(env.AI_SCAN_MAX_PRICE_IN, 1.25), maxPriceOut: num(env.AI_SCAN_MAX_PRICE_OUT, 6) },
       proPerWeek: num(env.AI_SCAN_WEEKLY_PRO, 70), freePerWeek: num(env.AI_SCAN_FREE, 3),
       freePerHour: num(env.AI_SCAN_FREE_PER_HOUR, 60), freeCapUsd: num(env.AI_SCAN_FREE_CAP_USD, 1.5),
     },
