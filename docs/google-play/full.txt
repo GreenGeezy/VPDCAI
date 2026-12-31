@@ -1,4 +1,6 @@
-Is the air right for your plants? Type in your temperature and humidity, and VPD Calculator AI shows your leaf VPD, the target zone for your growth stage, and the exact humidity to set.
+Snap a photo of your thermometer. AI reads the temperature and humidity, and VPD Calculator AI tells you if the air is right for your plants, the exact humidity to set and what to change first.
+
+Not next to your plants? Type the numbers instead.
 
 It works for grow tents, grow rooms, greenhouses, hydroponics and houseplants.
 
@@ -6,6 +8,8 @@ WHAT IS VPD?
 Vapor pressure deficit (VPD) is how strongly the air pulls water out of your leaves. Too low, and plants drink slowly while mold risk goes up. Too high, and leaves close up to save water. A good VPD helps your plants drink and grow at a steady pace.
 
 WHAT YOU GET
+• AI photo reader: point your camera at your thermometer and hygrometer, check the numbers, done. Up to 70 photos every 7 days
+• What to change first: steps for your own exhaust fan, dehumidifier, humidifier or heater
 • VPD calculator: leaf VPD and air VPD from your temperature and relative humidity (RH), in °F or °C
 • Exact fix: the humidity or temperature that puts you back in the zone
 • VPD chart: an interactive map of temperature and humidity, colored for your growth stage
@@ -21,14 +25,14 @@ AI THAT USES YOUR NUMBERS
 Ask what changed between two readings, or get a recap of your week. The AI picks what matters most and what to check next. Every number you see comes from your own readings. Up to 8 AI insights every 7 days.
 
 HOW TO USE IT
-1. Read the temperature and humidity from any thermometer and hygrometer.
-2. Type them in and pick your growth stage.
-3. Set your humidifier, dehumidifier or fan to the target the app gives you.
+1. Take a photo of any thermometer and hygrometer with a display, or type the numbers.
+2. Pick your growth stage and the gear you have.
+3. Follow the steps, then check again in 30 minutes.
 
-The app does not measure the air itself. A leaf temperature from an infrared thermometer makes your result more exact, and the app works without one.
+The app reads your thermometer. It does not measure the air itself. A leaf temperature from an infrared thermometer makes your result more exact, and the app works without one.
 
 PRIVATE
-Your readings stay on your phone. No account and no ads. AI insights are optional and send only a few numbers, never your notes, names or location.
+Your readings stay on your phone. No account and no ads. AI is optional. An insight sends a few numbers, and a thermometer photo sends only that photo, to AI services that keep no copy. Your notes, names and location are never sent.
 
 VPD CALCULATOR AI PRO
 Pro is required to use the app. Pick the plan that suits you:

@@ -4,7 +4,7 @@ Package `com.mastergrowbot.vpdcalculatorai`. Default language English (United St
 
 ## Store page
 - Name, short and full description: `title.txt`, `short.txt`, `full.txt` in this folder.
-- Pictures: `store-assets/google-play/` (icon 512, feature graphic 1024x500, seven phone pictures 1440x2560). The leaf background was made with AI, so set Google's AI label for the pictures that show it.
+- Pictures: `store-assets/google-play/` (icon 512, feature graphic 1024x500, eight phone pictures 1440x2560). The leaf background was made with AI, so set Google's AI label for the pictures that show it.
 - Category: Tools (two of the three VPD rivals use it; the biggest, VPD Chart, uses Productivity). Contact: vpdcalculatorai@icloud.com, https://vpdcalculatorai.mastergrowbot.com
 - Privacy policy: https://vpdcalculatorai.mastergrowbot.com/privacy
 
