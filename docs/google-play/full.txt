@@ -12,7 +12,7 @@ WHAT YOU GET
 • Dew point: know when water could form on your plants
 • Stage targets: seedlings and clones, veg and leafy plants, flowering and fruiting, or your own range
 • Every space side by side: compare tents, rooms and greenhouses
-• Grow log: save readings with their date and time, and see how much of your week was in the zone
+• Grow log: save readings with a note on what you changed, and see how much of your week was in the zone
 • DLI calculator: turn PPFD and light hours into daily light
 • CSV export for your own records
 • Lights-off view: a dim green screen for checking plants in the dark
