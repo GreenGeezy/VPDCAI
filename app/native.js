@@ -40,7 +40,7 @@ async function loadOffering() {
   return current;
 }
 
-const pkgFor = (off, plan) => (plan === 'year' ? off.annual : off.weekly) ||
+const pkgFor = (off, plan) => plan === 'life' ? off.lifetime || null : (plan === 'year' ? off.annual : off.weekly) ||
   off.availablePackages.find((p) => p.packageType === (plan === 'year' ? 'ANNUAL' : 'WEEKLY'));
 
 async function permission() {
@@ -87,7 +87,7 @@ window.VPDNative = {
     const off = await loadOffering();
     if (!off) return null;
     const out = {};
-    for (const plan of ['week', 'year']) {
+    for (const plan of ['week', 'year', 'life']) {
       const p = pkgFor(off, plan);
       if (p) out[plan] = { n: p.product.price, s: p.product.priceString, c: p.product.currencyCode };
     }
