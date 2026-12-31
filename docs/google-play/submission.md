@@ -26,9 +26,11 @@ RevenueCat (project 6e7b3c8c) already has all three under the Play Store app, at
   - Purchase history: collected, for app functionality, required (RevenueCat).
   - User IDs: collected, a random anonymous ID, for app functionality, required (RevenueCat; our server keeps only a scrambled form, 35 days).
   - Other user-generated content: the few numbers sent for an AI insight. Collected, processed only in the moment, optional, for app functionality.
+  - Photos: the one thermometer photo the grower takes. Collected, processed only in the moment (never stored or logged), optional, for app functionality.
   - App activity, other actions: which highlights the AI chose, and report reasons. Collected, optional, for app functionality.
   - Shared: none beyond service providers. Sold: no. Encrypted in transit: yes. Deletion on request: by email.
-- AI-generated content: the AI only picks from the app's own facts; every insight has a Report button inside the app.
+- Camera: the photo is taken in the phone's own camera app, so the app asks for no camera or photo permission. No permissions form is needed.
+- AI-generated content: the photo reader returns two numbers the grower confirms. For insights the AI only picks from the app's own facts; every insight has a Report button inside the app.
 
 ## Order
 1. Build `android-release` on Codemagic (needs `REVENUECAT_ANDROID_KEY` in the `vpd_release` group).

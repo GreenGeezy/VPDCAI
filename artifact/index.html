@@ -463,6 +463,49 @@ fieldset input{width:20px;height:20px;accent-color:var(--color-primary)}
 .how i{display:grid;place-items:center;width:24px;height:24px}
 .how svg{width:22px;height:22px;fill:none;stroke:var(--color-accent-text);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
+/* thermometer photo: the drawn example, the grower's own photo and what AI read from it */
+.sncam{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:1/.78;margin:var(--space-sm) 0 0;background:#15131c;isolation:isolate;text-align:left}
+.sncam>svg,.sncam>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.snscan{position:absolute;left:0;right:0;top:0;height:34%;background:linear-gradient(to bottom,rgba(200,255,90,0),rgba(200,255,90,.34));border-bottom:3px solid #c8ff5a;transform:translateY(-104%);pointer-events:none}
+.sncam.run .snscan{animation:snscan 1.15s var(--ease-in-out) infinite alternate}
+@keyframes snscan{from{transform:translateY(-104%)}to{transform:translateY(196%)}}
+.sntag{position:absolute;left:var(--space-sm);bottom:var(--space-sm);background:rgba(8,10,8,.66);color:#fff;font-size:var(--text-xs);font-weight:var(--w-semi);padding:5px 10px;border-radius:var(--radius-pill)}
+.snbk{opacity:0;transform:scale(1.12);transform-box:fill-box;transform-origin:center;transition:opacity var(--dur-short) var(--ease-out),transform var(--dur-long) var(--ease-out)}
+.snbk.on{opacity:1;transform:none}
+.snnum{position:absolute;right:var(--space-sm);background:#c8ff5a;color:#14240a;font-family:var(--font-display);font-weight:var(--w-bold);font-size:var(--text-xl);line-height:1;padding:9px 13px;border-radius:var(--radius-sm);opacity:0;transform:translateX(18px) scale(.9);transition:opacity var(--dur-short) var(--ease-out),transform var(--dur-long) var(--ease-out)}
+.snnum.on{opacity:1;transform:none}
+.sndemo{border-radius:var(--radius-lg);overflow:hidden;background:#0d120d;margin:var(--space-sm) 0 0}.sndemo .sncam{border-radius:0;margin:0}.sndemo .sntag{bottom:auto;top:var(--space-sm)}
+.snres{display:grid;min-height:72px;color:#fff;text-align:left;padding:var(--space-sm) var(--space-md);align-items:center}
+.snres>*{grid-area:1/1;transition:opacity var(--dur-short) var(--ease-out),transform var(--dur-long) var(--ease-out)}
+.snres p{margin:0;font-size:var(--text-md);color:#c3cdc0}.snres div{opacity:0;transform:translateY(14px)}.snres.on div{opacity:1;transform:none}.snres.on p{opacity:0;transform:translateY(-14px)}
+.snres span{display:block;font-size:var(--text-sm);color:#ffd9a0}.snres b{display:block;font-family:var(--font-display);font-size:var(--text-xl);line-height:1.2}
+.obhero.sn{justify-content:flex-start}.obhero.sn h1{margin-top:var(--space-md);max-width:none}.obhero.sn .brand{margin-bottom:var(--space-2xs)}.trust,.obhero .lead{text-wrap:balance}
+.cta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-5px;margin-right:var(--space-xs)}
+.snsec,.snsec:hover{display:block;width:100%;background:none;border:0;font-size:var(--text-md);margin-top:var(--space-2xs)}
+.snrd{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xs);margin:var(--space-sm) 0 0}
+.snrd>div{background:var(--color-surface);border:var(--rule-hair) solid var(--color-rule);border-radius:var(--radius-md);padding:var(--space-sm)}
+.snrd label{display:block;font-size:var(--text-sm);color:var(--color-muted);margin-bottom:var(--space-2xs)}
+.snrd .nf{width:100%}.snrd .num{flex:1;min-width:0;width:100%;font-family:var(--font-display);font-weight:var(--w-bold);font-size:var(--text-2xl)}
+.snrd .snck{border-color:var(--color-warn);box-shadow:inset 0 0 0 var(--rule-hair) var(--color-warn)}
+.snpop{animation:snpop var(--dur-long) var(--ease-out) backwards}.snpop+.snpop{animation-delay:110ms}
+@keyframes snpop{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.snu{display:flex;justify-content:center;margin-top:var(--space-sm)}
+.sngear{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xs)}
+.sngear button{border-radius:var(--radius-pill)}
+.sngear button[aria-pressed=true],.sngear button[aria-pressed=true]:hover{background:var(--color-hl);border-color:var(--color-ink);box-shadow:inset 0 0 0 var(--rule-hair) var(--color-ink)}
+.snmv{list-style:none;counter-reset:mv;margin:0;padding:0;display:grid;gap:var(--space-xs)}
+.snmv li{counter-increment:mv;display:grid;grid-template-columns:30px 1fr;gap:var(--space-sm);align-items:start;background:var(--color-surface);border:var(--rule-hair) solid var(--color-rule);border-radius:var(--radius-md);padding:var(--space-sm);font-size:var(--text-sm);color:var(--color-muted)}
+.snmv li::before{content:counter(mv);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--color-hl);color:var(--color-accent-text);font-weight:var(--w-bold)}
+.snmv b{display:block;color:var(--color-ink);font-size:var(--text-md)}
+.fix .snmv li{background:none;border:0;padding:var(--space-2xs) 0}
+.vzr em{font-style:normal;font-weight:var(--w-bold);font-size:var(--text-xs);color:var(--color-warn);margin-left:var(--space-xs)}.vzr.in em{color:var(--color-accent-text)}
+.vz.now .vzr:not(.me){opacity:.62}.vzr.lo.me,.vzr.hi.me{border-color:var(--color-warn);background:var(--color-warn-bg)}
+.snbtn{width:100%;min-height:52px;margin:var(--space-sm) 0 0;border-radius:var(--radius-md);font-size:var(--text-md)}
+.snbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-right:var(--space-xs)}
+@media (prefers-reduced-motion:reduce){.sncam.run .snscan{animation:none;transform:translateY(60%)}.snpop{animation:none}.snbk,.snnum,.snres>*{transition:none}}
+@media (min-height:840px){.sndemo .sncam{aspect-ratio:1/.9}}
+@media (max-height:700px){.obhero.sn h1{font-size:var(--text-3xl);margin-top:var(--space-sm)}.obhero.sn .lead{font-size:var(--text-md);max-width:none}.sncam{aspect-ratio:1/.62}.sndemo .sncam{aspect-ratio:1/.56}.sndemo .snnum{font-size:var(--text-lg)}.snres{min-height:62px;padding-block:var(--space-xs)}}
+
 /* paywall */
 .sheet.pw{max-height:100%;height:100%;border-radius:0;padding:0;display:flex;flex-direction:column;box-shadow:none}
 .pwt{text-align:center;padding:max(var(--space-sm),var(--safe-area-inset-top,env(safe-area-inset-top))) var(--space-lg) var(--space-xs)}
@@ -520,7 +563,7 @@ fieldset input{width:20px;height:20px;accent-color:var(--color-primary)}
 .pbig{display:flex;align-items:baseline;gap:var(--space-xs);flex-wrap:wrap;margin:var(--space-md) 0 0}
 .pbig b{font-family:var(--font-display);font-size:var(--text-5xl);font-weight:var(--w-bold);letter-spacing:-.03em;line-height:1;color:var(--color-accent-text)}
 .pbig span{color:var(--color-muted)}
-@media (max-width:359px){.obhero h1{font-size:var(--text-3xl)}.obm h1,.pwh{font-size:var(--text-2xl)}.ogrid{grid-template-columns:1fr}.st b{font-size:var(--text-lg)}.dial .val{font-size:46px}.fxb b{font-size:var(--text-3xl)}}
+@media (max-width:359px){.obhero.sn h1{font-size:var(--text-2xl)}.obhero h1{font-size:var(--text-3xl)}.obm h1,.pwh{font-size:var(--text-2xl)}.ogrid{grid-template-columns:1fr}.st b{font-size:var(--text-lg)}.dial .val{font-size:46px}.fxb b{font-size:var(--text-3xl)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}button:active:not(:disabled){transform:none}.spin{animation:none}}
 </style>
 </head>
@@ -543,6 +586,7 @@ fieldset input{width:20px;height:20px;accent-color:var(--color-primary)}
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="sr" class="sr" aria-live="polite"></div>
 <div id="scrim" class="scrim" hidden></div>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden tabindex="-1" aria-hidden="true">
 <div id="ob" class="ob" hidden role="dialog" aria-modal="true" aria-label="Welcome to VPD Calculator AI"></div>
 <script>
 {
@@ -604,8 +648,8 @@ const S={tab:'calculate',sub:'',unitF:false,leafMode:'measured',compareAir:false
  pro:false,elig:'eligible',plat:'ios',offline:false,quota:false,notifDenied:false,storageOff:false,badAt:0,repAt:0,
  haptics:true,remind:false,consent:false,aiUses:[],days:[],comps:0,lastSig:'',reviews:[],log:[],
  insOpen:false,focusK:'',withDate:false,showText:false,target:'',ai:null,plan:'year',payFeat:'',tests:null,demo:false,scrollTo:'',
- stage:'veg',custom:{lo:.8,hi:1.2},onboarded:false,space:'tent',toolSub:'map',ob:null,paid:false,night:false,goal:null};
-const PERSIST=['unitF','leafMode','base','cand','baseKind','baseAt','pairIds','rows','rooms','room','sampleEdits','pro','elig','plat','haptics','remind','consent','aiUses','days','comps','lastSig','reviews','withDate','target','stage','custom','onboarded','space','toolSub','night','goal','badAt','repAt','newGrower'];
+ stage:'veg',custom:{lo:.8,hi:1.2},onboarded:false,space:'tent',toolSub:'map',ob:null,paid:false,night:false,goal:null,gear:[],snap:null,snapOk:false};
+const PERSIST=['unitF','leafMode','base','cand','baseKind','baseAt','pairIds','rows','rooms','room','sampleEdits','pro','elig','plat','haptics','remind','consent','aiUses','days','comps','lastSig','reviews','withDate','target','stage','custom','onboarded','space','toolSub','night','goal','gear','snapOk','badAt','repAt','newGrower'];
 /* ---------- target zones (guideline leaf VPD ranges, user-adjustable) ---------- */
 const STAGES={prop:{n:'Seedlings and clones',s:'Seedling',g:'seedlings',lo:.4,hi:.8,d:'Humid air while roots form'},veg:{n:'Veg and leafy plants',s:'Veg',g:'veg',lo:.8,hi:1.2,d:'Herbs, greens, houseplants and veg'},flower:{n:'Flowering and fruiting',s:'Flower',g:'flower',lo:1.2,hi:1.6,d:'Drier air as flowers and fruit fill out'},custom:{n:'Custom range',s:'target',g:'your range',d:'Your own range'}};
 function zone(id=S.stage){const st=STAGES[id]||STAGES.veg,c=id==='custom'?S.custom:st;return{id,lo:c.lo,hi:c.hi,n:st.n,s:st.s,g:st.g}}
@@ -630,7 +674,7 @@ const validRow=r=>r&&typeof r.id==='string'&&fin(r.at)&&okT(r.air)&&okRH(r.rh)&&
 function load(){if(!storageOK)return;try{const raw=localStorage.getItem(KEY);if(!raw)return;const o=JSON.parse(raw);if(!o||o.v!==1)return;PERSIST.forEach(k=>{if(k in o)S[k]=o[k]});
  S.rows=(Array.isArray(S.rows)?S.rows:[]).filter(validRow);if(!Array.isArray(S.rooms)||!S.rooms.length)S.rooms=[{id:'r1',name:'Room 1'}];if(!S.rooms.some(r=>r.id===S.room))S.room=S.rooms[0].id;
  if(!validSetup(S.base)||!validSetup(S.cand)){S.base={...EX};S.cand={...EX};S.baseKind='example';S.baseAt=null}
- ['aiUses','days','reviews'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(typeof S.sampleEdits!=='object'||!S.sampleEdits)S.sampleEdits={};
+ ['aiUses','days','reviews','gear'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(typeof S.sampleEdits!=='object'||!S.sampleEdits)S.sampleEdits={};
  if(!STAGES[S.stage])S.stage='veg';if(!S.custom||!fin(S.custom.lo)||!fin(S.custom.hi)||S.custom.lo<0||S.custom.hi>3||S.custom.lo>=S.custom.hi)S.custom={lo:.8,hi:1.2};if(!['map','light'].includes(S.toolSub))S.toolSub='map'}catch(e){}}
 
 /* ---------- helpers ---------- */
@@ -755,7 +799,7 @@ function updCalc(){const svg=$('#dial');if(!svg)return;
  updFix();
  dockState();pill()}
 let lastZ=null;
-function calcHead(){if(S.entry)return'Enter your readings';const v=cmp(),st=zstat(v.c),g=zone().g;if(!st)return'Enter a reading';return st==='in'?`Dialed in for ${g}`:st==='low'?`Too humid for ${g}`:`Too dry for ${g}`}
+function calcHead(){if(S.entry){const n=S.snap;return!n?'Enter your readings':n.st==='reading'?'Reading your thermometer':n.st==='done'?'Is this right?':snErr(n.err)[0]}const v=cmp(),st=zstat(v.c),g=zone().g;if(!st)return'Enter a reading';return st==='in'?`Dialed in for ${g}`:st==='low'?`Too humid for ${g}`:`Too dry for ${g}`}
 /* second lever: the nearest air temperature, on the display unit's grid, that lands the zone at today's humidity; the leaf keeps its offset */
 function solveT(s,z=zone()){if(!s||!okT(s.air)||!okRH(s.rh))return null;const l=effLeaf(s),off=l==null?null:s.air-l,F=S.unitF,w=z.hi-z.lo,a=z.lo+w*.25,b=z.hi-w*.25,t0=F?Math.round(C2F(s.air)):Math.round(s.air*2)/2;let best=null,bd=1e9,edge=null,ed=1e9;
  for(let i=-12;i<=12;i++){const td=F?t0+i:t0+i*.5,tc=F?F2C(td):td,d=Math.abs(tc-s.air);if(tc<16||tc>32||d>6.01||d<1e-6)continue;const lf=off==null?null:tc-off,x={air:tc,rh:s.rh},vv=lf==null?airVpd(x):leafVpd(x,lf);if(zstat(vv,z)!=='in')continue;
@@ -763,6 +807,7 @@ function solveT(s,z=zone()){if(!s||!okT(s.air)||!okRH(s.rh))return null;const l=
  const t=best??edge;return t==null?null:{air:t,leaf:off==null?null:t-off}}
 function updFix(){const el=$('#fix');if(!el)return;const s=cur(),v=cmp(),z=zone(),so=solve(s,z);
  if(!so||v.c==null){el.hidden=true;return}el.hidden=false;
+ {const w=$('#fxS'),mv=zstat(v.c)==='in'||S.peek||(S.baseKind==='example'&&!S.gear.length)?'':`<p class="oq">Do this, in this order</p>${movesHTML(moves(s,z,S.gear,v.c))}`;if(w.innerHTML!==mv)w.innerHTML=mv}
  const l=effLeaf(s),at=`${fv('air',s.air)} air${l!=null?` and ${fv('leaf',l)} leaf`:''}`,btn=$('#fxBtn'),st=zstat(v.c),r=Math.round(s.rh),lock=!!(S.entry||S.peek);
  $('#fxZ').textContent=`${z.id==='custom'?'Your range':z.s}, ${zr(z)}`;
  const airOnly=l==null?' Leaf temperature is unknown, so this uses air VPD, which reads higher than leaf VPD.':'';
@@ -799,16 +844,19 @@ function ctl(k,extra){const r=R(k),v=S.cand[k],d=toD(k,v),dis=k==='leaf'&&S.leaf
 function leafHint(){if(S.leafMode==='unknown')return'Unknown: the dial shows air VPD only.';if(S.leafMode==='assume')return'You’re assuming the leaf is at air temperature, so leaf VPD equals air VPD.';if(S.base.leaf==null)return'Your baseline has no leaf temperature, so comparisons use air VPD.';return'Measured, for example with an infrared thermometer pointed at a leaf.'}
 const unitSeg=()=>`<div class="segc" role="group" aria-label="Temperature unit"><button id="u-c" data-act="unit" data-arg="c" aria-pressed="${!S.unitF}">°C</button><button id="u-f" data-act="unit" data-arg="f" aria-pressed="${S.unitF}">°F</button></div>`;
 function vCalc(){const rs=rowsIn(),last=rs[0];let h='';
- if(S.entry)h+=`<h1 id="h-calc" tabindex="-1">Enter your readings</h1><p class="sub">Copy them from your thermometer and hygrometer. Leaf temperature is optional.</p>`;
- else if(last)h+=`<h1 id="h-calc" tabindex="-1">${esc(calcHead())}</h1><div class="last"><p class="sub">Last reading <b>${esc(fWhen(last.at))}</b></p><p class="lv">${fv('air',last.air)} air, ${fv('rh',last.rh)} RH, leaf ${last.leaf==null?'unknown':fv('leaf',last.leaf)}</p><div class="two"><button id="p-add" data-act="path-entry">Add reading</button><button id="p-try" data-act="try">Try a change</button></div><p class="sub" id="ctx">${esc(ctxText())}</p></div>`;
- else h+=`<h1 id="h-calc" tabindex="-1">${esc(calcHead())}</h1><p class="sub" id="ctx">${esc(ctxText())}</p><div class="paths"><button id="p-entry" data-act="path-entry">Enter my readings</button><button id="p-air" data-act="path-air" aria-pressed="${S.compareAir}">Air vs leaf</button></div>`;
+ const entryBox=()=>{const e=S.entry,sd=S.snap&&S.snap.st==='done',f=(k,lab,opt)=>`<div class="ef"><label for="e-${k}">${lab}${opt?' <span class="opt">optional</span>':''}</label><span class="nf big"><input class="num" id="e-${k}" data-e="${k}" inputmode="decimal" autocomplete="off" value="${e[k]==null?'':trim(toD(k,e[k]))}" placeholder="—" aria-describedby="ee-${k}"><span class="u">${unitOf(k)}</span></span><p class="err" id="ee-${k}" ${sd&&(S.snap.check.includes(k)||(k!=='leaf'&&e[k]==null))?'':'hidden'}>${sd?(e[k]==null?'Type this one':'Look twice at this one'):''}</p></div>`;
+  return`<section class="entry ctls" aria-label="Your readings"><div class="ch"><h2>Your readings</h2>${unitSeg()}</div>${f('air','Air temperature')}${f('rh','Relative humidity')}${f('leaf','Leaf temperature',1)}
+<label class="chk"><input type="checkbox" id="e-conf" ${e.conf?'checked':''}><span>I measured these values</span></label><p class="note">Saved readings stay on this device. Examples and what-ifs never go into your history.</p></section>`};
+ const sb=(t,c)=>`<button class="${c} snbtn" id="p-snap" data-act="snap">${CAM}${t}</button>${S.snapOk?'':'<p class="note" id="snNote">Your photo goes to an AI service to be read. No copy is kept.</p>'}`,sn=S.snap;
+ if(S.entry&&sn)h+=`<h1 id="h-calc" tabindex="-1">${esc(calcHead())}</h1><p class="sub">${sn.st==='reading'?'This takes a few seconds.':sn.st==='done'?'Fix a number if it’s off, then save.':snErr(sn.err)[1]}</p>${sn.img?camPhoto(sn.img,sn.st==='reading',sn.st==='reading'?'AI is reading the display':sn.st==='done'?'Read by AI from your photo':'Your photo'):''}${sn.st==='reading'?'':entryBox()}${sn.st==='reading'||(sn.err&&!SNRETRY.includes(sn.err))?'':sb('Take another photo','')}`;
+ else if(S.entry)h+=`<h1 id="h-calc" tabindex="-1">Enter your readings</h1><p class="sub">Copy them from your thermometer and hygrometer. Leaf temperature is optional.</p>`;
+ else if(last)h+=`<h1 id="h-calc" tabindex="-1">${esc(calcHead())}</h1><div class="last"><p class="sub">Last reading <b>${esc(fWhen(last.at))}</b></p><p class="lv">${fv('air',last.air)} air, ${fv('rh',last.rh)} RH, leaf ${last.leaf==null?'unknown':fv('leaf',last.leaf)}</p>${sb('Snap my thermometer','pri')}<div class="two"><button id="p-add" data-act="path-entry">Type a reading</button><button id="p-try" data-act="try">Try a change</button></div><p class="sub" id="ctx">${esc(ctxText())}</p></div>`;
+ else h+=`<h1 id="h-calc" tabindex="-1">${esc(calcHead())}</h1><p class="sub" id="ctx">${esc(ctxText())}</p>${sb('Snap my thermometer','pri')}<div class="paths"><button id="p-entry" data-act="path-entry">Type my readings</button><button id="p-air" data-act="path-air" aria-pressed="${S.compareAir}">Air vs leaf</button></div>`;
  h+=`<section class="dc" id="zoneAnchor" aria-label="VPD dial"><div class="zrow">${stgBtn('stgBtn')}<span id="zs"></span></div>${dialSVG()}
 <div class="arow"><p class="airline" id="airline"></p>${S.entry?'':`<div class="tg"><button id="t-orig" data-act="orig" aria-pressed="${S.peekLock}">Original</button>${last?`<button id="t-air" data-act="path-air" aria-pressed="${S.compareAir}">Air vs leaf</button>`:''}</div>`}</div><p class="airline" id="dewline"></p><div class="warn" id="warn" hidden></div>
 <button class="why" id="why" data-act="why" aria-describedby="whyHelp">${REPLAY}<span id="whyT"></span></button><span id="whyHelp" hidden>Replays the change on the dial.</span>
-</section><section class="fix" id="fix" aria-labelledby="fxH" hidden><div class="fxh"><h2 id="fxH">Your move</h2><span id="fxZ"></span></div><p class="fxb"><b id="fxR">—</b><span id="fxL"></span></p><p class="fxt" id="fxT"></p><button class="pri" id="fxBtn" data-act="fix" hidden>Try</button><div class="fx2" id="fx2" hidden><p id="fx2T"></p><button id="fx2Btn" data-act="fix-temp">Try</button></div></section>`;
- if(S.entry){const e=S.entry,f=(k,lab,opt)=>`<div class="ef"><label for="e-${k}">${lab}${opt?' <span class="opt">optional</span>':''}</label><span class="nf big"><input class="num" id="e-${k}" data-e="${k}" inputmode="decimal" autocomplete="off" value="${e[k]==null?'':trim(toD(k,e[k]))}" placeholder="—" aria-describedby="ee-${k}"><span class="u">${unitOf(k)}</span></span><p class="err" id="ee-${k}" hidden></p></div>`;
-  h+=`<section class="entry ctls" aria-label="Your readings"><div class="ch"><h2>Your readings</h2>${unitSeg()}</div>${f('air','Air temperature')}${f('rh','Relative humidity')}${f('leaf','Leaf temperature',1)}
-<label class="chk"><input type="checkbox" id="e-conf" ${e.conf?'checked':''}><span>I measured these values</span></label><p class="note">Saved readings stay on this device. Examples and what-ifs never go into your history.</p></section>`}
+</section><section class="fix" id="fix" aria-labelledby="fxH" hidden><div class="fxh"><h2 id="fxH">Your move</h2><span id="fxZ"></span></div><p class="fxb"><b id="fxR">—</b><span id="fxL"></span></p><p class="fxt" id="fxT"></p><button class="pri" id="fxBtn" data-act="fix" hidden>Try</button><div id="fxS"></div><div class="fx2" id="fx2" hidden><p id="fx2T"></p><button id="fx2Btn" data-act="fix-temp">Try</button></div></section>`;
+ if(S.entry){if(!S.snap||S.snap.st==='reading')h+=entryBox()}
  else h+=`<section class="ctls" aria-label="Conditions"><div class="ch"><h2>Try a change</h2></div>${ctl('rh')}<div class="ch"><h2>Temperatures</h2>${unitSeg()}</div>${ctl('air')}${ctl('leaf',`<div class="segc full" role="group" aria-label="Leaf temperature source">${[['measured','Measured'],['unknown','Unknown'],['assume','Same as air']].map(([v,t])=>`<button id="lm-${v}" data-act="leaf" data-arg="${v}" aria-pressed="${S.leafMode===v}">${t}</button>`).join('')}</div><p class="hint">${leafHint()}</p>`)}<p class="note">Light lives in Tools. It isn’t part of the VPD formula.</p></section>`;
  return h}
 /* ---------- Insights ---------- */
@@ -970,6 +1018,7 @@ function vSet(){const sw=(k,label,desc,dis)=>`<div class="swr"><button role="swi
  return`<button class="link back" id="backBtn" data-act="back">${BACK}<span>History</span></button><h1 id="h-set" tabindex="-1">Settings</h1>
 <section class="grp"><h2>Units</h2>${seg('su','unit',[['c','°C'],['f','°F']],S.unitF?'f':'c','Temperature unit')}<p class="note">Temperatures are kept in °C at full precision, so switching back and forth never drifts.</p></section>
 <section class="grp"><h2>Target zone</h2><p>${esc(zone().n)}: ${zr(zone())} leaf VPD.</p><div class="two"><button id="zoneSet" data-act="stage-open">Change target zone</button><button id="replayOb" data-act="ob-replay">Replay welcome</button></div><p class="note">Guideline ranges, not rules. Adjust them to your plants.</p></section>
+<section class="grp"><h2>Your gear</h2>${gearBtns('gear',S.gear)}<p class="note">Your steps use the gear you pick here.</p></section>
 <section class="grp"><h2>Display and haptics</h2>${sw('night','Lights-off view','A dim green screen for checking your tent during the dark period. The moon button at the top does the same.')}${sw('haptics','Haptic feedback','A light tap on every button, a tick as you move a slider, a success tap when you land in your zone and a warning when you drift out.'+(REL?'':' Works on iPhone with Safari 18 or later and on most Android phones. Desktop browsers and some embedded previews can’t vibrate, so every tap is also listed in the event log below.'))}</section>
 <section class="grp"><h2>Reminders</h2>${S.notifDenied?`<p class="banner warn">${WARN}<span>Notifications are off for VPD Calculator AI in your phone’s Settings, so reminders can’t appear. Everything else still works.</span></p>`:''}${sw('remind','Remind me to log a reading',n?(REL?'Optional. Your phone asks for permission when you turn this on.':'Optional. In the app, your phone asks for permission only when you turn this on.'):'Available after your first saved reading.',!n||S.notifDenied)}</section>
 <section class="grp"><h2>Subscription</h2><p>${S.pro?(REL?'Pro is active. Thank you for supporting the app.':'Pro preview is on. It’s design only; nothing was purchased.'):'An active Pro subscription unlocks the full app. Eligible new subscribers start with a 3-day free trial.'}</p><div class="two"><button id="seePro" data-act="pro" data-arg="settings">View Plans</button><button id="mng" data-act="info" data-arg="manage">Manage</button></div><button class="link" id="rstP" data-act="info" data-arg="restore">Restore purchases</button><p class="note">Your saved readings stay stored locally on your device.</p></section>
@@ -1100,7 +1149,61 @@ function countUp(el,a,b,ms){if(!el)return;const id=el._cu=(el._cu||0)+1;if(RM||a
 
 /* ---------- onboarding ---------- */
 const SPACES={tent:{n:'Grow tent',i:'<path d="M4 20V8l8-4 8 4v12z"/><path d="M4 8h16M9 20v-7h6v7"/>'},room:{n:'Grow room',i:'<path d="M3 20h18M5 20V6h14v14"/><path d="M9 10h2M13 10h2M9 14h2M13 14h2"/>'},greenhouse:{n:'Greenhouse',i:'<path d="M3 20v-9l9-7 9 7v9z"/><path d="M12 4v16M3 13.5h18"/>'},home:{n:'Indoor garden',i:'<path d="M7 20h10l1.2-7H5.8z"/><path d="M12 13c0-4 2-6.5 5.5-7.5C16.8 9 15.5 11.5 12 13zM12 13c0-3-1.8-5.2-5-6 .6 3 2 5 5 6z"/>'}};
-const OBS=['hero','vpd','stage','goal','setup','reading','plan'],obZid=id=>id==='new'||!id?'veg':id;
+const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.4" r="3.4"/></svg>';
+const SEGP={a:'5,0 45,0 38,8 12,8',b:'50,4 50,46 46,49 41,44 41,11',c:'50,54 50,96 41,89 41,56 46,51',d:'5,100 45,100 38,92 12,92',e:'0,54 0,96 9,89 9,56 4,51',f:'0,4 0,46 4,49 9,44 9,11',g:'6,50 12,45.5 38,45.5 44,50 38,54.5 12,54.5'},SEGD=['abcdef','bc','abged','abgcd','fgbc','afgcd','afgedc','abc','abcdefg','abcdfg'];
+const seg7=(n,x,y,k)=>`<g transform="translate(${x} ${y}) skewX(-5) scale(${k})">${[...String(n)].map((c,i)=>`<g transform="translate(${i*62})">${Object.entries(SEGP).map(([s,p])=>`<polygon points="${p}" opacity="${SEGD[c].includes(s)?1:.05}"/>`).join('')}</g>`).join('')}</g>`;
+/* The example reading: 79 °F (26 °C) and 72% humidity. */
+const smp=()=>({air:S.unitF?F2C(79):26,rh:72});
+const snBox=(x,y,w,h,id)=>`<path class="snbk" id="${id}" d="M${x} ${y+15}v-9q0-6 6-6h9M${x+w-15} ${y}h9q6 0 6 6v9M${x+w} ${y+h-15}v9q0 6-6 6h-9M${x+15} ${y+h}h-9q-6 0-6-6v-9" fill="none" stroke="#c8ff5a" stroke-width="3.5" stroke-linecap="round"/>`;
+function camScene(){const u=S.unitF?'°F':'°C',lf=[[34,236,-24,1.5,'#3f7342'],[4,150,22,1.3,'#2f5a36'],[66,176,-52,1,'#4d8a4c'],[24,70,10,1.2,'#37683b'],[312,232,26,1.5,'#3f7342'],[338,140,-20,1.3,'#2f5a36'],[282,180,54,1,'#4d8a4c'],[318,64,-12,1.2,'#37683b']];
+ return`<svg viewBox="0 -12 340 272" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="cgA" cx=".5" cy="0" r="1.05"><stop offset="0" stop-color="#5a4d7c"/><stop offset=".55" stop-color="#28203a"/><stop offset="1" stop-color="#110f18"/></radialGradient><linearGradient id="cgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfcf8"/><stop offset="1" stop-color="#d8d4c8"/></linearGradient><linearGradient id="cgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aeb8a0"/><stop offset=".12" stop-color="#c6cfb9"/><stop offset="1" stop-color="#bcc6ad"/></linearGradient><filter id="cgF" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+<rect y="-12" width="340" height="272" fill="url(#cgA)"/><g filter="url(#cgF)">${lf.map(([x,y,a,k,c])=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><path d="M0 26C-20 6-18-20 0-40 18-20 20 6 0 26Z" fill="${c}"/><path d="M0 24V-34" stroke="#20402a" stroke-width="1.6"/></g>`).join('')}</g>
+<rect x="88" y="36" width="164" height="206" rx="24" fill="#000" opacity=".42" filter="url(#cgF)"/><rect x="86" y="28" width="164" height="206" rx="24" fill="url(#cgB)"/><rect x="101" y="44" width="134" height="164" rx="11" fill="url(#cgC)" stroke="#8d9580" stroke-width="1.2"/>
+<g fill="#1a2018" font-family="Arial,sans-serif" font-weight="700" font-size="14">${seg7(S.unitF?79:26,124,57,.62)}<text x="206" y="70">${u}</text>${seg7(72,124,136,.56)}<text x="206" y="148">%</text></g><path d="M112 127h112" stroke="#98a289" stroke-width="1.4"/>${snBox(113,50,112,71,'snA')}${snBox(113,130,112,68,'snB')}</svg>`}
+const GEARS={fan:'Exhaust fan',dehum:'Dehumidifier',hum:'Humidifier',heat:'Heater'};
+const gearBtns=(act,on)=>`<div class="sngear" role="group" aria-label="Your gear">${Object.entries(GEARS).map(([k,n])=>`<button id="gr-${k}" data-act="${act}" data-arg="${k}" aria-pressed="${on.includes(k)}">${n}</button>`).join('')}</div>`;
+/* What to change first, from the grower's own gear. The numbers come from solve() and solveT(); no AI is involved. */
+function moves(s,z,gear,v){const so=solve(s,z),st=zstat(v,z),sp=spaceN(),T=[],t=solveT(s,z),has=k=>gear.includes(k);if(!st)return T;
+ if(st==='in')return[[so&&so.ok?`Keep humidity between ${so.lo} and ${so.hi}%`:'Keep things as they are','Nothing needs to change right now.'],['Check again when the lights go off','Cooler air makes humidity climb.']];
+ if(!so||!so.ok){if(t)T.push([`${t.air>s.air?'Warm':'Cool'} the ${sp} to about ${fv('air',t.air)}`,'Humidity alone can’t reach your zone at this temperature.'])}
+ else if(st==='low'){if(has('fan'))T.push(['Turn the exhaust fan up one step',`Works when the room is drier than the ${sp}.`]);if(has('dehum'))T.push([`Set the dehumidifier to ${so.mid}%`,'Keep the temperature where it is.']);
+  if(has('heat')&&t&&t.air>s.air)T.push([`${T.length?'Or warm':'Warm'} the ${sp} to about ${fv('air',t.air)}`,'Warmer air can hold more water.']);if(!T.length)T.push(['Let drier air in','Open a lower vent or the door for a few minutes.'])}
+ else{if(has('hum'))T.push([`Set the humidifier to ${so.mid}%`,'Keep the temperature where it is.']);if(has('fan'))T.push(['Turn the exhaust fan down one step','It pulls moist air out. Watch the temperature as you do.']);
+  if(!T.length)T.push(['Add moisture to the air','Hang a damp towel by the intake, clear of lights and wires.'])}
+ T.push(['Check again in 30 minutes','Snap your thermometer and see if you’re in the zone.']);return T}
+const movesHTML=a=>`<ol class="snmv">${a.map(([b,w])=>`<li><div><b>${esc(b)}</b>${esc(w)}</div></li>`).join('')}</ol>`;
+/* Shrinking also redraws the photo, which drops its location and every other hidden detail. */
+async function shrinkPhoto(file){let b;try{b=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){b=await new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>ok(im);im.onerror=()=>no(new Error('image'));im.src=u})}
+ const w=b.naturalWidth||b.width,h=b.naturalHeight||b.height,k=Math.min(1,1280/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(b,0,0,c.width,c.height);if(b.close)b.close();
+ let q=.82,d=c.toDataURL('image/jpeg',q);while(d.length>860000&&q>.4){q-=.14;d=c.toDataURL('image/jpeg',q)}return d}
+async function readPhoto(img){const nb=NAT();if(S.offline||navigator.onLine===false)return{error:'network'};if(!CFG.aiEndpoint||!nb||!nb.appUserId)return{error:REL?'other':'preview'};
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),22000);try{const uid=await nb.appUserId();if(!uid)return{error:'network'};
+  const res=await fetch(CFG.aiEndpoint.replace(/\/ai\/insight$/,'/ai/scan'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({v:1,image:img.slice(img.indexOf(',')+1),unit:S.unitF?'F':'C',appUserId:uid,idem:crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}),signal:ctl.signal});
+  const j=await res.json();return j&&j.ok&&j.reading?{reading:j.reading}:{error:(j&&j.error)||'provider'}}catch(e){return{error:'network'}}finally{clearTimeout(tm)}}
+const SNERR={no_display:['No thermometer in that photo','Fill the photo with the display and try again, or type the numbers.'],unreadable:['That one was hard to read','Get closer and tilt away from glare, or type the numbers.'],network:['No connection right now','Type the numbers and you’ll get the same fix.'],not_pro:['You’ve used your free photos','Type the numbers and you’ll get the same fix.'],quota:['That’s all the photos for this week','Type the numbers and you’ll get the same fix.'],preview:['Preview: no AI is called here','Type the numbers to see the fix.'],other:['The photo reader is busy','Type the numbers, or try again in a minute.']};
+const snErr=e=>SNERR[e]||SNERR.other,SNRETRY=['no_display','unreadable','network'];
+/* Turn a server reply into what the screens need. Numbers the two models read differently are marked. */
+function snResult(r){const g=r.reading;if(!g||(g.air==null&&g.rh==null))return{err:g?g.status:r.error};const ck=Array.isArray(g.check)?g.check.filter(k=>k==='air'||k==='rh'):[];return{air:okT(g.air)?g.air:null,rh:okRH(g.rh)?g.rh:null,unit:g.unit,check:ck}}
+let camFor='ob';
+/* A phone short of memory can close the app while its camera is open. The mark lets the welcome pick up where it was. */
+const CAMK='vpd-cam',camMark=on=>{try{on?localStorage.setItem(CAMK,Date.now()):localStorage.removeItem(CAMK)}catch(e){}};
+function camLost(){try{const t=+localStorage.getItem(CAMK);localStorage.removeItem(CAMK);return t>0&&Date.now()-t<6e5}catch(e){return false}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)camMark(false)});
+function openCam(who){camFor=who;S.snapOk=true;save();camMark(true);const c=$('#cam');c.value='';c.click()}
+async function snapOb(file){const o=S.ob;if(!o)return;const id=o.sid=(o.sid||0)+1,live=()=>S.ob===o&&o.sid===id;let img='';Object.assign(o,{air:null,rh:null,conf:false,edited:false,touched:false});
+ try{img=await shrinkPhoto(file)}catch(e){if(live()){o.scan={st:'fail',err:'unreadable'};o.step=1;obRender(1)}return}
+ if(!live())return;o.scan={st:'reading',img};o.step=1;obRender(1);haptic('light');announce('Reading your photo.');const t0=Date.now(),x=snResult(await readPhoto(img));
+ if(!x.err)await new Promise(ok=>setTimeout(ok,Math.max(0,(RM?0:1100)-(Date.now()-t0))));if(!live())return;
+ if(x.err){o.scan={st:'fail',img,err:x.err};haptic('warning');announce(snErr(x.err)[0])}
+ else{if(x.unit)S.unitF=x.unit==='F';o.air=x.air;o.rh=x.rh;o.touched=true;o.conf=true;o.scan={st:'done',img,check:x.check};haptic('success','photo read');announce(`Read ${x.air==null?'no temperature':fv('air',x.air)} and ${x.rh==null?'no humidity':fv('rh',x.rh)}. Check the numbers.`)}
+ obRender(2)}
+async function snapApp(file){const id=Date.now();S.entry={air:null,rh:null,leaf:null,conf:false};S.peek=S.peekLock=false;S.compareAir=false;S.tab='calculate';S.sub='';let img='';
+ try{img=await shrinkPhoto(file)}catch(e){S.snap={id,st:'fail',err:'unreadable',check:[]};render();return}
+ S.snap={id,st:'reading',img,check:[]};render();window.scrollTo(0,0);const x=snResult(await readPhoto(img));if(!S.entry||!S.snap||S.snap.id!==id)return;
+ if(x.err){S.snap={id,st:'fail',img,err:x.err,check:[]};haptic('warning')}else{if(x.unit)S.unitF=x.unit==='F';if(S.entry.air==null)S.entry.air=x.air;if(S.entry.rh==null)S.entry.rh=x.rh;S.entry.conf=true;S.snap={id,st:'done',img,check:x.check};haptic('success','photo read')}
+ render();announce(x.err?snErr(x.err)[0]:'Photo read. Check the numbers, then save.')}
+const camPhoto=(img,run,tag)=>`<div class="sncam${run?' run':''}">${img?`<img src="${img}" alt="Your photo">`:''}<i class="snscan" aria-hidden="true"></i><span class="sntag">${tag}</span></div>`;
+const OBS=['hero','scan','stage','vpd','goal','setup','plan'],obZid=id=>id==='new'||!id?'veg':id;
 const STG_NEW={n:'Not growing yet',d:'Learn your numbers before the first plant goes in',i:'<circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/>'};
 const STG_IC={prop:'<path d="M12 20v-6"/><path d="M12 14c0-3.2 2.1-5.3 5.5-5.5-.2 3.4-2.3 5.5-5.5 5.5zM12 15.5c0-3-2-5-5.2-5.2.2 3.2 2.2 5.2 5.2 5.2z"/>',veg:'<path d="M12 21V7"/><path d="M12 12.5c-3.3-.3-5.4-2.4-5.6-5.7 3.3.2 5.4 2.3 5.6 5.7zM12 9.5c.2-3.3 2.3-5.4 5.6-5.6-.2 3.3-2.3 5.4-5.6 5.6zM12 16.5c2.4-2.2 5-2.8 7.5-1.8-1.5 2.2-4.2 2.9-7.5 1.8z"/>',flower:'<circle cx="12" cy="9" r="2.4"/><path d="M12 14v7M12 6.6V3.8M14.4 9h2.8M9.6 9H6.8M13.7 7.3l2-2M10.3 7.3l-2-2M13.7 10.7l2 2M10.3 10.7l-2 2"/>'};
 const HOW={dial:'<path d="M5.6 18.4a9 9 0 1 1 12.8 0"/><path d="M12 13.5 15.5 8"/>',ab:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',ai:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'};
@@ -1116,59 +1219,67 @@ function obFixText(s,z,v,so){if(!so||!so.ok)return'No humidity level reaches thi
  if(st==='in')return`You’re dialed in. Keep humidity between ${so.lo} and ${so.hi}% at these temperatures.`;
  return`${so.mid>s.rh?'Raise':'Lower'} humidity to about ${so.mid}% to land in your ${z.s.toLowerCase()} zone. Anything from ${so.lo} to ${so.hi}% works.`}
 const obRow=(k,lab)=>{const r=R(k),d=toD(k,S.ob[k]);return`<div class="row"><div class="rh"><label for="obr-${k}">${lab}</label><b id="obv-${k}">${trim(d)}<small>${unitOf(k)}</small></b></div><input type="range" id="obr-${k}" data-ob="${k}" min="${r.min}" max="${r.max}" step="${k==='rh'?1:r.step}" value="${clamp(d,r.min,r.max)}" aria-valuetext="${fv(k,S.ob[k])}"></div>`};
-function obStart(){S.ob={step:0,stage:null,goal:S.goal||null,space:S.space||'tent',leafKnown:S.leafMode!=='unknown',air:EX.air,rh:EX.rh,leaf:EX.leaf,conf:false,touched:false};obZ=null;
+function obStart(){S.ob={step:0,stage:null,goal:S.goal||null,space:S.space||'tent',leafKnown:false,air:EX.air,rh:EX.rh,leaf:EX.leaf,conf:false,touched:false,gear:[...S.gear],scan:null,sid:0};obZ=null;
  closeSheet();const el=$('#ob');el.hidden=false;['#app','#dock','#tabs'].forEach(s=>{$(s).inert=true});document.documentElement.style.overflow='hidden';obRender(1)}
 function obRender(dir){const o=S.ob,el=$('#ob');if(!o)return;const ae=document.activeElement,fid=dir===0&&ae&&el.contains(ae)&&ae.id,nm=OBS[o.step],last=OBS.length-1;
  const prog=`<div class="obp" aria-hidden="true">${OBS.slice(1).map((x,i)=>`<i class="${i+1<=o.step?'on':''}${i+1===o.step&&dir===1?' now':''}"></i>`).join('')}</div>`;
  const top=o.step?`<div class="obt"><button class="obk" id="obBack" data-act="ob-back" aria-label="Back">${BACK}</button>${prog}${o.step<last?'<button class="obs" id="obSkip" data-act="ob-skip">Skip</button>':''}</div>`:'';
  let m='',f='';const fresh=o.stage==='new',zid=obZid(o.stage),z=zone(zid),sp=SPN[o.space]||'space';
  const how=(a,b,c)=>`<ul class="how"><li><i><svg viewBox="0 0 24 24" aria-hidden="true">${HOW.dial}</svg></i><div><b>${a[0]}</b>${a[1]}</div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true">${HOW.ab}</svg></i><div><b>${b[0]}</b>${b[1]}</div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true">${HOW.ai}</svg></i><div><b>${c[0]}</b>${c[1]}</div></li></ul>`;
- if(nm==='hero'){m=`<div class="obhero"><p class="brand">${LOGO}<span>VPD Calculator AI</span></p>${dialArt('oa')}<div class="obchip" id="oaChip"></div><h1 id="obH" tabindex="-1">Dial in your tent.</h1><p class="lead">Too humid or too dry? Get the exact humidity that fixes it.</p></div>`;
-  f=`<button class="pri cta" id="obGo" data-act="ob-next">Set up my grow</button><p class="trust">No account. Works offline. Your readings stay on your phone.</p>`}
- else if(nm==='vpd'){m=`<h1 id="obH" tabindex="-1">Meet VPD, your plants’ thirst meter</h1><p class="lead">Vapor pressure deficit is how hard the air pulls water out of leaves. Temperature and humidity set it together.</p>
-<ul class="vz"><li class="vzr lo"><b>Too humid</b><span>Plants drink slowly, and damp air invites mold.</span></li><li class="vzr in"><b>In the zone</b><span>Plants drink, feed and grow at a steady pace.</span></li><li class="vzr hi"><b>Too dry</b><span>Leaves lose water faster than roots can replace it.</span></li></ul>
-<p class="oq">What you get</p>${how(['Your VPD in one glance','Enter temperature and humidity. We do the math.'],['The exact fix','The humidity or temperature that puts you back in zone.'],['Progress you can see','Multi-tent tracking, weekly recaps and AI insights.'])}`;
+ if(nm==='hero'){const s=smp(),zf=zone('flower'),fx=solve({...s,leaf:null,_e:1},zf),a=fv('air',s.air);
+  m=`<div class="obhero sn"><p class="brand">${LOGO}<span>VPD Calculator AI</span></p><div class="sndemo" role="img" aria-label="Example: a phone photo of a thermometer. AI reads ${a} and ${s.rh}% humidity, and the app answers: too humid for flower, set humidity to ${fx.mid}%."><div class="sncam" id="hc">${camScene()}<i class="snscan"></i><span class="sntag">Example</span><b class="snnum" id="hcA" style="top:22%">${a}</b><b class="snnum" id="hcH" style="top:56%">${s.rh}%</b></div><div class="snres" id="hcR"><p>AI is reading the display…</p><div><span>Too humid for flower</span><b>Set humidity to ${fx.mid}%</b></div></div></div><h1 id="obH" tabindex="-1">Snap it. Get the fix.</h1><p class="lead">Point your camera at your thermometer. AI tells you what to change.</p></div>`;
+  f=`<button class="pri cta" id="obGo" data-act="ob-snap">${CAM}Snap my thermometer</button><button class="snsec" id="obTry" data-act="ob-sample">Try it with an example</button><p class="trust">Your photo goes to an AI service to be read. No copy is kept.</p>`}
+ else if(nm==='scan'){const sc=o.scan||{st:'sample'},ck=sc.check||[],e=sc.st==='fail'?snErr(sc.err):null,ok=okT(o.air)&&okRH(o.rh),
+   fld=(k,lab)=>{const bad=ck.includes(k),v=o[k],miss=sc.st==='done'&&v==null;return`<div class="${sc.st==='done'&&dir===2?'snpop ':''}${bad||miss?'snck':''}"><label for="os-${k}">${lab}</label><span class="nf"><input class="num" id="os-${k}" data-os="${k}" inputmode="decimal" autocomplete="off" value="${v==null?'':trim(toD(k,v))}" placeholder="—" aria-describedby="oe-${k}"><span class="u">${unitOf(k)}</span></span><p class="err" id="oe-${k}" ${bad||miss?'':'hidden'}>${miss?'Type this one':'Look twice at this one'}</p></div>`},
+   flds=`<div class="snrd">${fld('air','Temperature')}${fld('rh','Humidity')}</div>`,un=sc.st==='done'?'':`<div class="snu"><div class="segc" role="group" aria-label="Temperature unit"><button id="ou-f" data-act="ob-unit" data-arg="f" aria-pressed="${S.unitF}">°F</button><button id="ou-c" data-act="ob-unit" data-arg="c" aria-pressed="${!S.unitF}">°C</button></div></div>`;
+  const go=(t,x='')=>`<button class="pri cta" id="obGo" data-act="ob-next" ${ok?'':'disabled'}>${t}</button>${x}`,again=t=>`<button class="snsec" id="obAgain" data-act="ob-snap">${t}</button>`;
+  if(sc.st==='reading'){m=`<h1 id="obH" tabindex="-1">Reading your thermometer</h1><p class="lead">This takes a few seconds.</p>${camPhoto(sc.img,true,'AI is reading the display')}`;f='<button class="snsec" id="obType" data-act="ob-type">Type it in instead</button>'}
+  else if(sc.st==='done'){m=`<h1 id="obH" tabindex="-1">Is this right?</h1><p class="lead">Tap a number to change it.</p>${camPhoto(sc.img,false,'Read by AI from your photo')}${flds}`;f=go('Yes, that’s right',again('Take another photo'))}
+  else if(sc.st==='fail'){m=`<h1 id="obH" tabindex="-1">${e[0]}</h1><p class="lead">${e[1]}</p>${sc.img?camPhoto(sc.img,false,'Your photo'):''}${flds}${un}`;f=go('Use these numbers',SNRETRY.includes(sc.err)?again('Take another photo'):'')}
+  else if(sc.st==='type'){m=`<h1 id="obH" tabindex="-1">What does it read?</h1><p class="lead">Copy the numbers from your thermometer and hygrometer.</p>${flds}${un}`;f=go('Use these numbers',again('Snap it instead'))}
+  else{m=`<h1 id="obH" tabindex="-1">Here’s an example</h1><p class="lead">Keep these numbers, or type what your ${sp} reads now.</p><div class="sncam">${camScene().replace(/class="snbk"/g,'class="snbk on"')}<span class="sntag">Example</span></div>${flds}${un}<label class="chk" id="obReal" ${o.edited?'':'hidden'}><input type="checkbox" id="ob-conf" ${o.conf?'checked':''}><span>These are real readings from my ${sp}</span></label>`;f=go('Use these numbers',again('Snap my thermometer'))}}
+ else if(nm==='vpd'){const s=obSetup(),v=obV(s),st=zstat(v,z)||'in',nz=fresh?'most young plants':z.g,row=(k,c,b,x)=>`<li class="vzr ${c}${st===k?' me':''}"${st===k?' aria-current="true"':''}><b>${b}${st===k?'<em>You’re here</em>':''}</b><span>${x}</span></li>`;
+  m=`<h1 id="obH" tabindex="-1">${st==='in'?`Right in the zone for ${nz}`:`Too ${st==='low'?'humid':'dry'} for ${nz}`}</h1>${dialArt('od')}<div class="obchip" id="odChip" hidden></div><p class="obfx" id="odFix" style="text-align:center"></p>
+<ul class="vz now">${row('low','lo','Too humid','Plants drink slowly, and damp air invites mold.')}${row('in','in','In the zone','Plants drink, feed and grow at a steady pace.')}${row('high','hi','Too dry','Leaves lose water faster than roots can replace it.')}</ul><p class="note">VPD is how hard the air pulls water out of leaves. Temperature and humidity set it together.</p>`;
   f=`<button class="pri cta" id="obGo" data-act="ob-next">Continue</button>`}
- else if(nm==='stage'){m=`<h1 id="obH" tabindex="-1">What are you growing?</h1><p class="lead">We’ll set your target zone. Change it anytime.</p>
+ else if(nm==='stage'){m=`<h1 id="obH" tabindex="-1">What are you growing?</h1><p class="lead">The right humidity depends on the stage.</p>
 <div role="radiogroup" aria-label="What you’re growing">${['prop','veg','flower'].map(id=>{const zz=zone(id),st=STAGES[id];return`<button role="radio" class="oc" id="obs-${id}" data-act="ob-stage" data-arg="${id}" aria-checked="${o.stage===id}" aria-labelledby="obs-${id}-n" aria-describedby="obs-${id}-x obs-${id}-d"><span class="oci"><svg viewBox="0 0 24 24" aria-hidden="true">${STG_IC[id]}</svg></span><span class="ocm"><b id="obs-${id}-n">${st.n}</b><span id="obs-${id}-d">${st.d}</span></span><span class="ocx" id="obs-${id}-x">${zr(zz)}${mbar(zz)}</span></button>`}).join('')}<button role="radio" class="oc" id="obs-new" data-act="ob-stage" data-arg="new" aria-checked="${fresh}" aria-labelledby="obs-new-n" aria-describedby="obs-new-d"><span class="oci"><svg viewBox="0 0 24 24" aria-hidden="true">${STG_NEW.i}</svg></span><span class="ocm"><b id="obs-new-n">${STG_NEW.n}</b><span id="obs-new-d">${STG_NEW.d}</span></span></button></div>
 <p class="note">Leaf VPD ranges many indoor growers start from. Your plants may like a little more or less.</p>`;
-  f=`<button class="pri cta" id="obGo" data-act="ob-next" ${o.stage?'':'disabled'}>Continue</button>`}
+  f=`<button class="pri cta" id="obGo" data-act="ob-next" ${o.stage?'':'disabled'}>Show me the fix</button>`}
  else if(nm==='goal'){m=`<h1 id="obH" tabindex="-1">${fresh?'What matters most to you?':'What matters most this run?'}</h1><p class="lead">We’ll shape your plan around it.</p>
 <div role="radiogroup" aria-label="Your goal">${Object.entries(GOALS).map(([id,g])=>`<button role="radio" class="oc" id="obg-${id}" data-act="ob-goal" data-arg="${id}" aria-checked="${o.goal===id}" aria-labelledby="obg-${id}-n" aria-describedby="obg-${id}-d"><span class="oci"><svg viewBox="0 0 24 24" aria-hidden="true">${g.i}</svg></span><span class="ocm"><b id="obg-${id}-n">${g.n}</b><span id="obg-${id}-d">${g.d}</span></span></button>`).join('')}</div>`;
   f=`<button class="pri cta" id="obGo" data-act="ob-next" ${o.goal?'':'disabled'}>Continue</button>`}
- else if(nm==='setup'){m=`<h1 id="obH" tabindex="-1">Tell us about your setup</h1><p class="lead">So every number matches your gear.</p>
+ else if(nm==='setup'){m=`<h1 id="obH" tabindex="-1">What do you have to work with?</h1><p class="lead">So every step uses your own gear.</p>
 <p class="oq" id="oqS">${fresh?'Where will you grow?':'Where do you grow?'}</p><div class="ogrid" role="radiogroup" aria-labelledby="oqS">${Object.entries(SPACES).map(([id,s])=>`<button role="radio" class="oc" id="osp-${id}" data-act="ob-space" data-arg="${id}" aria-checked="${o.space===id}" aria-label="${s.n}"><span class="oci"><svg viewBox="0 0 24 24" aria-hidden="true">${s.i}</svg></span><b>${s.n}</b></button>`).join('')}</div>
-<p class="oq" id="oqU">Temperature unit</p><div class="segc wide" role="group" aria-labelledby="oqU"><button id="ou-f" data-act="ob-unit" data-arg="f" aria-pressed="${S.unitF}">°F</button><button id="ou-c" data-act="ob-unit" data-arg="c" aria-pressed="${!S.unitF}">°C</button></div>
-<p class="oq" id="oqL">Do you measure leaf temperature?</p><div role="radiogroup" aria-labelledby="oqL"><button role="radio" class="oc" id="olk-y" data-act="ob-leaf" data-arg="y" aria-checked="${o.leafKnown}" aria-labelledby="olk-y-n" aria-describedby="olk-y-d"><span class="ocm"><b id="olk-y-n">Yes, with an infrared thermometer</b><span id="olk-y-d">Most accurate: true leaf VPD.</span></span></button><button role="radio" class="oc" id="olk-n" data-act="ob-leaf" data-arg="n" aria-checked="${!o.leafKnown}" aria-labelledby="olk-n-n" aria-describedby="olk-n-d"><span class="ocm"><b id="olk-n-n">Not yet, use air only</b><span id="olk-n-d">You’ll see air VPD. Add leaf temperature anytime.</span></span></button></div>`;
-  f=`<button class="pri cta" id="obGo" data-act="ob-next">Continue</button>`}
- else if(nm==='reading'){m=`<h1 id="obH" tabindex="-1">${fresh?`What does your ${sp} read now?`:`What’s your ${sp} reading?`}</h1><p class="lead">${fresh?'No plants yet? The air in your space still tells you what to fix first.':'Match your thermometer and hygrometer, or keep our example.'}</p>${dialArt('od')}<div class="obchip" id="odChip"></div>
-<div class="obr">${obRow('air','Air temperature')}${obRow('rh','Humidity')}${o.leafKnown?obRow('leaf','Leaf temperature'):''}</div><p class="obfx" id="odFix"></p>
-<label class="chk"><input type="checkbox" id="ob-conf" ${o.conf?'checked':''}><span>These are real readings from my ${sp}</span></label>`;
+<p class="oq">Your gear <span class="opt">tap all you have</span></p>${gearBtns('ob-gear',o.gear)}
+<p class="oq" id="oqL">Do you measure leaf temperature?</p><div role="radiogroup" aria-labelledby="oqL"><button role="radio" class="oc" id="olk-n" data-act="ob-leaf" data-arg="n" aria-checked="${!o.leafKnown}" aria-labelledby="olk-n-n" aria-describedby="olk-n-d"><span class="ocm"><b id="olk-n-n">Not yet, use air only</b><span id="olk-n-d">Add leaf temperature anytime.</span></span></button><button role="radio" class="oc" id="olk-y" data-act="ob-leaf" data-arg="y" aria-checked="${o.leafKnown}" aria-labelledby="olk-y-n" aria-describedby="olk-y-d"><span class="ocm"><b id="olk-y-n">Yes, with an infrared thermometer</b><span id="olk-y-d">Most accurate: true leaf VPD.</span></span></button></div>${o.leafKnown?`<div class="obr">${obRow('leaf','Leaf temperature')}</div>`:''}`;
   f=`<button class="pri cta" id="obGo" data-act="ob-next">See my plan</button>`}
- else{const s=obSetup(),v=obV(s),so=solve(s,z);m=`<h1 id="obH" tabindex="-1">${fresh?'Your starter plan is ready':`Your ${esc(z.s.toLowerCase())} plan is ready`}</h1><p class="lead">Your zone, and the humidity that hits it.</p>
-${so&&so.ok?`<p class="pbig"><b id="obT">${so.mid}%</b><span>your target humidity at ${fv('air',s.air)}</span></p>`:''}<div class="plan3">${o.goal?`<div class="pr"><span>Your goal</span><b>${GOALS[o.goal].n}</b></div>`:''}<div class="pr"><span>Target leaf VPD</span><b>${zr(z)}</b></div><div class="pr"><span>Humidity at ${fv('air',s.air)}</span><b>${so&&so.ok?`${so.lo} to ${so.hi}%`:'Out of reach'}</b></div><div class="pr"><span>Right now${s.leaf==null?' (air VPD)':''}</span><b>${k2(v)} kPa ${zChip(v,z)}</b></div><p class="tip">${esc(obFixText(s,z,v,so))}</p></div>
-<p class="oq">How we keep you dialed in</p>${how(['Check in seconds','One glance tells you if you’re in zone.'],['Know the fix before you touch a knob','See what a new humidity or temperature does first.'],['See what changed','AI explains the difference between readings and recaps your week.'])}`;
+ else{const s=obSetup(),v=obV(s),so=solve(s,z);m=`<h1 id="obH" tabindex="-1">${fresh?'Your starter plan is ready':`Your ${esc(z.s.toLowerCase())} plan is ready`}</h1>
+${so&&so.ok?`<p class="pbig"><b id="obT">${so.mid}%</b><span>your target humidity at ${fv('air',s.air)}${zstat(v,z)==='in'?'':`, from ${trim(s.rh)}% now`}</span></p>`:''}
+<p class="oq">Do this, in this order</p>${movesHTML(moves(s,z,o.gear,v))}
+<div class="plan3">${o.goal?`<div class="pr"><span>Your goal</span><b>${GOALS[o.goal].n}</b></div>`:''}<div class="pr"><span>Target leaf VPD</span><b>${zr(z)}</b></div><div class="pr"><span>Right now${s.leaf==null?' (air VPD)':''}</span><b>${k2(v)} kPa ${zChip(v,z)}</b></div></div>
+<p class="oq">How we keep you dialed in</p>${how(['Snap it any time','AI reads your thermometer and you get the next step.'],['Try a change first','See what a new humidity or temperature does before you touch a knob.'],['See what changed','AI explains the difference between readings and recaps your week.'])}`;
   f=`<button class="pri cta" id="obGo" data-act="ob-next">Start dialing in</button>`}
  el.innerHTML=`<div class="obw">${top}<div class="obm" id="obm">${m}</div><div class="obf">${f}</div></div>`;
- if(dir!==0){el.scrollTop=0;if(!RM&&$('#obm').animate)$('#obm').animate([{opacity:0,transform:`translateX(${dir<0?-24:24}px)`},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'})}
+ if(dir!==0){el.scrollTop=0;if(!RM&&dir!==2&&$('#obm').animate)$('#obm').animate([{opacity:0,transform:`translateX(${dir<0?-24:24}px)`},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'})}
  const fe=fid&&document.getElementById(fid);if(fe)fe.focus({preventScroll:true});else $('#obH').focus({preventScroll:true});
- if(nm==='hero'&&dir!==0)heroAnim();if(nm==='plan'&&dir===1)planAnim();else if(dir===1)enter('.obm .oc,.obm .obr .row,.obm .vzr,.obm .how li',el);if(nm==='reading'){if(dir===0){const a=$('#od');a.classList.add('still');obUpd();a.getBoundingClientRect();a.classList.remove('still')}else setTimeout(obUpd,RM?0:120)}}function planAnim(){const el=$('#ob');if(RM||S.demo)return;const b=$('#obT');if(b){const to=parseInt(b.textContent,10),fr=Math.round(S.ob.rh),t0=performance.now(),f=t=>{if(!b.isConnected)return;const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);b.textContent=Math.round(fr+(to-fr)*e)+'%';if(p<1)requestAnimationFrame(f)};b.textContent=fr+'%';requestAnimationFrame(f)}enter('.plan3 .pr,.plan3 .tip,.how li',el)}
-function heroAnim(){const z=zone('veg'),hi=1.46,ok=.98;setArt('oa',null,null);
- if(RM||/^#shot-/.test(location.hash)){setArt('oa',ok,z);$('#oa-v').textContent=k2(ok);$('#oaChip').innerHTML=zChip(ok,z);$('#oa').classList.add('inz');return}
- setTimeout(()=>{if(!$('#oa'))return;setArt('oa',hi,z);countUp($('#oa-v'),0,hi,900)},250);
- setTimeout(()=>{if(!$('#oa'))return;$('#oaChip').innerHTML=zChip(hi,z);reveal($('#oaChip'))},1350);
- setTimeout(()=>{if(!$('#oa'))return;setArt('oa',ok,z);countUp($('#oa-v'),hi,ok,900)},2200);
- setTimeout(()=>{if(!$('#oa'))return;$('#oaChip').innerHTML=zChip(ok,z);reveal($('#oaChip'));$('#oa').classList.add('inz')},3150)}
+ if(nm==='hero'&&dir!==0)heroAnim();if(nm==='plan'&&dir===1)planAnim();else if(dir===1)enter('.obm .oc,.obm .obr .row,.obm .vzr,.obm .snrd>div,.obm .how li',el);if(nm==='vpd'){if(dir===0){const a=$('#od');a.classList.add('still');obUpd();a.getBoundingClientRect();a.classList.remove('still')}else setTimeout(obUpd,RM?0:120)}}function planAnim(){const el=$('#ob');if(RM||S.demo)return;const b=$('#obT');if(b){const to=parseInt(b.textContent,10),fr=Math.round(S.ob.rh),t0=performance.now(),f=t=>{if(!b.isConnected)return;const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);b.textContent=Math.round(fr+(to-fr)*e)+'%';if(p<1)requestAnimationFrame(f)};b.textContent=fr+'%';requestAnimationFrame(f)}enter('.snmv li,.plan3 .pr,.how li',el)}
+/* The opening example: the photo is scanned, both numbers lock on, and the fix slides up. */
+function heroAnim(){const on=id=>{const e=$('#'+id);if(e)e.classList.add('on')},c=$('#hc');if(!c)return;
+ if(RM||/^#shot-/.test(location.hash)){['snA','snB','hcA','hcH','hcR'].forEach(on);return}
+ const at=(ms,fn)=>setTimeout(()=>{if($('#hc')===c)fn()},ms);
+ at(500,()=>{c.classList.add('run')});at(1500,()=>{on('snA');on('hcA')});at(2050,()=>{on('snB');on('hcH')});at(2650,()=>{c.classList.remove('run');on('hcR')})}
 let obZ=null;
-function obUpd(){if(!S.ob||!$('#od'))return;const s=obSetup(),z=zone(obZid(S.ob.stage)),v=obV(s),so=solve(s,z),c=$('#odChip'),h=zChip(v,z),st=zstat(v,z);setArt('od',v,z);$('#od-v').textContent=k2(v);$('#od-l').textContent=s.leaf!=null?'Leaf VPD':'Air VPD';
+function obUpd(){if(!S.ob||!$('#od'))return;const s=obSetup(),z=zone(obZid(S.ob.stage)),v=obV(s);if(v==null)return;const so=solve(s,z),c=$('#odChip'),h=zChip(v,z),st=zstat(v,z);setArt('od',v,z);$('#od-v').textContent=k2(v);$('#od-l').textContent=s.leaf!=null?'Leaf VPD':'Air VPD';
  if(c.innerHTML!==h)c.innerHTML=h;$('#od').classList.toggle('inz',st==='in');$('#odFix').textContent=obFixText(s,z,v,so);
  if(obZ&&st&&st!==obZ){if(st==='in'){haptic('success','entered your zone');settle($('#od-zb'))}else if(obZ==='in')haptic('warning','left your zone')}obZ=st}
 function obHide(){const el=$('#ob');el.hidden=true;el.innerHTML='';document.documentElement.style.overflow='';['#app','#dock','#tabs'].forEach(s=>{$(s).inert=false})}
 function obFinish(){const o=S.ob;if(!o)return;S.stage=obZid(o.stage);S.newGrower=o.stage==='new';S.goal=o.goal||S.goal||null;S.space=o.space;if(S.rooms.length===1&&/^Room \d+$/.test(S.rooms[0].name))S.rooms[0].name=SPACES[o.space].n;
  S.leafMode=o.leafKnown?'measured':'unknown';
- if(o.touched||o.conf){const s={air:o.air,rh:o.rh,leaf:o.leafKnown?o.leaf:null,ppfd:null,hours:null};S.pairIds=null;S.compareAir=false;
+ S.gear=o.gear.slice();
+ if((o.touched||o.conf)&&okT(o.air)&&okRH(o.rh)){const s={air:o.air,rh:o.rh,leaf:o.leafKnown?o.leaf:null,ppfd:null,hours:null};S.pairIds=null;S.compareAir=false;
   if(o.conf){const row={id:'m'+Date.now().toString(36),at:Date.now(),room:S.room,air:s.air,rh:s.rh,leaf:s.leaf};S.rows=[row,...S.rows].slice(0,MAXROWS);S.base={...s};S.cand={...s};S.baseKind='measured';S.baseAt=row.at;haptic('success')}
-  else{S.base={...s};S.cand={...s};S.baseKind='locked';S.baseAt=null}}
+  else{S.base={...s};S.cand={...s};S.baseKind=o.edited?'locked':'example';S.baseAt=null}}
  S.onboarded=true;S.ob=null;S.tab='calculate';S.sub='';save();
  obHide();
  try{history.replaceState(null,'','#calculate')}catch(e){}render();window.scrollTo(0,0);setTimeout(()=>{if(S.pro){$('#view h1')?.focus();toast(`You’re set. The shaded arc on the dial is your ${zone().s} zone.`)}else openPay('onboard')},RM?0:280)}
@@ -1178,8 +1289,9 @@ function openSheet(html,cls){const a=document.activeElement;openerId=(Date.now()
 function closeSheet(){const sc=$('#scrim');if(sc.hidden)return;if(sc.querySelector('.pw')&&!sc.querySelector('.pwd')&&!S.pro&&!S.demo)return;const wasOb=S.payFeat==='onboard'&&!!sc.querySelector('.pw');sc.hidden=true;sc.innerHTML='';sc.className='scrim';S.payFeat='';['#app','#dock','#tabs'].forEach(s=>{$(s).inert=false});const o=openerId&&document.getElementById(openerId);(o||$('#view h1')||$('#view')).focus({preventScroll:!!o});openerId='';
  if(wasOb)toast(`You’re set. The shaded arc on the dial is your ${zone().s} zone.`);taskDone&&maybeReview()}
 const FEAT={ai:'AI explanations',room:'more rooms',export:'export',compare:'room comparison',settings:'Pro'};
-const PWI={ai:HOW.ai,week:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h2M14 14.5h2"/>',rooms:'<rect x="3.5" y="4" width="7" height="7" rx="2"/><rect x="13.5" y="4" width="7" height="7" rx="2"/><rect x="3.5" y="13" width="7" height="7" rx="2"/><rect x="13.5" y="13" width="7" height="7" rx="2"/>',hist:'<path d="M12 4v10M8 10l4 4 4-4"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/>'};
-const PWH={onboard:z=>[S.newGrower?'Start your first grow dialed in.':(GOALS[S.goal]&&GOALS[S.goal].p)||(z.id==='prop'?'Stay dialed in from clone to harvest.':'Stay dialed in until harvest.'),'Pro remembers every reading and tells you what changed and why.'],
+const PWI={cam:'<path d="M4 8.5h3.2L9 6h6l1.8 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.4" r="3.4"/>',ai:HOW.ai,week:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h2M14 14.5h2"/>',rooms:'<rect x="3.5" y="4" width="7" height="7" rx="2"/><rect x="13.5" y="4" width="7" height="7" rx="2"/><rect x="3.5" y="13" width="7" height="7" rx="2"/><rect x="13.5" y="13" width="7" height="7" rx="2"/>',hist:'<path d="M12 4v10M8 10l4 4 4-4"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/>'};
+const PWH={onboard:z=>[S.newGrower?'Start your first grow dialed in.':(GOALS[S.goal]&&GOALS[S.goal].p)||(z.id==='prop'?'Stay dialed in from clone to harvest.':'Stay dialed in until harvest.'),'Snap your thermometer and know what to change, every day of the grow.'],
+ snap:()=>['Snap it. Get the fix.','AI reads your thermometer and tells you what to change first.'],
  ai:()=>['Know exactly what changed.','Pro compares two readings and explains the difference in plain words.'],
  room:()=>['Every tent, side by side.','Track each tent or room and spot the one that’s drifting.'],
  export:()=>['Keep your whole grow log.','Pro keeps every reading and exports it as CSV.']};
@@ -1188,8 +1300,8 @@ function paySheet(){const el=S.elig==='eligible',un=S.elig==='unknown',tr=el||un
  wk=money(PRICES.year.n/52,PRICES.year.c),off=Math.floor((1-PRICES.year.n/(PRICES.week.n*52))*100),
  dd=n=>new Date(Date.now()+n*DAY).toLocaleDateString(undefined,{month:'long',day:'numeric'}),end=dd(3),rem=dd(2),ios=S.plat==='ios',
  acct=ios?'Apple Account':'Google Play',by=ios?'at least 24 hours before':'before then',cancel=ios?'Cancel anytime in Settings under your name, then Subscriptions.':'Cancel anytime in Google Play under Payments and subscriptions.',
- [hd,sb]=(PWH[S.payFeat]||PWH.onboard)(zone()),zz=zone(),sol=solve(S.cand,zz),pp=`<p class="pwp">Your ${esc(zz.id==='custom'?'custom':S.newGrower&&zz.id==='veg'?'starter':zz.s.toLowerCase())} plan: ${sol&&sol.ok?`aim for ${sol.mid}% humidity`:zr(zz)}</p>`,
- ben=[['ai','Leaf VPD & exact humidity fix','Stage zones and the exact RH to aim for in seconds.'],['week','AI explains what changed','Clear recaps from your numbers. Zero-retention privacy.'],['rooms','Every tent side by side','Track every grow space and spot climate swings early.'],['hist','Full grow log & CSV export','Week-in-zone history, notes, and offline storage.']],
+ [hd,sb]=(PWH[S.payFeat]||PWH.onboard)(zone()),zz=zone(),sol=solve(S.cand,zz),pp=`<p class="pwp">Your ${esc(zz.id==='custom'?'custom':S.newGrower&&zz.id==='veg'?'starter':zz.s.toLowerCase())} plan: ${sol&&sol.ok?`${S.baseKind==='measured'&&zstat(cmp().c,zz)!=='in'?`${trim(S.cand.rh)}% now, `:''}aim for ${sol.mid}% humidity`:zr(zz)}</p>`,
+ ben=[['cam','Snap your thermometer','AI reads it. You get the exact humidity to set and what to change first.'],['week','AI explains what changed','Clear recaps from your numbers. Zero-retention privacy.'],['rooms','Every tent side by side','Track every grow space and spot climate swings early.'],['hist','Full grow log & CSV export','Week-in-zone history, notes, and offline storage.']],
  p2=(id,name,sub,big,perl,badge)=>`<button role="radio" id="pl-${id}" class="p2" data-act="plan" data-arg="${id}" aria-checked="${S.plan===id}" aria-label="${name}, ${big} ${perl}" aria-describedby="pl-${id}-d">${badge?`<span class="bdg">${badge}</span>`:''}<span class="rd" aria-hidden="true"></span><span class="pm"><b>${name}</b><span id="pl-${id}-d">${sub}${badge?`<span class="sr">. ${badge}</span>`:''}</span></span><span class="pp"><b>${big}</b><span>${perl}</span></span></button>`;
  return`<div class="pwt"><div class="pwbar">${S.pro?'<button class="pwx" id="payClose" data-act="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>':'<span></span>'}${REL?'':'<span class="pwv">Preview</span>'}<button class="link pwr" id="prstTop" data-act="pinfo" data-arg="restore">Restore</button></div>${dialArt('pa')}<h2 class="pwh" id="shT" tabindex="-1">${esc(hd)}</h2><p class="pws">${esc(sb)}</p>${pp}</div>
 <div class="pwb"><ul class="ben">${ben.map(([i,b,s])=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${PWI[i]}</svg></i><div><b>${b}</b><span>${s}</span></div></li>`).join('')}</ul>
@@ -1219,7 +1331,7 @@ function infoSheet(a){return`<div class="sh"><h2 id="shT" tabindex="-1">${{manag
 
 /* ---------- actions ---------- */
 function goTab(t){S.tab=t;S.sub='';S.peek=S.peekLock=S.hold=false;try{history.replaceState(null,'','#'+t)}catch(e){}render();window.scrollTo(0,0);enter('#view>*');const h=$('#view h1');h&&h.focus({preventScroll:true})}
-function startEntry(){S.entry={air:null,rh:null,leaf:null,conf:false};S.peek=S.peekLock=false;S.compareAir=false;if(S.tab!=='calculate'){S.tab='calculate';S.sub='';try{history.replaceState(null,'','#calculate')}catch(e){}}render();window.scrollTo(0,0);$('#e-air').focus()}
+function startEntry(){S.snap=null;S.entry={air:null,rh:null,leaf:null,conf:false};S.peek=S.peekLock=false;S.compareAir=false;if(S.tab!=='calculate'){S.tab='calculate';S.sub='';try{history.replaceState(null,'','#calculate')}catch(e){}}render();window.scrollTo(0,0);$('#e-air').focus()}
 function completeComparison(){if(sameSetup(S.base,S.cand))return;const sig=JSON.stringify([S.base,S.cand,S.leafMode]);if(sig===S.lastSig)return;S.lastSig=sig;S.comps++;const d=dkey(Date.now());if(!S.days.includes(d))S.days.push(d);S.days=S.days.slice(-90);taskDone=true;save();maybeReview()}
 function maybeReview(){if(!taskDone)return;clearTimeout(rvT);rvT=setTimeout(()=>{const idle=S.tab==='calculate'&&!S.entry&&!S.peek&&!dragging&&!S.ob&&$('#scrim').hidden&&Date.now()-lastAct>=1400&&!document.querySelector('#toast .bad');
  if(!idle){if(S.tab==='calculate')maybeReview();return}taskDone=false;const now=Date.now(),last=S.reviews.length?Math.max(...S.reviews):0,since=last?(now-last)/DAY:9999,yr=S.reviews.filter(t=>now-t<365*DAY).length,win=now-winAt<120000&&zstat(cmp().c)==='in',neg=now-(S.badAt||0)<DAY||now-(S.repAt||0)<30*DAY||!!S.offline||!!S.storageOff;
@@ -1230,7 +1342,7 @@ function saveEntry(){const e=S.entry;if(!(entryValid()&&e.conf))return;pushUndo(
  if(!save()){S.rows=prev;undoStack.pop();toast('Couldn’t save on this device. Nothing was written.',false,true);log('storage','write failed, nothing saved');return}
  S.base={air:row.air,rh:row.rh,leaf:row.leaf,ppfd:null,hours:null};S.cand={...S.base};S.baseKind='measured';S.baseAt=row.at;S.pairIds=null;S.leafMode=row.leaf==null?'unknown':'measured';save();haptic('success');taskDone=true;if(zstat(cmp().c)==='in')winAt=Date.now();maybeReview();
  const b=$('#saveBtn');if(b){b.classList.add('done');b.innerHTML=CHECK+'<span>Saved</span>'}announce('Reading saved on this device.');
- setTimeout(()=>{S.entry=null;render();const w=$('#h-calc');w&&w.focus({preventScroll:true});toast(S.demo?'Saved for this screenshot scene only.':'Reading saved on this device.',true)},RM?0:470)}
+ setTimeout(()=>{S.entry=null;S.snap=null;render();const w=$('#h-calc');w&&w.focus({preventScroll:true});toast(S.demo?'Saved for this screenshot scene only.':'Reading saved on this device.',true)},RM?0:470)}
 function entryValid(){const e=S.entry;return!!e&&okT(e.air)&&okRH(e.rh)&&(e.leaf==null||okT(e.leaf))&&!document.querySelector('[data-e][aria-invalid]')}
 function updSave(){const b=$('#saveBtn');if(b&&!b.classList.contains('done'))b.disabled=!(entryValid()&&S.entry.conf)}
 function copySummary(){const t=shareText(),fail=()=>{S.showText=true;render();const x=$('#shareTxt');if(x){x.focus();x.select()}toast('Copying is blocked here. The text is selected below so you can copy it.')};
@@ -1251,7 +1363,7 @@ const ACT={
  undo:()=>undo(),
  orig:()=>{S.peekLock=!S.peekLock;S.peek=S.peekLock;haptic('selection');const b=$('#t-orig');b&&b.setAttribute('aria-pressed',String(S.peekLock));upd();announce(S.peek?'Showing original.':spoken())},
  why:()=>{if(!S.peek&&!S.entry&&!sameSetup(S.base,S.cand))replay();announce(spoken())},
- 'entry-cancel':()=>{S.entry=null;render();($('#p-entry')||$('#p-add')||$('#h-calc')).focus()},
+ 'entry-cancel':()=>{S.entry=null;S.snap=null;render();($('#p-entry')||$('#p-add')||$('#h-calc')).focus()},
  'entry-save':()=>saveEntry(),
  tool:a=>{if(S.toolSub===a)return;S.toolSub=a;save();haptic('selection');render()},
  map:a=>{const[t,r]=String(a).split('|').map(Number);if(!okT(t)||!okRH(r))return;pushUndo();const c=S.cand,off=S.leafMode==='measured'&&c.leaf!=null?c.air-c.leaf:null;
@@ -1277,14 +1389,20 @@ const ACT={
   if(r&&r.active){const trial=S.elig==='eligible';S.pro=true;S.elig='ineligible';save();haptic('success','purchase');if(trial&&S.plan!=='life'&&CFG.trialReminder&&nb.trialReminder){const pl=PRICES[S.plan==='year'?'year':'week'];nb.trialReminder(Date.now()+2*DAY,`${pl.s}/${S.plan==='year'?'year':'week'}`).catch(()=>{})}const sh=$('#scrim .sheet');sh.innerHTML=payDone();sh.scrollTop=0;$('#shT').focus();log('purchase',S.plan);render()}
   else if(!(r&&r.cancelled)){haptic('warning');$('#payNote').textContent=r&&r.pending?'Your purchase is waiting for approval. Pro opens as soon as it goes through.':'The purchase didn’t finish. Try again, or tap Restore if you already subscribed.'}return}
  S.pro=true;save();haptic('success');const sh=$('#scrim .sheet');sh.innerHTML=payDone();sh.scrollTop=0;$('#shT').focus();log('purchase','Preview only: nothing was charged');render()},
- 'ob-next':()=>{const o=S.ob;if(!o)return;const nm=OBS[o.step];if(nm==='stage'&&!o.stage)return;if(nm==='goal'&&!o.goal)return;if(nm==='plan'){obFinish();return}o.step++;if(OBS[o.step]==='plan')haptic('success','plan ready');else haptic('light');obRender(1)},
- 'ob-back':()=>{const o=S.ob;if(!o||!o.step)return;o.step--;obRender(-1)},
+ 'ob-next':()=>{const o=S.ob;if(!o)return;const nm=OBS[o.step];if(nm==='scan'&&(!okT(o.air)||!okRH(o.rh)||(o.scan&&o.scan.st==='reading')))return;if(nm==='stage'&&!o.stage)return;if(nm==='goal'&&!o.goal)return;if(nm==='plan'){obFinish();return}o.step++;if(OBS[o.step]==='plan')haptic('success','plan ready');else haptic('light');obRender(1)},
+ 'ob-back':()=>{const o=S.ob;if(!o||!o.step)return;o.sid++;o.step--;obRender(-1)},
+ 'ob-snap':()=>{if(S.ob)openCam('ob')},
+ 'ob-sample':()=>{const o=S.ob;if(!o)return;o.sid++;Object.assign(o,smp(),{conf:false,edited:false,touched:!S.onboarded});o.scan={st:'sample'};o.step=1;haptic('light');obRender(1)},
+ 'ob-type':()=>{const o=S.ob;if(!o)return;o.sid++;Object.assign(o,{air:null,rh:null,conf:false,edited:false,touched:false});o.scan={st:'type'};o.step=1;obRender(1);$('#os-air')?.focus()},
+ 'ob-gear':k=>{const o=S.ob;if(!o||!GEARS[k])return;o.gear=o.gear.includes(k)?o.gear.filter(x=>x!==k):[...o.gear,k];haptic('selection');obRender(0)},
+ snap:()=>{if(!S.pro){openPay('snap');return}openCam('app')},
+ gear:k=>{if(!GEARS[k])return;S.gear=S.gear.includes(k)?S.gear.filter(x=>x!==k):[...S.gear,k];haptic('selection');save();render()},
  'ob-skip':()=>obFinish(),
  'ob-stage':id=>{if(!STAGES[id]&&id!=='new')return;S.ob.stage=id;haptic('selection');obRender(0)},
  'ob-goal':id=>{if(!GOALS[id])return;S.ob.goal=id;haptic('selection');obRender(0)},
  'ob-space':id=>{if(!SPACES[id])return;S.ob.space=id;haptic('selection');obRender(0)},
  'ob-unit':a=>{S.unitF=a==='f';save();haptic('selection');obRender(0)},
- 'ob-leaf':a=>{S.ob.leafKnown=a==='y';haptic('selection');obRender(0)},
+ 'ob-leaf':a=>{S.ob.leafKnown=a==='y';if(a==='y'&&okT(S.ob.air))S.ob.leaf=S.ob.air-1;haptic('selection');obRender(0)},
  'ob-replay':()=>obStart(),
  pinfo:a=>{if(REL&&NAT()){nativeInfo(a);return}$('#payNote').textContent=INFO[a]},
  close:()=>closeSheet(),
@@ -1329,6 +1447,8 @@ document.addEventListener('input',e=>{const t=e.target;lastAct=Date.now();
   const r=R(k),raw=t.value.trim().replace(',','.');
   if(raw===''){if(k==='ppfd'||k==='hours'){err(k,'');setV(k,null,'num')}else err(k,k==='leaf'?'Enter a value, or choose Unknown.':'Enter a value.');return}
   const n=Number(raw);if(!fin(n)||n<r.lo||n>r.hi){err(k,`Use ${trim(r.lo)} to ${trim(r.hi)} ${unitOf(k)}.`);return}err(k,'');setV(k,fromD(k,n),'num');return}
+ if(t.dataset.os){const o=S.ob,k=t.dataset.os,raw=t.value.trim().replace(',','.'),er=$('#oe-'+k),q=R(k),n=Number(raw),bad=raw!==''&&(!fin(n)||n<q.lo||n>q.hi);if(!o)return;o[k]=raw===''||bad?null:fromD(k,n);o.touched=o.edited=true;t.closest('div').classList.remove('snck');er.hidden=!bad;er.textContent=bad?`Use ${trim(q.lo)} to ${trim(q.hi)}${k==='rh'?'':' '}${unitOf(k)}.`:'';bad?t.setAttribute('aria-invalid','true'):t.removeAttribute('aria-invalid');
+  if(o.scan&&o.scan.check)o.scan.check=o.scan.check.filter(x=>x!==k);if(o.scan&&o.scan.st!=='sample')o.conf=true;const rl=$('#obReal');if(rl)rl.hidden=false;$('#obGo').disabled=!(okT(o.air)&&okRH(o.rh));return}
  if(t.dataset.ob){const k=t.dataset.ob;haptic('tick');S.ob[k]=fromD(k,+t.value);S.ob.touched=true;$('#obv-'+k).innerHTML=`${trim(+t.value)}<small>${unitOf(k)}</small>`;t.setAttribute('aria-valuetext',fv(k,S.ob[k]));const a=$('#od');a&&a.classList.add('live');obUpd();return}
  if(t.dataset.e){const k=t.dataset.e,raw=t.value.trim().replace(',','.'),er=$('#ee-'+k),r=R(k);
   if(raw===''){S.entry[k]=null;er.hidden=true;t.removeAttribute('aria-invalid')}else{const n=Number(raw);if(!fin(n)||n<r.lo||n>r.hi){S.entry[k]=null;er.hidden=false;er.textContent=`Use ${trim(r.lo)} to ${trim(r.hi)} ${unitOf(k)}.`;t.setAttribute('aria-invalid','true')}else{S.entry[k]=fromD(k,n);er.hidden=true;t.removeAttribute('aria-invalid')}}
@@ -1343,6 +1463,7 @@ document.addEventListener('input',e=>{const t=e.target;lastAct=Date.now();
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.k){if(t.type!=='range'){const k=t.dataset.k;if($('#err-'+k)&&!$('#err-'+k).hidden&&S.cand[k]!=null){t.value=trim(toD(k,S.cand[k]));err(k,`Kept ${fv(k,S.cand[k])}.`);setTimeout(()=>err(k,''),2500)}else if(S.cand[k]!=null)t.value=trim(toD(k,S.cand[k]))}afterEdit();return}
  if(t.id==='e-conf'){S.entry.conf=t.checked;haptic('selection');updSave();return}
+ if(t.id==='cam'){camMark(false);const f=t.files&&t.files[0];if(f)(camFor==='app'?snapApp:snapOb)(f);return}
  if(t.id==='ob-conf'){S.ob.conf=t.checked;haptic('selection');return}
  if(t.id==='withDate'){S.withDate=t.checked;save();render();return}
  if(t.dataset.note){save();return}
@@ -1392,7 +1513,7 @@ function route(){const h=(location.hash||'').slice(1),mw=h.match(/^(shot-)?welco
  if(mw){if(mw[1]){S.demo=true;S.night=false;S.entry=null;S.pairIds=null;S.compareAir=false;S.peek=S.peekLock=false;S.unitF=true;S.ai=null;S.stage='veg';S.tab='calculate';S.sub='';S.base={...EX};S.cand={...EX};S.baseKind='example'}return'welcome:'+(mw[2]||0)}
  if(SHOTS[h]){S.demo=true;S.night=false;S.entry=null;S.pairIds=null;S.compareAir=false;S.peek=S.peekLock=false;S.unitF=true;S.ai=null;S.stage='veg';S.sub='';return SHOTS[h]()||''}
  if(['calculate','insights','history','tools'].includes(h)){S.tab=h;S.sub=''}if(h==='welcome')return'welcome';if(h==='paywall'){S.tab='calculate';S.sub='';return'paywall'}return''}
-function routeAct(ra){if(String(ra).startsWith('welcome')){obStart();const n=+(String(ra).split(':')[1]||0);if(n){S.ob.stage='veg';if(n>3)S.ob.goal='mold';S.ob.step=n;obRender(1)}}else if(!ra&&!S.onboarded&&!S.demo)obStart();else if(!ra&&S.onboarded&&!S.pro&&!S.demo)openPay('onboard');else if(ra==='paywall'){if(S.ob){S.ob=null;obHide()}closeSheet();openPay('onboard')}}
+function routeAct(ra){if(String(ra).startsWith('welcome')){obStart();const n=+(String(ra).split(':')[1]||0);if(n){Object.assign(S.ob,smp(),{stage:'flower',scan:{st:'sample'},gear:['fan','dehum']});if(n>4)S.ob.goal='mold';S.ob.step=n;obRender(1)}}else if(!ra&&!S.onboarded&&!S.demo){obStart();if(camLost())ACT['ob-type']()}else if(!ra&&S.onboarded&&!S.pro&&!S.demo)openPay('onboard');else if(ra==='paywall'){if(S.ob){S.ob=null;obHide()}closeSheet();openPay('onboard')}}
 window.addEventListener('hashchange',()=>{const ra=route();if(!ra&&S.ob)return;render();window.scrollTo(0,0);routeAct(ra||'x')});
 try{const bars=new ResizeObserver(()=>{const h=($('#dock').hidden?0:$('#dock').offsetHeight)+$('#tabs').offsetHeight;document.documentElement.style.setProperty('--pad',(h+24)+'px')});bars.observe($('#dock'));bars.observe($('#tabs'))}catch(e){}
 let lastW=0;try{const charts=new ResizeObserver(()=>{const w=$('#view').clientWidth;if(w!==lastW){lastW=w;drawCharts()}});charts.observe($('#view'))}catch(e){}

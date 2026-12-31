@@ -43,12 +43,31 @@ async function attach() {
   throw new Error('no WebView to attach to');
 }
 const js = async (expression) => {
-  const id = ++seq; ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true } }));
+  const id = ++seq; ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true, userGesture: true } }));
   const d = await new Promise((r, j) => { pend.set(id, r); setTimeout(() => j(new Error('timeout ' + expression.slice(0, 60))), 15000); });
   if (d.result.exceptionDetails) throw new Error(d.result.exceptionDetails.exception?.description || 'js error');
   return d.result.result.value;
 };
 const tap = (sel) => js(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return false;e.click();return true})()`);
+// What is on the screen right now, from Android itself: used inside the phone's own camera app.
+const screen = () => {
+  try { sh('shell', 'uiautomator', 'dump', '/sdcard/ui.xml'); } catch (e) { return []; }
+  return [...sh('shell', 'cat', '/sdcard/ui.xml').matchAll(/<node [^>]*>/g)].map(([n]) => {
+    const g = (k) => n.match(new RegExp(` ${k}="([^"]*)"`))?.[1] || '', [x1, y1, x2, y2] = (g('bounds').match(/\d+/g) || [0, 0, 0, 0]).map(Number);
+    return { id: g('resource-id'), text: g('text'), desc: g('content-desc'), on: g('clickable') === 'true' && g('enabled') === 'true', x: (x1 + x2) >> 1, y: (y1 + y2) >> 1 };
+  });
+};
+// Takes a picture in the phone's camera app: answers its first-time questions, presses the shutter, then accepts the picture.
+async function takePicture() {
+  const seen = [];
+  for (let i = 0; i < 14 && !front().includes(PKG); i++) {
+    const n = screen().filter((x) => x.on), pick = (re, k) => n.find((x) => re.test(x[k]));
+    const b = pick(/(done_button|btn_done|confirm|accept)/i, 'id') || pick(/^(done|ok|accept|use photo)$/i, 'desc') || pick(/^(allow|while using the app|next|ok|got it|no thanks|no|continue|done|agree)$/i, 'text') || pick(/shutter/i, 'id') || pick(/shutter/i, 'desc');
+    if (b) { seen.push(b.id.split('/').pop() || b.text || b.desc); sh('shell', 'input', 'tap', String(b.x), String(b.y)); }
+    await wait(1800);
+  }
+  return seen;
+}
 const back = async () => { sh('shell', 'input', 'keyevent', 'KEYCODE_BACK'); await wait(900); };
 
 try {
@@ -65,8 +84,21 @@ try {
   info('welcome drawn at (ms)', await js("new Promise(r=>{const l=[];new PerformanceObserver(x=>l.push(...x.getEntries().map(e=>Math.round(e.startTime)))).observe({type:'largest-contentful-paint',buffered:true});setTimeout(()=>r({first:performance.getEntriesByType('paint').map(p=>Math.round(p.startTime)),largest:l}),300)})"));
   ok('native bridge says android', (await js('VPDNative.platform')) === 'android');
   ok('welcome screen shows', await js("!document.querySelector('#ob').hidden"));
-  await tap('[data-act=ob-next]'); await wait(700); await back();
+  await wait(2600); shot('2b-welcome-example');
+  await tap('#obTry'); await wait(700); shot('2c-example-numbers');
+  ok('the example opens with its numbers', !(await js("document.querySelector('#obGo').disabled")) && (await js("document.querySelector('#os-rh').value")) === '72');
+  await back();
   ok('Back steps back inside the welcome', (await js("!document.querySelector('#obBack')")) && front().includes(PKG), front());
+
+  // The button opens the phone's own camera with no permission question, and the picture comes back into the app.
+  await tap('#obGo'); await wait(3500); const cam = front(); shot('2d-camera');
+  ok('the photo button opens the camera app, not a file list', !cam.includes(PKG) && !/documentsui|permissioncontroller/i.test(cam), cam);
+  const steps = await takePicture(); info('camera steps', steps); await wait(1500); shot('2e-after-photo');
+  if (front().includes(PKG)) {
+    ok('the picture is shown in the app', await until("(()=>{const i=document.querySelector('.sncam img');return!!i&&i.naturalWidth>100&&i.naturalWidth<=1280&&i.src.startsWith('data:image/jpeg')})()"));
+    ok('without the AI, typing takes over', await until("!!document.querySelector('#os-air')", 25000), await js("document.querySelector('#ob').innerText"));
+    await wait(400); shot('2f-type-instead');
+  } else { ok('the camera app returns to the app', false, { front: front(), steps, screen: screen().filter((x) => x.on).slice(0, 12) }); for (let i = 0; i < 4 && !front().includes(PKG); i++) await back(); sh('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); await wait(1500); }
 
   // The plans, as a new grower sees them (no Google account here, so the store itself can't answer).
   const now = Date.now(), H = 36e5, r = (id, h, rh, room = 'r1') => ({ id, at: now - h * H, room, air: 25, leaf: 24, rh });

@@ -54,6 +54,14 @@ test('npm run build produces www/ with the bundled bridge', () => {
   assert.ok(fs.readFileSync(path.join(root, 'www/index.html'), 'utf8').includes('"release":true'));
 });
 
+test('a thermometer photo can open the camera on both phones, with no camera permission on Android', () => {
+  const android = fs.readFileSync(path.join(root, 'android/app/src/main/AndroidManifest.xml'), 'utf8');
+  assert.match(android, /<queries>[\s\S]*IMAGE_CAPTURE[\s\S]*<\/queries>/);
+  assert.ok(!android.includes('android.permission.CAMERA'));
+  assert.match(fs.readFileSync(path.join(root, 'ios/App/App/Info.plist'), 'utf8'), /NSCameraUsageDescription/);
+  assert.match(app, /<input type="file" id="cam" accept="image\/\*" capture="environment"/);
+});
+
 test('no secret keys anywhere in tracked or built files', () => {
   const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' })
     .split('\n').filter((f) => f && !/\.(png|jpg|jar|webp)$/i.test(f)).concat(['www/index.html', 'www/native.js']);

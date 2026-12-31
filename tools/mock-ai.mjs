@@ -5,6 +5,7 @@
 // mock's own URL path (/ai/insight-quota etc.) to try the other replies. Never used by the shipped app.
 import http from 'node:http';
 import { validateRequest } from '../convex/lib/insight.ts';
+import { validateScan } from '../convex/lib/scan.ts';
 
 const port = Number(process.argv[2] || 5181);
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
@@ -17,6 +18,12 @@ http.createServer(async (req, res) => {
   if (req.method !== 'POST' || !req.url.startsWith('/ai/')) { send(404, { ok: false }); return; }
   let text = ''; for await (const c of req) text += c;
   if (req.url === '/ai/report') { send(200, { ok: true }); return; }
+  if (req.url === '/ai/scan') { // always reads 79 °F and 72%, whatever the photo shows
+    if (!validateScan(JSON.parse(text || 'null')).ok) { send(400, { ok: false, error: 'bad_request' }); return; }
+    if (mode !== 'ok') { send(503, { ok: false, error: mode }); return; }
+    await new Promise((r) => setTimeout(r, 1500));
+    send(200, { ok: true, reading: { status: 'ok', air: 26.1111, rh: 72, unit: 'F', check: [] } }); return;
+  }
   const p = validateRequest(JSON.parse(text || 'null'));
   if (!p.ok) { send(400, { ok: false, error: 'bad_request' }); return; }
   if (mode === 'quota') { send(429, { ok: false, error: 'quota' }); return; }
