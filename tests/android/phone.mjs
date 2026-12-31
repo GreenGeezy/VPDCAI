@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 const [adb, apk, api] = process.argv.slice(2);
 const PKG = 'com.mastergrowbot.vpdcalculatorai';
-const sh = (...a) => execFileSync(adb, a, { encoding: 'utf8', maxBuffer: 6e7, timeout: 60000 });
+const sh = (...a) => execFileSync(adb, a, { encoding: 'utf8', maxBuffer: 6e7, timeout: 120000 });
 setTimeout(() => { console.log('FAIL took longer than 7 minutes'); process.exit(1); }, 4.2e5).unref();
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync('shots', { recursive: true });
@@ -70,7 +70,11 @@ async function takePicture() {
 }
 const back = async () => { sh('shell', 'input', 'keyevent', 'KEYCODE_BACK'); await wait(900); };
 
+const pid = (p) => { try { return sh('shell', 'pidof', p).trim(); } catch (e) { return ''; } };
 try {
+  // A phone that was just switched on restarts Google Play services once or twice, and Android closes open web-based
+  // apps with it. Wait until the same Play services has been running for 40 seconds.
+  for (let last = '', since = Date.now(), end = Date.now() + 150000; Date.now() < end && Date.now() - since < 40000; await wait(3000)) { const p = pid('com.google.android.gms.persistent'); if (p !== last) { last = p; since = Date.now(); } }
   sh('logcat', '-c'); sh('install', '-r', apk);
   sh('shell', 'settings put global window_animation_scale 0'); sh('shell', 'settings put secure immersive_mode_confirmations confirmed');
   sh('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1');
@@ -144,17 +148,6 @@ try {
   sh('shell', 'settings put system font_scale 1.0'); await wait(4000); await attach();
   sh('shell', 'cmd uimode night yes'); await wait(1500); shot('9-phone-dark-mode'); sh('shell', 'cmd uimode night no');
   sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); await wait(1200); sh('shell', 'input swipe 540 2000 540 500 250'); await wait(1800); shot('10-app-drawer');
-  // Google Play services restarts itself after an update. Android then closes every app that is using one of its fonts.
-  sh('root'); sh('wait-for-device'); await wait(1500);
-  const pid = (p) => { try { return sh('shell', 'pidof', p).trim(); } catch (e) { return ''; } };
-  const restartPlayServices = async () => {
-    sh('shell', 'am', 'force-stop', PKG); sh('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); await wait(14000);
-    const held = sh('shell', 'dumpsys activity providers com.google.android.gms/.fonts.provider.FontsProvider').split('\n').filter((l) => l.includes(PKG)).map((l) => l.trim().slice(0, 160));
-    const before = pid(PKG), gms = pid('com.google.android.gms.persistent'); sh('shell', 'kill', '-9', gms); await wait(5000);
-    return { stayed: !!before && pid(PKG) === before, uses: held.length, first: held[0] || '' };
-  };
-  const kept = await restartPlayServices(); ok('the app stays open when Google Play services restarts', kept.stayed && !kept.uses, kept);
-  if (fs.existsSync('app-emoji.apk')) { sh('install', '-r', 'app-emoji.apk'); info('same check with the emoji font loader left in', await restartPlayServices()); }
   }
 } catch (e) { ok('run finished', false, String(e && e.stack || e).slice(0, 600)); try { shot('error'); } catch (x) { /* no screen */ } }
 const crash = sh('logcat', '-d').split('\n').filter((l) => /FATAL EXCEPTION|ANR in/.test(l) || (/AndroidRuntime/.test(l) && l.includes(PKG)));

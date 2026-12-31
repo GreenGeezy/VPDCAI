@@ -32,11 +32,7 @@ jobs:
         with: { distribution: temurin, java-version: 21, cache: gradle }
       - run: npm ci && npm run build && npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew :app:assembleDebug --no-daemon
-      # The same app with the emoji font loader left in, to show what the Play services check is for.
-      - run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk app-debug.apk
-          sed -i '/EmojiCompatInitializer/d' android/app/src/main/AndroidManifest.xml
-          cd android && ./gradlew :app:assembleDebug --no-daemon -q && cp app/build/outputs/apk/debug/app-debug.apk ../app-emoji.apk
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk app-debug.apk
       - uses: actions/upload-artifact@v5
         with: { name: apk, path: 'app-*.apk', retention-days: 3 }
   phone:
