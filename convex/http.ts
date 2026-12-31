@@ -5,7 +5,7 @@ import {
   buildBody, entitlementActive, parseContent, readSettings, validateOutput, validateRequest, REPORT_REASONS,
   type Insight, type ModelProfile, type Settings,
 } from "./lib/insight";
-import { buildScanBody, SCAN_MAX_BODY, SCAN_TASK, validateReading, validateScan, type Reading } from "./lib/scan";
+import { buildScanBody, mergeReadings, SCAN_MAX_BODY, SCAN_TASK, validateReading, validateScan, type Reading } from "./lib/scan";
 
 // POST /ai/insight  { v:1, task, facts, appUserId, idem }  ->  { ok:true, out } | { ok:false, error }
 // POST /ai/scan     { v:1, image, unit, appUserId, idem }   ->  { ok:true, reading } | { ok:false, error }
@@ -177,7 +177,13 @@ http.route({
       if (res.reason === "bad_request") return reply(req, 400, { ok: false, error: "bad_request" });
       return reply(req, 503, { ok: false, error: res.reason === "budget" ? "unavailable" : "busy" });
     }
-    const { out, used, timedOut, status, costUsd } = await askModels<Reading>(s, (m) => buildScanBody(p.image, m, s.limits), (c) => validateReading(c, p.unit));
+    // Two models read the photo at the same time; mergeReadings marks whatever they don't agree on.
+    const got = await Promise.all(s.models.slice(0, 2).map((m) => callModel<Reading>(m, s, buildScanBody(p.image, m, s.limits), (c) => validateReading(c, p.unit))));
+    const out = mergeReadings(got[0]?.out ?? null, got[1]?.out ?? null);
+    const timedOut = got.some((a) => a.timedOut), used = got.filter((a) => a.out).map((a) => a.model).join(" + ") || undefined;
+    const known = !timedOut && got.every((a) => a.cost !== undefined || !a.model);
+    const costUsd = known ? got.reduce((n, a) => n + (a.cost ?? 0), 0) : undefined;
+    const status = out ? "done" : timedOut ? "timeout" : "failed";
     const settled = await ctx.runMutation(internal.ai.settle, { idem: p.idem, status, costUsd, model: used, alertsUsd: s.alertsUsd });
     if (settled.alertUsd != null && settled.spentUsd != null) await alert(settled.alertUsd, settled.spentUsd);
     return out ? reply(req, 200, { ok: true, reading: out }) : reply(req, 502, { ok: false, error: timedOut ? "timeout" : "provider" });

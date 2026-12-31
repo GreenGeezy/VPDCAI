@@ -10,6 +10,8 @@ export const SCAN_TASK = "read_photo";
 export const SCAN_MAX_BODY = 900_000;
 
 export interface Reading { status: "ok" | "partial" | "unreadable" | "no_display"; air: number | null; rh: number | null; unit: "F" | "C" | null }
+/** What the phone gets: `check` names the numbers the two models did not agree on, so the grower looks twice. */
+export interface CheckedReading extends Reading { check: ("air" | "rh")[] }
 export type ScanRequest = { ok: true; image: string; appUserId: string; idem: string; unit: "F" | "C" } | { ok: false };
 
 /** Accept only a small JPEG with a sane ID. The first base64 characters of every JPEG are "/9j/". */
@@ -58,7 +60,7 @@ export function buildScanBody(image: string, model: ModelProfile, lim: Limits) {
       ] },
     ],
     response_format: { type: "json_schema", json_schema: { name: "display_reading", strict: true, schema: SCHEMA } },
-    max_tokens: lim.maxTokens,
+    max_tokens: Math.max(lim.maxTokens, 1500), // thinking counts toward this; a lower limit cut some replies off
     provider: {
       zdr: true, data_collection: "deny", require_parameters: true,
       max_price: { prompt: lim.maxPriceIn, completion: lim.maxPriceOut },
@@ -73,6 +75,25 @@ export function buildScanBody(image: string, model: ModelProfile, lim: Limits) {
 }
 
 const toC = (f: number) => (f - 32) * 5 / 9;
+
+/**
+ * Both models read every photo. They misread different displays, so a number they agree on is almost always right
+ * and a number they don't agree on is shown with a "check this" mark. The first model wins a tie.
+ */
+export function mergeReadings(a: Reading | null, b: Reading | null): CheckedReading | null {
+  const x = a ?? b, y = a && b ? b : null;
+  if (!x) return null;
+  const check: ("air" | "rh")[] = [];
+  const pick = (k: "air" | "rh", tol: number) => {
+    const p = x[k], q = y ? y[k] : null;
+    if (p === null && q === null) return null;
+    if (p === null || q === null || Math.abs(p - q) > tol) check.push(k);
+    return p ?? q;
+  };
+  const air = pick("air", 0.06), rh = pick("rh", 0.5);
+  const status = air !== null && rh !== null ? "ok" : air !== null || rh !== null ? "partial" : x.status === "no_display" || y?.status === "no_display" ? "no_display" : "unreadable";
+  return { status, air, rh, unit: air === null ? null : x.unit ?? y?.unit ?? null, check };
+}
 
 /** Rebuild the reply from checked numbers only. Temperatures come back in Celsius, like everything in the app. */
 export function validateReading(out: unknown, fallbackUnit: "F" | "C"): Reading | null {
