@@ -23,6 +23,9 @@ export const reserve = internalMutation({
     monthlyCapUsd: v.number(),
     weeklyLimit: v.number(),
     globalPerHour: v.number(),
+    // Free photo readings before the plans screen: their own share of the month's budget and of each hour,
+    // so strangers can never use up what subscribers paid for.
+    free: v.optional(v.object({ capUsd: v.number(), perHour: v.number() })),
   },
   handler: async (ctx, a) => {
     const now = Date.now();
@@ -37,9 +40,12 @@ export const reserve = internalMutation({
       .withIndex("by_user_at", (q) => q.eq("userKey", a.userKey).gt("at", now - 7 * DAY))
       .collect();
     // Only answered or in-flight requests count: a failure or timeout never uses up one of the 8.
-    if (week.filter((r) => r.status === "done" || r.status === "pending").length >= a.weeklyLimit) return { ok: false as const, reason: "quota" };
+    // Photo readings and insights have separate weekly limits.
+    const photo = (task: string) => task.startsWith("read_photo");
+    if (week.filter((r) => photo(r.task) === photo(a.task) && (r.status === "done" || r.status === "pending")).length >= a.weeklyLimit) return { ok: false as const, reason: "quota" };
     const hour = await ctx.db.query("aiUsage").withIndex("by_at", (q) => q.gt("at", now - 3_600_000)).take(a.globalPerHour);
     if (hour.length >= a.globalPerHour) return { ok: false as const, reason: "busy" };
+    if (a.free && hour.filter((r) => r.task === a.task).length >= a.free.perHour) return { ok: false as const, reason: "busy" };
 
     const month = new Date(now).toISOString().slice(0, 7);
     let budget = await ctx.db.query("aiBudget").withIndex("by_month", (q) => q.eq("month", month)).unique();
@@ -47,7 +53,8 @@ export const reserve = internalMutation({
       const id = await ctx.db.insert("aiBudget", { month, reservedUsd: 0, spentUsd: 0, calls: 0, alertedUsd: 0 });
       budget = (await ctx.db.get(id))!;
     }
-    if (budget.spentUsd + budget.reservedUsd + a.reserveUsd > a.monthlyCapUsd) return { ok: false as const, reason: "budget" };
+    const cap = a.free ? Math.min(a.free.capUsd, a.monthlyCapUsd) : a.monthlyCapUsd;
+    if (budget.spentUsd + budget.reservedUsd + a.reserveUsd > cap) return { ok: false as const, reason: "budget" };
     await ctx.db.patch(budget._id, { reservedUsd: budget.reservedUsd + a.reserveUsd, calls: budget.calls + 1 });
     await ctx.db.insert("aiUsage", { userKey: a.userKey, idem: a.idem, at: now, month, task: a.task, status: "pending", reservedUsd: a.reserveUsd });
     return { ok: true as const };

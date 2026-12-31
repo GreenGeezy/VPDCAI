@@ -12,13 +12,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vpd-convex-'));
 fs.mkdirSync(path.join(tmp, 'lib'));
 fs.mkdirSync(path.join(tmp, '_generated'));
-fs.copyFileSync(path.join(root, 'convex/lib/insight.ts'), path.join(tmp, 'lib/insight.ts'));
+for (const f of ['insight.ts', 'scan.ts']) fs.copyFileSync(path.join(root, 'convex/lib', f), path.join(tmp, 'lib', f));
 const rewrite = (s) => s
   .replace('from "convex/server"', 'from "./_generated/convex-server.mjs"')
   .replace('from "convex/values"', 'from "./_generated/convex-values.mjs"')
   .replace('from "./_generated/server"', 'from "./_generated/server.mjs"')
   .replace('from "./_generated/api"', 'from "./_generated/api.mjs"')
-  .replace('from "./lib/insight"', 'from "./lib/insight.ts"');
+  .replace('from "./lib/insight"', 'from "./lib/insight.ts"')
+  .replace('from "./lib/scan"', 'from "./lib/scan.ts"');
 for (const f of ['http.ts', 'ai.ts']) fs.writeFileSync(path.join(tmp, f), rewrite(fs.readFileSync(path.join(root, 'convex', f), 'utf8')));
 const stub = {
   'server.mjs': 'export const httpAction = (fn) => fn; export const internalMutation = (d) => d; export const internalQuery = (d) => d;',
@@ -257,4 +258,67 @@ test('hourly cleanup closes crashed requests and deletes old rows', async () => 
   assert.equal(db.tables.aiReports.length, 1);
   const b = db.tables.aiBudget[0];
   assert.ok(Math.abs(b.spentUsd - 0.104) < 1e-9 && Math.abs(b.reservedUsd - 0.004) < 1e-9, 'the crashed reserve moves to spent');
+});
+
+// ---- photo reading ----
+const JPEG = '/9j/' + 'A'.repeat(400);
+const READ = { status: 'ok', temperature: 79, temperatureUnit: 'F', humidity: 72 };
+const scan = async (body = {}) => {
+  const res = await route('/ai/scan', 'POST')(ctx, new Request('https://x.convex.site/ai/scan', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://localhost' },
+    body: JSON.stringify({ v: 1, image: JPEG, unit: 'F', appUserId: '$RCAnonymousID:0123456789abcdef', idem: `scan-${Date.now()}-${++seq}`, ...body }),
+  }));
+  return { status: res.status, body: await res.json() };
+};
+
+test('a new grower gets a free photo reading, and nothing about it is stored', async () => {
+  rcActive = false; orReplies = [reply(READ, 0.0003)];
+  const r = await scan();
+  assert.equal(r.status, 200);
+  assert.equal(r.body.reading.status, 'ok');
+  assert.equal(r.body.reading.rh, 72);
+  assert.ok(Math.abs(r.body.reading.air - 26.111) < 0.01);
+  const sent = calls.or[0];
+  assert.equal(sent.provider.zdr, true);
+  assert.equal(sent.provider.data_collection, 'deny');
+  assert.equal(JSON.stringify(sent).includes('RCAnonymousID'), false);
+  const [u] = db.tables.aiUsage;
+  assert.equal(u.costUsd, 0.0003);
+  assert.equal(u.out, undefined);
+  assert.equal(JSON.stringify(db.tables).includes('/9j/'), false, 'the photo is never stored');
+  assert.equal(JSON.stringify(db.tables).includes('26.1'), false, 'the reading is never stored');
+});
+
+test('free photo readings stop after three, and Pro keeps its own allowance', async () => {
+  rcActive = false;
+  for (let i = 0; i < 3; i++) { orReplies = [reply(READ)]; assert.equal((await scan()).status, 200); }
+  const r = await scan();
+  assert.deepEqual([r.status, r.body.error], [403, 'not_pro']);
+  assert.equal(calls.or.length, 3, 'no model call once the free ones are used');
+  rcActive = true; process.env.AI_SCAN_WEEKLY_PRO = '5';
+  for (let i = 0; i < 2; i++) { orReplies = [reply(READ)]; assert.equal((await scan()).status, 200); }
+  assert.deepEqual([(await scan()).body.error], ['quota']);
+  assert.equal((await post({})).status, 200, 'photo readings never use up the weekly insights');
+});
+
+test('free readings can only use their own share of the budget and of each hour', async () => {
+  rcActive = false; process.env.AI_SCAN_FREE_CAP_USD = '0.009';
+  orReplies = [reply(READ, 0.005)]; assert.equal((await scan()).status, 200);
+  assert.equal((await scan({ appUserId: '$RCAnonymousID:other-person' })).body.error, 'unavailable');
+  rcActive = true; assert.equal((await post({})).status, 200, 'subscribers still get answers');
+  rcActive = false; process.env.AI_SCAN_FREE_CAP_USD = '3'; process.env.AI_SCAN_FREE_PER_HOUR = '1';
+  assert.equal((await scan({ appUserId: '$RCAnonymousID:third-person' })).body.error, 'busy');
+});
+
+test('bad photo requests are refused before any model call', async () => {
+  for (const bad of [{ image: 'iVBORw0KGgo' + 'A'.repeat(400) }, { image: '/9j/<script>' + 'A'.repeat(300) }, { image: 7 }, { unit: 'K' }, { v: 2 }, { appUserId: 'x' }]) assert.equal((await scan(bad)).status, 400);
+  assert.equal((await scan({ image: '/9j/' + 'A'.repeat(1_000_000) })).status, 400);
+  assert.equal(calls.or.length, 0);
+});
+
+test('an unusable reply falls back to the second model, then fails cleanly', async () => {
+  orReplies = [reply('sorry'), reply(READ, 0.0002, 'openai/gpt-6-luna')];
+  assert.equal((await scan()).body.reading.rh, 72);
+  orReplies = [reply('sorry'), reply('sorry')];
+  assert.deepEqual([(await scan()).status], [502]);
 });

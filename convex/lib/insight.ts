@@ -207,7 +207,7 @@ export function entitlementActive(subscriber: unknown, entitlement: string, now:
 
 export interface Settings {
   enabled: boolean; models: ModelProfile[]; monthlyCapUsd: number; reservePerCallUsd: number; weeklyLimit: number;
-  globalPerHour: number; alertsUsd: number[]; entitlement: string; limits: Limits; perModelTimeoutMs: number;
+  globalPerHour: number; scan: { proPerWeek: number; freePerWeek: number; freePerHour: number; freeCapUsd: number }; alertsUsd: number[]; entitlement: string; limits: Limits; perModelTimeoutMs: number;
 }
 const num = (s: string | undefined, d: number) => { const n = Number(s); return s != null && s !== "" && Number.isFinite(n) ? n : d; };
 
@@ -221,6 +221,11 @@ export function readSettings(env: Record<string, string | undefined>): Settings 
     reservePerCallUsd: num(env.AI_MAX_COST_PER_CALL_USD, 0.004),
     weeklyLimit: num(env.AI_WEEKLY_LIMIT, 8),
     globalPerHour: num(env.AI_GLOBAL_PER_HOUR, 300),
+    // Photo readings: a grower's first ones are free, then they are part of Pro.
+    scan: {
+      proPerWeek: num(env.AI_SCAN_WEEKLY_PRO, 70), freePerWeek: num(env.AI_SCAN_FREE, 3),
+      freePerHour: num(env.AI_SCAN_FREE_PER_HOUR, 60), freeCapUsd: num(env.AI_SCAN_FREE_CAP_USD, 1.5),
+    },
     alertsUsd: (env.AI_ALERT_USD ?? "2,3").split(",").map(Number).filter((n) => Number.isFinite(n) && n > 0),
     entitlement: env.PRO_ENTITLEMENT || "vpd_pro",
     limits: { maxTokens: num(env.AI_MAX_TOKENS, 600), maxPriceIn: num(env.AI_MAX_PRICE_IN, 1), maxPriceOut: num(env.AI_MAX_PRICE_OUT, 4) },

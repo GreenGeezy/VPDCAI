@@ -5,8 +5,10 @@ import {
   buildBody, entitlementActive, parseContent, readSettings, validateOutput, validateRequest, REPORT_REASONS,
   type Insight, type ModelProfile, type Settings,
 } from "./lib/insight";
+import { buildScanBody, SCAN_MAX_BODY, SCAN_TASK, validateReading, validateScan, type Reading } from "./lib/scan";
 
 // POST /ai/insight  { v:1, task, facts, appUserId, idem }  ->  { ok:true, out } | { ok:false, error }
+// POST /ai/scan     { v:1, image, unit, appUserId, idem }   ->  { ok:true, reading } | { ok:false, error }
 // POST /ai/report   { v:1, reason, out }                    ->  { ok:true }
 // Served at https://<deployment>.convex.site. Payloads are never logged: only error codes.
 
@@ -60,10 +62,10 @@ async function hasPro(appUserId: string, s: Settings): Promise<boolean | null> {
   }
 }
 
-type Attempt = { out: Insight | null; cost?: number; model?: string; timedOut: boolean };
+type Attempt<T> = { out: T | null; cost?: number; model?: string; timedOut: boolean };
 
-/** One OpenRouter call for one model. Returns the validated insight or null. */
-async function callModel(task: "explain_pair" | "recap_week", facts: Parameters<typeof buildBody>[1], m: ModelProfile, s: Settings): Promise<Attempt> {
+/** One OpenRouter call for one model. Returns the checked reply or null. */
+async function callModel<T>(m: ModelProfile, s: Settings, body: Record<string, unknown>, check: (content: unknown) => T | null): Promise<Attempt<T>> {
   const key = process.env.OPENROUTER_API_KEY!;
   try {
     type Reply = { model?: string; choices?: { message?: { content?: unknown } }[]; usage?: { cost?: number } };
@@ -71,14 +73,14 @@ async function callModel(task: "explain_pair" | "recap_week", facts: Parameters<
       const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST",
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "X-Title": "VPD Calculator AI" },
-        body: JSON.stringify(buildBody(task, facts, m, s.limits)),
+        body: JSON.stringify(body),
         signal,
       });
       if (!r.ok) { console.warn("openrouter_status", m.id, r.status); return null; }
       return (await r.json()) as Reply;
     });
     if (!data) return { out: null, timedOut: false };
-    const out = validateOutput(parseContent(data.choices?.[0]?.message?.content), task, facts);
+    const out = check(parseContent(data.choices?.[0]?.message?.content));
     if (!out) console.warn("invalid_output", m.id);
     return { out, cost: typeof data.usage?.cost === "number" ? data.usage.cost : undefined, model: data.model ?? m.id, timedOut: false };
   } catch (e) {
@@ -86,6 +88,19 @@ async function callModel(task: "explain_pair" | "recap_week", facts: Parameters<
     console.warn(timedOut ? "openrouter_timeout" : "openrouter_error", m.id);
     return { out: null, timedOut };
   }
+}
+
+/** Try each model in turn. Costs add up across attempts; a timeout keeps the full reserve. */
+async function askModels<T>(s: Settings, body: (m: ModelProfile) => Record<string, unknown>, check: (content: unknown) => T | null) {
+  let cost = 0, costKnown = true, timedOut = false, used: string | undefined, out: T | null = null;
+  for (const m of s.models) {
+    const a = await callModel(m, s, body(m), check);
+    if (a.cost !== undefined) cost += a.cost; else if (!a.timedOut && a.model) costKnown = false;
+    timedOut = timedOut || a.timedOut;
+    if (a.out) { out = a.out; used = a.model; break; }
+  }
+  const status = out ? "done" as const : timedOut ? "timeout" as const : "failed" as const;
+  return { out, used, timedOut, status, costUsd: costKnown && !timedOut ? cost : undefined };
 }
 
 async function alert(thresholdUsd: number, spentUsd: number) {
@@ -129,20 +144,43 @@ http.route({
       return reply(req, 503, { ok: false, error: res.reason === "budget" ? "unavailable" : "busy" });
     }
 
-    // Try each model in turn. Costs add up across attempts; a timeout keeps the full reserve.
-    let cost = 0, costKnown = true, timedOut = false, used: string | undefined, out: Insight | null = null;
-    for (const m of s.models) {
-      const a = await callModel(parsed.task, parsed.facts, m, s);
-      if (a.cost !== undefined) cost += a.cost; else if (!a.timedOut && a.model) costKnown = false;
-      timedOut = timedOut || a.timedOut;
-      if (a.out) { out = a.out; used = a.model; break; }
-    }
-    const status = out ? "done" : timedOut ? "timeout" : "failed";
-    const settled = await ctx.runMutation(internal.ai.settle, {
-      idem: parsed.idem, status, costUsd: costKnown && !timedOut ? cost : undefined, model: used, out: out ?? undefined, alertsUsd: s.alertsUsd,
-    });
+    const { out, used, timedOut, status, costUsd } = await askModels<Insight>(s, (m) => buildBody(parsed.task, parsed.facts, m, s.limits), (c) => validateOutput(c, parsed.task, parsed.facts));
+    const settled = await ctx.runMutation(internal.ai.settle, { idem: parsed.idem, status, costUsd, model: used, out: out ?? undefined, alertsUsd: s.alertsUsd });
     if (settled.alertUsd != null && settled.spentUsd != null) await alert(settled.alertUsd, settled.spentUsd);
     return out ? reply(req, 200, { ok: true, out }) : reply(req, 502, { ok: false, error: timedOut ? "timeout" : "provider" });
+  }),
+});
+
+// Read a thermometer photo. The first few are free, so a new grower sees it work before the plans screen.
+// Nothing about the photo or the numbers is stored or logged: only that a reading happened and what it cost.
+http.route({ path: "/ai/scan", method: "OPTIONS", handler: preflight });
+http.route({
+  path: "/ai/scan",
+  method: "POST",
+  handler: httpAction(async (ctx, req) => {
+    const s = readSettings(process.env);
+    const p = validateScan(await readJson(req, SCAN_MAX_BODY));
+    if (!p.ok) return reply(req, 400, { ok: false, error: "bad_request" });
+    if (!s.enabled) return reply(req, 503, { ok: false, error: "disabled" }); // kill switch: AI_ENABLED
+    if (!process.env.OPENROUTER_API_KEY || !process.env.REVENUECAT_SECRET_KEY) return reply(req, 503, { ok: false, error: "not_configured" });
+
+    // If RevenueCat can't answer, treat the grower as new: the free allowance still limits the cost.
+    const pro = (await hasPro(p.appUserId, s)) === true;
+    const res = await ctx.runMutation(internal.ai.reserve, {
+      userKey: await sha256(`vpd:${p.appUserId}`), idem: p.idem, task: pro ? SCAN_TASK : `${SCAN_TASK}_free`,
+      reserveUsd: s.reservePerCallUsd * s.models.length, monthlyCapUsd: s.monthlyCapUsd, globalPerHour: s.globalPerHour,
+      weeklyLimit: pro ? s.scan.proPerWeek : s.scan.freePerWeek,
+      ...(pro ? {} : { free: { capUsd: s.scan.freeCapUsd, perHour: s.scan.freePerHour } }),
+    });
+    if (!res.ok) {
+      if (res.reason === "quota") return pro ? reply(req, 429, { ok: false, error: "quota" }) : reply(req, 403, { ok: false, error: "not_pro" });
+      if (res.reason === "bad_request") return reply(req, 400, { ok: false, error: "bad_request" });
+      return reply(req, 503, { ok: false, error: res.reason === "budget" ? "unavailable" : "busy" });
+    }
+    const { out, used, timedOut, status, costUsd } = await askModels<Reading>(s, (m) => buildScanBody(p.image, m, s.limits), (c) => validateReading(c, p.unit));
+    const settled = await ctx.runMutation(internal.ai.settle, { idem: p.idem, status, costUsd, model: used, alertsUsd: s.alertsUsd });
+    if (settled.alertUsd != null && settled.spentUsd != null) await alert(settled.alertUsd, settled.spentUsd);
+    return out ? reply(req, 200, { ok: true, reading: out }) : reply(req, 502, { ok: false, error: timedOut ? "timeout" : "provider" });
   }),
 });
 
