@@ -21,17 +21,23 @@ const ok = (n, v, x = '') => { out.push(`${v ? 'PASS' : 'FAIL'} ${n}${v ? '' : '
 const front = () => { try { return sh('shell', 'dumpsys activity activities').match(/(?:topResumedActivity|mResumedActivity)[^\n]*/)?.[0] || ''; } catch (e) { return ''; } };
 
 let ws, seq = 0; const pend = new Map();
+// Android can restart the activity (first start, a new font size), which leaves the old page around for a while.
+// Only a page that is on screen counts.
 async function attach() {
   for (let i = 0; i < 25; i++) {
     try {
       const pid = sh('shell', 'pidof', PKG).trim();
       sh('forward', 'tcp:9222', `localabstract:webview_devtools_remote_${pid}`);
-      const t = (await (await fetch('http://127.0.0.1:9222/json', { signal: AbortSignal.timeout(4000) })).json()).find((x) => x.type === 'page');
-      ws = new WebSocket(t.webSocketDebuggerUrl);
-      await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; setTimeout(j, 4000); });
-      ws.onmessage = (m) => { const d = JSON.parse(m.data); if (pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };
-      return;
-    } catch (e) { await wait(1500); }
+      const pages = (await (await fetch('http://127.0.0.1:9222/json', { signal: AbortSignal.timeout(4000) })).json()).filter((x) => x.type === 'page');
+      for (const t of pages) {
+        if (ws) ws.close();
+        ws = new WebSocket(t.webSocketDebuggerUrl);
+        await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; setTimeout(j, 4000); });
+        ws.onmessage = (m) => { const d = JSON.parse(m.data); if (pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };
+        if (await js("innerHeight>0&&document.visibilityState==='visible'")) return;
+      }
+    } catch (e) { /* not ready yet */ }
+    await wait(1500);
   }
   throw new Error('no WebView to attach to');
 }
@@ -48,7 +54,7 @@ try {
   sh('logcat', '-c'); sh('install', '-r', apk);
   sh('shell', 'settings put global window_animation_scale 0'); sh('shell', 'settings put secure immersive_mode_confirmations confirmed');
   sh('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1');
-  await wait(1200); shot('1-splash'); await attach();
+  await wait(1200); shot('1-splash'); await wait(4000); await attach();
   const engine = +(await js('navigator.userAgent.match(/Chrome\\/(\\d+)/)[1]')); console.log('WebView', engine);
   if (engine < 111) {
     await wait(1500); shot('2-update-needed');
@@ -95,6 +101,10 @@ try {
   await back(); await wait(1200); ok('Back on the main screen leaves the app', !front().includes(PKG), front());
   sh('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); await wait(2500);
   ok('coming back keeps the readings', (await js("JSON.parse(localStorage.getItem('vpd-calculator-ai.v1')).rows.length")) === 4);
+  // A new font size restarts the activity: the app has to come back drawn, with its readings.
+  sh('shell', 'settings put system font_scale 1.15'); await wait(4000); await attach(); shot('11-after-restart');
+  ok('a restarted screen is not blank', (await until("!!document.querySelector('#h-calc')&&document.querySelector('#h-calc').getBoundingClientRect().height>0")) && (await js("JSON.parse(localStorage.getItem('vpd-calculator-ai.v1')).rows.length")) === 4);
+  sh('shell', 'settings put system font_scale 1.0'); await wait(4000); await attach();
   sh('shell', 'cmd uimode night yes'); await wait(1500); shot('9-phone-dark-mode'); sh('shell', 'cmd uimode night no');
   sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); await wait(1200); sh('shell', 'input swipe 540 2000 540 500 250'); await wait(1800); shot('10-app-drawer');
   }
