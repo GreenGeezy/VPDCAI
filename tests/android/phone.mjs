@@ -97,6 +97,11 @@ try {
   // The button opens the phone's own camera with no permission question, and the picture comes back into the app.
   await tap('#obGo'); await wait(3500); const cam = front(); shot('2d-camera');
   ok('the photo button opens the camera app, not a file list', !cam.includes(PKG) && !/documentsui|permissioncontroller/i.test(cam), cam);
+  // Someone who checks another app and comes back by the icon must find the camera still waiting. Google's checkout sits
+  // on top of the app in the same way, and buyers leave it to approve the payment in their bank app.
+  const icon = () => sh('shell', `am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n ${PKG}/.MainActivity -f 0x10200000`);
+  sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); await wait(1500); const away = front(); icon(); await wait(2500); const again = front();
+  ok('leaving for another app and coming back keeps the camera open', !!cam && !cam.includes(PKG) && away !== cam && again.match(/ (\S+\/\S+)/)?.[1] === cam.match(/ (\S+\/\S+)/)?.[1], { cam, away, again });
   const steps = await takePicture(); info('camera steps', steps); await wait(1500); shot('2e-after-photo');
   if (front().includes(PKG)) {
     ok('the picture is shown in the app', await until("(()=>{const i=document.querySelector('.sncam img');return!!i&&i.naturalWidth>100&&i.naturalWidth<=1280&&i.src.startsWith('data:image/jpeg')})()"));
@@ -142,6 +147,12 @@ try {
   await back(); await wait(1200); ok('Back on the main screen leaves the app', !front().includes(PKG), front());
   sh('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); await wait(2500);
   ok('coming back keeps the readings', (await js("JSON.parse(localStorage.getItem('vpd-calculator-ai.v1')).rows.length")) === 4);
+  // The icon and a tapped reminder (NEW_TASK, CLEAR_TOP, SINGLE_TOP) both return to the open screen instead of starting a second one.
+  await js('window.__same=1'); sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); await wait(1000);
+  sh('shell', `am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n ${PKG}/.MainActivity -f 0x10200000`); await wait(1500);
+  const viaIcon = await js('window.__same===1'); sh('shell', `am start -n ${PKG}/.MainActivity -f 0x34000000`); await wait(1500);
+  const viaReminder = await js('window.__same===1'), copies = (sh('shell', 'dumpsys activity activities').match(new RegExp('Hist +#\\d+: ActivityRecord\\{[^\\n]*' + PKG.replace(/\./g, '\\.') + '/\\.MainActivity', 'g')) || []).length;
+  ok('the icon and a reminder return to the same screen', viaIcon && viaReminder && copies === 1, { viaIcon, viaReminder, copies });
   // A new font size restarts the activity: the app has to come back drawn, with its readings.
   sh('shell', 'settings put system font_scale 1.15'); await wait(4000); await attach(); shot('11-after-restart');
   ok('a restarted screen is not blank', (await until("!!document.querySelector('#h-calc')&&document.querySelector('#h-calc').getBoundingClientRect().height>0")) && (await js("JSON.parse(localStorage.getItem('vpd-calculator-ai.v1')).rows.length")) === 4);

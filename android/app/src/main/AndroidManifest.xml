@@ -9,13 +9,15 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
+        <!-- singleTop, not singleTask: singleTask closes Google's checkout when a buyer leaves to approve the payment in
+             their bank app and comes back by the icon, which cancels the purchase (RevenueCat Capacitor setup guide). -->
         <!-- Portrait on phones, as on iPhone. Android 16 ignores the lock on tablets and foldables. -->
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
             android:name=".MainActivity"
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"
-            android:launchMode="singleTask"
+            android:launchMode="singleTop"
             android:screenOrientation="portrait"
             android:exported="true"
             tools:ignore="DiscouragedApi,LockedOrientationActivity">
