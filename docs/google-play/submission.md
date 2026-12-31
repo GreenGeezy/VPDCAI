@@ -41,4 +41,4 @@ RevenueCat (project 6e7b3c8c) already has all three under the Play Store app, at
 ## State on 2026-12-31
 - Version 9 (1.1) is on internal testing. The store page, data safety, category, tags (Calculator, House & home, Tools), 178 countries and the public release are saved in Publishing overview, not sent.
 - Every store picture and the icon are marked as made with AI, because all of them show AI-made artwork.
-- Left: age rating form, then send for review. Deploy the Convex backend and `site/` together.
+- Left: age rating form, then send for review. The Convex backend and `site/` are live with the new photo reader; deploy them together again if the number of models changes.

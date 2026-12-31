@@ -12,6 +12,7 @@ import type * as ai from "../ai.js";
 import type * as crons from "../crons.js";
 import type * as http from "../http.js";
 import type * as lib_insight from "../lib/insight.js";
+import type * as lib_scan from "../lib/scan.js";
 
 import type {
   ApiFromModules,
@@ -24,6 +25,7 @@ declare const fullApi: ApiFromModules<{
   crons: typeof crons;
   http: typeof http;
   "lib/insight": typeof lib_insight;
+  "lib/scan": typeof lib_scan;
 }>;
 
 /**
