@@ -1,0 +1,46 @@
+PASS the phone side answers as an iPhone
+PASS welcome shows
+PASS welcome: no other phone or store named
+PASS welcome: fits the width
+PASS welcome words
+PASS a photo is read
+PASS the photo was made smaller and is a JPEG
+PASS photo result: no other phone or store named
+PASS photo result: fits the width
+PASS stage: no other phone or store named
+PASS stage: fits the width
+PASS answer: no other phone or store named
+PASS answer: fits the width
+PASS says too humid
+PASS lights-off answer
+PASS lights off: no other phone or store named
+PASS lights off: fits the width
+PASS goal: no other phone or store named
+PASS goal: fits the width
+PASS gear: no other phone or store named
+PASS gear: fits the width
+PASS plan: no other phone or store named
+PASS plan: fits the width
+PASS plans open
+PASS plans: no other phone or store named
+PASS plans: fits the width
+PASS plans promise only what exists
+PASS terms, privacy and restore are there
+PASS the phone side answers as an iPhone
+FAIL welcome shows "
+PASS welcome: no other phone or store named
+PASS welcome: fits the width
+FAIL welcome words "
+FAIL a photo is read "
+FAIL the photo was made smaller and is a JPEG null
+PASS photo result: no other phone or store named
+PASS photo result: fits the width
+FAIL button #obGo "
+FAIL button #obs-flower "
+PASS stage: no other phone or store named
+PASS stage: fits the width
+FAIL button #obGo "
+PASS answer: no other phone or store named
+PASS answer: fits the width
+FAIL run finished "@capacitor://localhost/selftest.js:25:242
+PASS both runs finished (RELAUNCH, DONE)

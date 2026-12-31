@@ -1,0 +1,122 @@
+2026-12-31 21:55:44.773 App[21116:67307] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/1F74C09D-3466-4AA4-9C06-137E8FAFDA43/Library/Cookies/com.mastergrowbot.vpdcalculatorai.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  To Native ->  Preferences set 112273373
+⚡️  To Native ->  Preferences set 112273374
+⚡️  WebView loaded
+⚡️  TO JS undefined
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS the phone side answers as an iPhone
+⚡️  [log] - SELFTEST PASS welcome shows
+⚡️  [log] - SELFTEST PASS welcome: no other phone or store named
+⚡️  [log] - SELFTEST PASS welcome: fits the width
+⚡️  [log] - SELFTEST PASS welcome words
+⚡️  [log] - SELFTEST SHOT 1-welcome
+⚡️  To Native ->  Preferences set 112273375
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Haptics impact 112273376
+⚡️  TO JS undefined
+⚡️  TO JS undefined
+⚡️  [debug] - [VPD Calculator AI] haptic light
+⚡️  To Native ->  Haptics impact 112273377
+⚡️  TO JS undefined
+⚡️  [debug] - [VPD Calculator AI] haptic success, photo read
+⚡️  To Native ->  Haptics notification 112273378
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS a photo is read
+⚡️  [log] - SELFTEST PASS the photo was made smaller and is a JPEG
+⚡️  [log] - SELFTEST PASS photo result: no other phone or store named
+⚡️  [log] - SELFTEST PASS photo result: fits the width
+⚡️  [log] - SELFTEST SHOT 2-photo-read
+⚡️  [debug] - [VPD Calculator AI] haptic light
+⚡️  To Native ->  Haptics impact 112273379
+⚡️  TO JS undefined
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Haptics impact 112273380
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS stage: no other phone or store named
+⚡️  [log] - SELFTEST PASS stage: fits the width
+⚡️  [log] - SELFTEST SHOT 3-stage
+⚡️  [debug] - [VPD Calculator AI] haptic light
+⚡️  To Native ->  Haptics impact 112273381
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS answer: no other phone or store named
+⚡️  [log] - SELFTEST PASS answer: fits the width
+⚡️  [log] - SELFTEST PASS says too humid
+⚡️  [log] - SELFTEST SHOT 4-answer
+⚡️  [debug] - [VPD Calculator AI] haptic light
+⚡️  To Native ->  Haptics impact 112273382
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS lights-off answer
+⚡️  [log] - SELFTEST PASS lights off: no other phone or store named
+⚡️  [log] - SELFTEST PASS lights off: fits the width
+⚡️  [log] - SELFTEST SHOT 5-lights-off
+⚡️  [debug] - [VPD Calculator AI] haptic light
+⚡️  To Native ->  Haptics impact 112273383
+⚡️  TO JS undefined
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Haptics impact 112273384
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS goal: no other phone or store named
+⚡️  [log] - SELFTEST PASS goal: fits the width
+⚡️  [debug] - [VPD Calculator AI] haptic light
+⚡️  To Native ->  Haptics impact 112273385
+⚡️  TO JS undefined
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Haptics impact 112273386
+⚡️  TO JS undefined
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  To Native ->  Haptics impact 112273387
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS gear: no other phone or store named
+⚡️  [log] - SELFTEST PASS gear: fits the width
+⚡️  [log] - SELFTEST SHOT 6-gear
+⚡️  [debug] - [VPD Calculator AI] haptic success, plan ready
+⚡️  To Native ->  Haptics notification 112273388
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS plan: no other phone or store named
+⚡️  [log] - SELFTEST PASS plan: fits the width
+⚡️  [log] - SELFTEST SHOT 7-plan
+⚡️  [debug] - [VPD Calculator AI] haptic success
+⚡️  To Native ->  Haptics notification 112273389
+⚡️  TO JS undefined
+⚡️  To Native ->  Preferences set 112273390
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST PASS plans open
+⚡️  [log] - SELFTEST PASS plans: no other phone or store named
+⚡️  [log] - SELFTEST PASS plans: fits the width
+⚡️  [log] - SELFTEST PASS plans promise only what exists
+⚡️  [log] - SELFTEST PASS terms, privacy and restore are there
+⚡️  [log] - SELFTEST SHOT 8-plans
+⚡️  To Native ->  Preferences set 112273391
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST RELAUNCH
+com.mastergrowbot.vpdcalculatorai: 21116
+2026-12-31 21:56:39.425 App[23279:72648] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/1F74C09D-3466-4AA4-9C06-137E8FAFDA43/Library/Cookies/com.mastergrowbot.vpdcalculatorai.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  To Native ->  Preferences set 16769455
+⚡️  TO JS undefined
+⚡️  WebView loaded
+⚡️  [log] - SELFTEST PASS the phone side answers as an iPhone
+⚡️  [log] - SELFTEST FAIL welcome shows ""
+⚡️  [log] - SELFTEST PASS welcome: no other phone or store named
+⚡️  [log] - SELFTEST PASS welcome: fits the width
+⚡️  [log] - SELFTEST FAIL welcome words ""
+⚡️  [log] - SELFTEST SHOT 1-welcome
+⚡️  To Native ->  Haptics impact 16769456
+⚡️  [debug] - [VPD Calculator AI] haptic selection
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST FAIL a photo is read ""
+⚡️  [log] - SELFTEST FAIL the photo was made smaller and is a JPEG null
+⚡️  [log] - SELFTEST PASS photo result: no other phone or store named
+⚡️  [log] - SELFTEST PASS photo result: fits the width
+⚡️  [log] - SELFTEST SHOT 2-photo-read
+⚡️  [log] - SELFTEST FAIL button #obGo ""
+⚡️  [log] - SELFTEST FAIL button #obs-flower ""
+⚡️  [log] - SELFTEST PASS stage: no other phone or store named
+⚡️  [log] - SELFTEST PASS stage: fits the width
+⚡️  [log] - SELFTEST SHOT 3-stage
+⚡️  [log] - SELFTEST FAIL button #obGo ""
+⚡️  [log] - SELFTEST PASS answer: no other phone or store named
+⚡️  [log] - SELFTEST PASS answer: fits the width
+⚡️  [log] - SELFTEST FAIL run finished "@capacitor://localhost/selftest.js:25:242"
+⚡️  [log] - SELFTEST DONE
