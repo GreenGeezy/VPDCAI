@@ -15,6 +15,9 @@
     "minWebViewVersion": 111
   },
   "plugins": {
+    "SystemBars": {
+      "initialViewportFitValueHint": "cover"
+    },
     "LocalNotifications": {
       "smallIcon": "ic_stat_vpd",
       "iconColor": "#1F4A3F"

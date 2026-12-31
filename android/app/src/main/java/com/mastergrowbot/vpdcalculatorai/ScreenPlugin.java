@@ -2,6 +2,7 @@ package com.mastergrowbot.vpdcalculatorai;
 
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.webkit.WebView;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -22,7 +23,18 @@ public class ScreenPlugin extends Plugin {
         }
         getActivity().runOnUiThread(() -> {
             getActivity().getWindow().setBackgroundDrawable(new ColorDrawable(color));
-            getBridge().getWebView().setBackgroundColor(color);
+            WebView web = getBridge().getWebView();
+            web.setBackgroundColor(color);
+            // The app calls this in the same step that draws its first screen, so the opening logo can go once that is on screen.
+            web.postVisualStateCallback(
+                0,
+                new WebView.VisualStateCallback() {
+                    @Override
+                    public void onComplete(long requestId) {
+                        if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).onFirstScreenDrawn();
+                    }
+                }
+            );
             call.resolve();
         });
     }

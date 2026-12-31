@@ -54,7 +54,7 @@ try {
   sh('logcat', '-c'); sh('install', '-r', apk);
   sh('shell', 'settings put global window_animation_scale 0'); sh('shell', 'settings put secure immersive_mode_confirmations confirmed');
   sh('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1');
-  await wait(1200); shot('1-splash'); await wait(4000); await attach();
+  await wait(1200); shot('1-splash'); await wait(1500); shot('1b-first-seconds'); await wait(2500); await attach();
   const engine = +(await js('navigator.userAgent.match(/Chrome\\/(\\d+)/)[1]')); console.log('WebView', engine);
   if (engine < 111) {
     await wait(1500); shot('2-update-needed');
@@ -70,9 +70,11 @@ try {
   const now = Date.now(), H = 36e5, r = (id, h, rh, room = 'r1') => ({ id, at: now - h * H, room, air: 25, leaf: 24, rh });
   const state = (pro) => ({ v: 1, unitF: true, onboarded: true, pro, stage: 'flower', toolSub: 'map', leafMode: 'measured', base: { air: 25, leaf: 24, rh: 55, ppfd: null, hours: null }, cand: { air: 25, leaf: 24, rh: 55, ppfd: null, hours: null }, baseKind: 'measured', baseAt: now, rooms: [{ id: 'r1', name: '4x4 Tent' }, { id: 'r2', name: 'Veg Tent' }], room: 'r1', rows: [r('a', 1, 55), r('b', 25, 58), r('c', 50, 52), r('d', 2, 65, 'r2')] });
   const seed = async (pro) => { await js(`localStorage.setItem('vpd-calculator-ai.v1',${JSON.stringify(JSON.stringify(state(pro)))});setTimeout(()=>location.reload(),50);1`); await wait(3500); };
-  await seed(false); shot('3-plans');
+  await seed(false); await js("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))"); await wait(1500); shot('3-plans');
+  const pace = "new Promise(r=>{let n=0;const s=performance.now(),f=()=>{n++;performance.now()-s<2000?requestAnimationFrame(f):r({fps:Math.round(n/2),paint:performance.getEntriesByType('paint').map(p=>p.name+' '+Math.round(p.startTime))})};f()})";
+  console.log('plans pace', JSON.stringify(await js(pace)));
   ok('plans show and name Google Play', (await js("(document.querySelector('.pw')||{}).textContent||''")).includes('Billed through Google Play'));
-  await seed(true); await wait(500); shot('4-home');
+  await seed(true); await wait(500); shot('4-home'); console.log('home pace', JSON.stringify(await js(pace)));
   const box = await js(`(()=>{const t=document.querySelector('.top b').getBoundingClientRect(),n=document.querySelector('#tabs button').getBoundingClientRect(),s=getComputedStyle(document.documentElement);return{titleTop:t.top,tabsBottom:n.bottom,h:innerHeight,top:s.getPropertyValue('--safe-area-inset-top'),bottom:s.getPropertyValue('--safe-area-inset-bottom'),wide:document.documentElement.scrollWidth>innerWidth}})()`);
   console.log('layout', JSON.stringify(box)); ok('no sideways scroll', !box.wide, box); ok('tab bar is on screen', box.tabsBottom <= box.h + 1, box);
 
