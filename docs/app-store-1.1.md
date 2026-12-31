@@ -11,7 +11,7 @@ Now: grow,tent,room,greenhouse,hydroponics,houseplant,indoor,rh,dew,point,dli,pp
 New: humidity,vapor,pressure,deficit,leaf,tent,greenhouse,hydroponics,indoor,plant,temperature,climate,rh
 
 ## Keywords, Spanish (Mexico), which US search also reads
-New: growroom,ppfd,dli,canopy,seedling,clone,veg,flower,terrarium,dehumidifier,humidifier,mold,log,tracker
+New: growroom,ppfd,dli,canopy,seedling,clone,veg,flower,terrarium,dehumidifier,humidifier,mold,tracker
 
 ## Subtitle, Spanish (Mexico)
 New: Tabla VPD y punto de rocío
