@@ -18,6 +18,7 @@ const strips = () => {
 const until = async (expr, ms = 12000) => { for (const end = Date.now() + ms; Date.now() < end; await wait(250)) if (await js(expr).catch(() => false)) return true; return false; };
 const out = [];
 const ok = (n, v, x = '') => { out.push(`${v ? 'PASS' : 'FAIL'} ${n}${v ? '' : ' ' + JSON.stringify(x)}`); console.log(out.at(-1)); };
+const info = (n, v) => { out.push(`INFO ${n} ${typeof v === 'string' ? v : JSON.stringify(v)}`); console.log(out.at(-1)); };
 const front = () => { try { return sh('shell', 'dumpsys activity activities').match(/(?:topResumedActivity|mResumedActivity)[^\n]*/)?.[0] || ''; } catch (e) { return ''; } };
 
 let ws, seq = 0; const pend = new Map();
@@ -61,6 +62,7 @@ try {
     ok('an old phone is told what to update', (await js('document.body.innerText')).includes('Android System WebView') && !(await js('!!window.VPDNative')));
   } else {
   await until("!document.querySelector('#ob').hidden", 20000); await wait(1200); shot('2-welcome');
+  info('welcome drawn at (ms)', await js("new Promise(r=>{const l=[];new PerformanceObserver(x=>l.push(...x.getEntries().map(e=>Math.round(e.startTime)))).observe({type:'largest-contentful-paint',buffered:true});setTimeout(()=>r({first:performance.getEntriesByType('paint').map(p=>Math.round(p.startTime)),largest:l}),300)})"));
   ok('native bridge says android', (await js('VPDNative.platform')) === 'android');
   ok('welcome screen shows', await js("!document.querySelector('#ob').hidden"));
   await tap('[data-act=ob-next]'); await wait(700); await back();
@@ -72,9 +74,9 @@ try {
   const seed = async (pro) => { await js(`localStorage.setItem('vpd-calculator-ai.v1',${JSON.stringify(JSON.stringify(state(pro)))});setTimeout(()=>location.reload(),50);1`); await wait(3500); };
   await seed(false); await js("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))"); await wait(1500); shot('3-plans');
   const pace = "new Promise(r=>{let n=0;const s=performance.now(),f=()=>{n++;performance.now()-s<2000?requestAnimationFrame(f):r({fps:Math.round(n/2),paint:performance.getEntriesByType('paint').map(p=>p.name+' '+Math.round(p.startTime))})};f()})";
-  console.log('plans pace', JSON.stringify(await js(pace)));
+  info('plans pace', await js(pace));
   ok('plans show and name Google Play', (await js("(document.querySelector('.pw')||{}).textContent||''")).includes('Billed through Google Play'));
-  await seed(true); await wait(500); shot('4-home'); console.log('home pace', JSON.stringify(await js(pace)));
+  await seed(true); await wait(500); shot('4-home'); info('home pace', await js(pace));
   const box = await js(`(()=>{const t=document.querySelector('.top b').getBoundingClientRect(),n=document.querySelector('#tabs button').getBoundingClientRect(),s=getComputedStyle(document.documentElement);return{titleTop:t.top,tabsBottom:n.bottom,h:innerHeight,top:s.getPropertyValue('--safe-area-inset-top'),bottom:s.getPropertyValue('--safe-area-inset-bottom'),wide:document.documentElement.scrollWidth>innerWidth}})()`);
   console.log('layout', JSON.stringify(box)); ok('no sideways scroll', !box.wide, box); ok('tab bar is on screen', box.tabsBottom <= box.h + 1, box);
 
@@ -86,10 +88,11 @@ try {
   sh('shell', 'input', 'text', 'Fan%son%shigh'); await wait(900); shot('6-note-keyboard');
   const f = await js("(()=>{const e=document.querySelector('[data-note]'),r=e.getBoundingClientRect(),t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return{top:r.top,bottom:r.bottom,h:innerHeight,seen:t===e,tabs:getComputedStyle(document.querySelector('#tabs')).display}})()");
   ok('the note stays in view above the keyboard', f.seen && f.top >= 0 && f.bottom <= f.h && f.tabs === 'none', f);
+  const typed = await js("document.querySelector('[data-note]').value"); info('typed', typed); // the keyboard may autocorrect
   await back(); await wait(300);
   await js('document.activeElement&&document.activeElement.blur()'); await wait(300);
   ok('the tab bar returns after typing', (await js("getComputedStyle(document.querySelector('#tabs')).display")) !== 'none');
-  ok('a typed note is saved', (await js("JSON.parse(localStorage.getItem('vpd-calculator-ai.v1')).rows.some(r=>r.note==='Fan on high')")), await js("localStorage.getItem('vpd-calculator-ai.v1')"));
+  ok('a typed note is saved', (await js("JSON.parse(localStorage.getItem('vpd-calculator-ai.v1')).rows.some(r=>r.note===" + JSON.stringify(typed) + ')')) && typed.length > 5, typed);
   await tap('#setBtn'); await wait(500); shot('7-settings');
   if (+api >= 33) sh('shell', 'pm', 'grant', PKG, 'android.permission.POST_NOTIFICATIONS');
   await tap('#sw-remind'); await wait(2500);
@@ -113,6 +116,6 @@ try {
 } catch (e) { ok('run finished', false, String(e && e.stack || e).slice(0, 600)); try { shot('error'); } catch (x) { /* no screen */ } }
 const crash = sh('logcat', '-d').split('\n').filter((l) => /FATAL EXCEPTION|ANR in/.test(l) || (/AndroidRuntime/.test(l) && l.includes(PKG)));
 ok('no crashes', !crash.length, crash.slice(0, 8));
-fs.writeFileSync('shots/log-errors.txt', sh('logcat', '-d').split('\n').filter((l) => /Capacitor|chromium|AndroidRuntime/.test(l)).slice(-250).join('\n'));
+fs.writeFileSync('shots/log-errors.txt', sh('logcat', '-d').split('\n').filter((l) => /Capacitor|chromium|AndroidRuntime/.test(l) || l.includes(PKG) || /lowmemorykiller|lmkd|libc +:|DEBUG +:|am_kill|am_proc_died|installPackage|Force stopping/i.test(l)).slice(-600).join('\n'));
 fs.writeFileSync('shots/result.txt', out.join('\n') + '\n');
 process.exit(out.some((l) => l.startsWith('FAIL')) ? 1 : 0);
