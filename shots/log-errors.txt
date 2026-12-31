@@ -1,0 +1,60 @@
+12-31 21:47:08.235  1962  2002 V BackupManagerService: restoreAtInstall pkg=com.mastergrowbot.vpdcalculatorai token=1 restoreSet=0
+12-31 21:47:08.294  2103  3898 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mastergrowbot.vpdcalculatorai flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-31 21:47:08.295  2103  4984 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mastergrowbot.vpdcalculatorai flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-31 21:47:08.325  2317  5060 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mastergrowbot.vpdcalculatorai flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-31 21:47:08.538  6254  6254 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 21:47:08.549  6254  6254 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-31 21:47:08.549  6254  6254 I AndroidRuntime: Using default boot image
+12-31 21:47:08.549  6254  6254 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-31 21:47:08.549  6254  6254 I AndroidRuntime: Leaving lock profiling enabled
+12-31 21:47:08.549  6254  6254 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-31 21:47:08.620  6254  6254 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-31 21:47:08.621  6254  6254 W Monkey  : args: [-p, com.mastergrowbot.vpdcalculatorai, -c, android.intent.category.LAUNCHER, 1]
+12-31 21:47:08.621  6254  6254 W Monkey  :  arg: "com.mastergrowbot.vpdcalculatorai"
+12-31 21:47:08.622  6254  6254 W Monkey  : data="com.mastergrowbot.vpdcalculatorai"
+12-31 21:47:08.734  1962  2961 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.mastergrowbot.vpdcalculatorai/.MainActivity} from uid 2000
+12-31 21:47:08.785  6254  6254 I AndroidRuntime: VM exiting with result code 0.
+12-31 21:47:08.820  1962  1991 I ActivityManager: Start proc 6271:com.mastergrowbot.vpdcalculatorai/u0a146 for activity {com.mastergrowbot.vpdcalculatorai/com.mastergrowbot.vpdcalculatorai.MainActivity}
+12-31 21:47:08.929  2317  5060 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://Wt7SwE5wmgkh8cxx2kWV-LljU3iX768QVyCrne2dijsdS2nhvL7PARUFD_Hz-leHIsV7ST8bSWGuu23ae8qb7w==@com.mastergrowbot.vpdcalculatorai/ was not found. Marking affiliation data as stale...
+12-31 21:47:09.487  6271  6296 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+12-31 21:47:09.470  6271  6271 W RenderThread: type=1400 audit(0.0:30): avc: denied { write } for name="property_service" dev="tmpfs" ino=7426 scontext=u:r:untrusted_app:s0:c146,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=com.mastergrowbot.vpdcalculatorai
+12-31 21:47:09.819  6271  6271 I chromium: [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+12-31 21:47:09.841  1962  1991 I ActivityManager: Start proc 6303:com.google.android.webview:webview_service/u0a130 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-31 21:47:09.915  6271  6271 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-31 21:47:09.930  1962  1991 I ActivityManager: Start proc 6325:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0ai9000 for  {com.mastergrowbot.vpdcalculatorai/org.chromium.content.app.SandboxedProcessService0}
+12-31 21:47:09.951  6271  6271 E chromium: [ERROR:filesystem_posix.cc(89)] stat /data/user/0/com.mastergrowbot.vpdcalculatorai/cache/WebView/Crashpad: No such file or directory (2)
+12-31 21:47:09.951  6271  6271 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.mastergrowbot.vpdcalculatorai/cache/WebView/Crashpad: No such file or directory (2)
+12-31 21:47:10.171  6271  6271 D Capacitor: Starting BridgeActivity
+12-31 21:47:10.214  6271  6271 D Capacitor: Registering plugin instance: CapacitorCookies
+12-31 21:47:10.218  6271  6271 D Capacitor: Registering plugin instance: WebView
+12-31 21:47:10.222  6271  6271 D Capacitor: Registering plugin instance: CapacitorHttp
+12-31 21:47:10.226  6271  6271 D Capacitor: Registering plugin instance: SystemBars
+12-31 21:47:10.238  6271  6271 D Capacitor: Registering plugin instance: VPDScreen
+12-31 21:47:10.239  6271  6271 D Capacitor: Registering plugin instance: Browser
+12-31 21:47:10.241  6271  6271 D Capacitor: Registering plugin instance: Filesystem
+12-31 21:47:10.243  6271  6271 D Capacitor: Registering plugin instance: Haptics
+12-31 21:47:10.248  6271  6271 D Capacitor: Registering plugin instance: LocalNotifications
+12-31 21:47:10.258  6271  6271 D Capacitor: Registering plugin instance: Preferences
+12-31 21:47:10.260  6271  6271 D Capacitor: Registering plugin instance: Share
+12-31 21:47:10.266  6271  6271 D Capacitor: Registering plugin instance: AppReview
+12-31 21:47:10.267  6271  6271 D Capacitor: Registering plugin instance: Purchases
+12-31 21:47:10.321  6271  6271 W Capacitor: Unable to read file at path public/plugins
+12-31 21:47:10.327  6271  6271 D Capacitor: Loading app at https://localhost
+12-31 21:47:10.353  6271  6271 D Capacitor/LN: LocalNotification received: null
+12-31 21:47:10.353  6271  6271 D Capacitor/LN: Activity started without notification attached
+12-31 21:47:10.360  6271  6352 D Capacitor: Handling local request: https://localhost/update-needed.html
+12-31 21:47:10.389  6271  6271 D Capacitor: App started
+12-31 21:47:10.407  6325  6349 I chromium: [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+12-31 21:47:10.412  6271  6271 D Capacitor: App resumed
+12-31 21:47:10.846  6271  6373 I chatty  : uid=10146(com.mastergrowbot.vpdcalculatorai) Chrome_InProcGp identical 2 lines
+12-31 21:47:10.959  6271  6354 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-31 21:47:10.981  1962  4283 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mastergrowbot.vpdcalculatorai flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-31 21:47:10.982  1962  1990 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mastergrowbot.vpdcalculatorai flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-31 21:47:10.982  1962  1990 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mastergrowbot.vpdcalculatorai flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-31 21:47:10.982  1962  1990 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mastergrowbot.vpdcalculatorai flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-31 21:47:10.982  1962  1990 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mastergrowbot.vpdcalculatorai flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-31 21:47:10.983  1962  1990 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mastergrowbot.vpdcalculatorai flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-31 21:47:10.983  1962  1990 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mastergrowbot.vpdcalculatorai flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-31 21:47:12.624  6271  6373 I chatty  : uid=10146(com.mastergrowbot.vpdcalculatorai) Chrome_InProcGp identical 2 lines
+12-31 21:47:12.767  1962  1989 I ActivityTaskManager: Displayed com.mastergrowbot.vpdcalculatorai/.MainActivity: +4s31ms
+12-31 21:47:15.910  6271  6510 D ProfileInstaller: Installing profile for com.mastergrowbot.vpdcalculatorai

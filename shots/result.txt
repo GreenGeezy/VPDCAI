@@ -1,0 +1,2 @@
+PASS an old phone is told what to update
+PASS no crashes
