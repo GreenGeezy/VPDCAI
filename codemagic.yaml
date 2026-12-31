@@ -47,6 +47,13 @@ workflows:
       events:
         - push
         - pull_request
+      branch_patterns: # Android work is checked on GitHub, so it does not use Mac build minutes
+        - pattern: '*'
+          include: true
+          source: true
+        - pattern: android
+          include: false
+          source: true
     scripts:
       - name: Install and test
         script: |

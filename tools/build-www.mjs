@@ -58,6 +58,8 @@ async function main() {
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'index.html'), injectRelease(html, cfg));
+  // Shown instead of a blank or colorless screen when Android's WebView is older than capacitor.config.json allows.
+  fs.copyFileSync(path.join(root, 'artifact', 'update-needed.html'), path.join(out, 'update-needed.html'));
   await build({
     entryPoints: [path.join(root, 'app', 'native.js')],
     bundle: true, format: 'iife', platform: 'browser', target: ['safari15', 'chrome100'],

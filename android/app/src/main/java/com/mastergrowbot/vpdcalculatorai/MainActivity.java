@@ -9,6 +9,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(ScreenPlugin.class);
         super.onCreate(savedInstanceState);
         // Back closes a sheet or returns to the previous screen first; only then does the app leave the foreground.
         getOnBackPressedDispatcher().addCallback(

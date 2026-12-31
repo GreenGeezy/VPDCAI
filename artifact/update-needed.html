@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update needed</title>
+<style>
+body{margin:0;background:#F6F5EC;color:#10261F;font:17px/1.5 sans-serif}
+div{max-width:420px;margin:0 auto;padding:96px 24px 24px}
+h1{font-size:28px;line-height:1.2;margin:0 0 16px}
+</style>
+</head>
+<body>
+<div>
+<h1 id="h">One quick update first</h1>
+<p id="a">VPD Calculator AI needs a newer version of Android System WebView, the part of your phone that shows its screens.</p>
+<p id="b">Open Google Play, search for &ldquo;Android System WebView&rdquo;, tap Update, then open VPD Calculator AI again. If it is already up to date, update Chrome too.</p>
+</div>
+<script>
+if (navigator.userAgent.indexOf('Android') < 0) {
+  document.getElementById('h').innerHTML = 'Something went wrong';
+  document.getElementById('a').innerHTML = 'Close VPD Calculator AI and open it again. Your readings are safe on your phone.';
+  document.getElementById('b').innerHTML = '';
+}
+</script>
+</body>
+</html>

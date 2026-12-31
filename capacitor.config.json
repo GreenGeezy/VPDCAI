@@ -8,6 +8,12 @@
     "scrollEnabled": true,
     "limitsNavigationsToAppBoundDomains": false
   },
+  "server": {
+    "errorPath": "update-needed.html"
+  },
+  "android": {
+    "minWebViewVersion": 111
+  },
   "plugins": {
     "LocalNotifications": {
       "smallIcon": "ic_stat_vpd",

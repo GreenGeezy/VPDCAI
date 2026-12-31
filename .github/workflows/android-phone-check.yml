@@ -1,5 +1,7 @@
-# Runs the app on two emulated Android phones: installs it, taps through it, presses the real Back button,
-# checks the reminder, and saves pictures to the branch phone-check-shots. Free on a public repository; needs no secrets.
+# Runs the app on emulated Android phones: installs it, taps through it, presses the real Back button, types with the
+# real keyboard, checks the reminder, and saves pictures to the branches phone-check-shots-<version>.
+# Android 10 ships a web engine too old for the app, so that phone checks the "update needed" page instead.
+# Free on a public repository; needs no secrets.
 name: Android phone check
 on:
   push:
@@ -11,6 +13,14 @@ concurrency:
   group: phone-check
   cancel-in-progress: true
 jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci && npm test
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -20,19 +30,18 @@ jobs:
         with: { node-version: 24, cache: npm }
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 21, cache: gradle }
-      - run: npm ci && npm test && npm run build && npx cap sync android
+      - run: npm ci && npm run build && npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew :app:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v5
         with: { name: apk, path: android/app/build/outputs/apk/debug/app-debug.apk, retention-days: 3 }
   phone:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 12
     strategy:
       fail-fast: false
-      max-parallel: 2
       matrix:
-        api: [36, 29]
+        api: [36, 34, 29]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

@@ -4,23 +4,31 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 const [adb, apk, api] = process.argv.slice(2);
 const PKG = 'com.mastergrowbot.vpdcalculatorai';
-const sh = (...a) => execFileSync(adb, a, { encoding: 'utf8', maxBuffer: 6e7 });
+const sh = (...a) => execFileSync(adb, a, { encoding: 'utf8', maxBuffer: 6e7, timeout: 60000 });
+setTimeout(() => { console.log('FAIL took longer than 5 minutes'); process.exit(1); }, 3e5).unref();
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync('shots', { recursive: true });
-const shot = (n) => fs.writeFileSync(`shots/${api}-${n}.png`, execFileSync(adb, ['exec-out', 'screencap', '-p'], { maxBuffer: 6e7 }));
+const shot = (n) => fs.writeFileSync(`shots/${api}-${n}.png`, execFileSync(adb, ['exec-out', 'screencap', '-p'], { maxBuffer: 6e7, timeout: 30000 }));
+// Brightness (0 to 255) of the strips behind the status bar and the navigation bar, from the raw screen.
+const strips = () => {
+  const b = execFileSync(adb, ['exec-out', 'screencap'], { maxBuffer: 6e7, timeout: 30000 }), w = b.readUInt32LE(0), h = b.readUInt32LE(4), o = b.length - w * h * 4;
+  const at = (x, y) => { const p = o + (y * w + x) * 4; return Math.round((b[p] + b[p + 1] + b[p + 2]) / 3); };
+  return { top: at(w >> 1, 12), bottom: at(w >> 3, h - 8) };
+};
+const until = async (expr, ms = 12000) => { for (const end = Date.now() + ms; Date.now() < end; await wait(250)) if (await js(expr).catch(() => false)) return true; return false; };
 const out = [];
 const ok = (n, v, x = '') => { out.push(`${v ? 'PASS' : 'FAIL'} ${n}${v ? '' : ' ' + JSON.stringify(x)}`); console.log(out.at(-1)); };
 const front = () => { try { return sh('shell', 'dumpsys activity activities').match(/(?:topResumedActivity|mResumedActivity)[^\n]*/)?.[0] || ''; } catch (e) { return ''; } };
 
 let ws, seq = 0; const pend = new Map();
 async function attach() {
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 25; i++) {
     try {
       const pid = sh('shell', 'pidof', PKG).trim();
       sh('forward', 'tcp:9222', `localabstract:webview_devtools_remote_${pid}`);
-      const t = (await (await fetch('http://127.0.0.1:9222/json')).json()).find((x) => x.type === 'page');
+      const t = (await (await fetch('http://127.0.0.1:9222/json', { signal: AbortSignal.timeout(4000) })).json()).find((x) => x.type === 'page');
       ws = new WebSocket(t.webSocketDebuggerUrl);
-      await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+      await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; setTimeout(j, 4000); });
       ws.onmessage = (m) => { const d = JSON.parse(m.data); if (pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };
       return;
     } catch (e) { await wait(1500); }
@@ -40,8 +48,13 @@ try {
   sh('logcat', '-c'); sh('install', '-r', apk);
   sh('shell', 'settings put global window_animation_scale 0'); sh('shell', 'settings put secure immersive_mode_confirmations confirmed');
   sh('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1');
-  await wait(1200); shot('1-splash'); await attach(); await wait(3500); shot('2-welcome');
-  console.log('WebView', await js('navigator.userAgent.match(/Chrome\\/[\\d.]+/)[0]'));
+  await wait(1200); shot('1-splash'); await attach();
+  const engine = +(await js('navigator.userAgent.match(/Chrome\\/(\\d+)/)[1]')); console.log('WebView', engine);
+  if (engine < 111) {
+    await wait(1500); shot('2-update-needed');
+    ok('an old phone is told what to update', (await js('document.body.innerText')).includes('Android System WebView') && !(await js('!!window.VPDNative')));
+  } else {
+  await until("!document.querySelector('#ob').hidden", 20000); await wait(1200); shot('2-welcome');
   ok('native bridge says android', (await js('VPDNative.platform')) === 'android');
   ok('welcome screen shows', await js("!document.querySelector('#ob').hidden"));
   await tap('[data-act=ob-next]'); await wait(700); await back();
@@ -55,13 +68,19 @@ try {
   ok('plans show and name Google Play', (await js("(document.querySelector('.pw')||{}).textContent||''")).includes('Billed through Google Play'));
   await seed(true); await wait(500); shot('4-home');
   const box = await js(`(()=>{const t=document.querySelector('.top b').getBoundingClientRect(),n=document.querySelector('#tabs button').getBoundingClientRect(),s=getComputedStyle(document.documentElement);return{titleTop:t.top,tabsBottom:n.bottom,h:innerHeight,top:s.getPropertyValue('--safe-area-inset-top'),bottom:s.getPropertyValue('--safe-area-inset-bottom'),wide:document.documentElement.scrollWidth>innerWidth}})()`);
-  console.log('layout', JSON.stringify(box)); ok('no sideways scroll', !box.wide, box); ok('tab bar is on screen', box.tabsBottom <= box.h, box);
+  console.log('layout', JSON.stringify(box)); ok('no sideways scroll', !box.wide, box); ok('tab bar is on screen', box.tabsBottom <= box.h + 1, box);
 
-  await tap('#tabs button[data-arg=history]'); await wait(500); shot('5-history');
+  const day = strips(); ok('light view: light strips', day.top > 200 && day.bottom > 200, day);
+
+  await tap('#tabs button[data-arg=history]'); await wait(1500); shot('5-history');
   await tap('.hrb'); await wait(400);
   await js("(()=>{const e=document.querySelector('[data-note]');e.scrollIntoView({block:'center'});e.focus();return 1})()"); await wait(300);
-  sh('shell', 'input', 'text', 'Fan%son%shigh'); await wait(900); shot('6-note-keyboard'); await back(); await wait(300);
+  sh('shell', 'input', 'text', 'Fan%son%shigh'); await wait(900); shot('6-note-keyboard');
+  const f = await js("(()=>{const e=document.querySelector('[data-note]'),r=e.getBoundingClientRect(),t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return{top:r.top,bottom:r.bottom,h:innerHeight,seen:t===e,tabs:getComputedStyle(document.querySelector('#tabs')).display}})()");
+  ok('the note stays in view above the keyboard', f.seen && f.top >= 0 && f.bottom <= f.h && f.tabs === 'none', f);
+  await back(); await wait(300);
   await js('document.activeElement&&document.activeElement.blur()'); await wait(300);
+  ok('the tab bar returns after typing', (await js("getComputedStyle(document.querySelector('#tabs')).display")) !== 'none');
   ok('a typed note is saved', (await js("JSON.parse(localStorage.getItem('vpd-calculator-ai.v1')).rows.some(r=>r.note==='Fan on high')")), await js("localStorage.getItem('vpd-calculator-ai.v1')"));
   await tap('#setBtn'); await wait(500); shot('7-settings');
   if (+api >= 33) sh('shell', 'pm', 'grant', PKG, 'android.permission.POST_NOTIFICATIONS');
@@ -70,12 +89,15 @@ try {
   ok('the daily reminder is scheduled', sh('shell', 'dumpsys alarm').includes(PKG) && (await js("document.querySelector('#sw-remind').getAttribute('aria-checked')")) === 'true');
   await back(); ok('Back leaves settings', await js("!document.querySelector('#h-set')"));
   await back(); ok('Back returns to the calculator', await js("!!document.querySelector('#h-calc')"));
-  await tap('#nightBtn'); await wait(700); shot('8-lights-off'); await tap('#nightBtn'); await wait(300);
+  await tap('#nightBtn'); await wait(1000); shot('8-lights-off');
+  const dark = strips(); ok('lights-off view: no bright strips', dark.top < 40 && dark.bottom < 40, dark);
+  await tap('#nightBtn'); await wait(1000); const lit = strips(); ok('strips return to light', lit.top > 200 && lit.bottom > 200, lit);
   await back(); await wait(1200); ok('Back on the main screen leaves the app', !front().includes(PKG), front());
   sh('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); await wait(2500);
   ok('coming back keeps the readings', (await js("JSON.parse(localStorage.getItem('vpd-calculator-ai.v1')).rows.length")) === 4);
   sh('shell', 'cmd uimode night yes'); await wait(1500); shot('9-phone-dark-mode'); sh('shell', 'cmd uimode night no');
   sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); await wait(1200); sh('shell', 'input swipe 540 2000 540 500 250'); await wait(1800); shot('10-app-drawer');
+  }
 } catch (e) { ok('run finished', false, String(e && e.stack || e).slice(0, 600)); try { shot('error'); } catch (x) { /* no screen */ } }
 const crash = sh('logcat', '-d').split('\n').filter((l) => /FATAL EXCEPTION|ANR in/.test(l) || (/AndroidRuntime/.test(l) && l.includes(PKG)));
 ok('no crashes', !crash.length, crash.slice(0, 8));

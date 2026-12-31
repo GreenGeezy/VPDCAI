@@ -233,6 +233,7 @@ textarea{width:100%;font:inherit;font-size:var(--text-sm);border:var(--rule-hair
 .save.done .ck path{stroke-dasharray:1;stroke-dashoffset:1;animation:ck var(--dur-long) var(--ease-out) forwards}
 @keyframes ck{to{stroke-dashoffset:0}}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-tabs);background:var(--color-paper);border-top:var(--rule-hair) solid var(--color-rule);padding-bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom))}
+.kb .tabs,.kb .dock{display:none}
 .tabs>div{max-width:var(--col);margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .tabs button{border:0;background:none;border-radius:0;min-height:56px;padding:var(--space-2xs) var(--space-3xs);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-3xs);font-size:min(var(--text-xs),15px);font-weight:var(--w-semi);color:var(--color-muted);overflow-wrap:anywhere}
 .tabs button[aria-current=page]{color:var(--color-ink)}
@@ -1357,6 +1358,9 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('#holdBtn'))e.pr
 document.addEventListener('keydown',e=>{lastAct=Date.now();if(e.key==='Escape'&&!$('#scrim').hidden){closeSheet();return}
  if(e.target.id==='holdBtn'&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)holdOn()}});
 document.addEventListener('keyup',e=>{if(e.target.id==='holdBtn'&&(e.key===' '||e.key==='Enter')){e.preventDefault();holdOff()}});
+/* Android shrinks the page when the keyboard opens. The bottom bars step aside so the field being typed in stays in view. */
+let tall=innerHeight,wide=innerWidth;
+window.addEventListener('resize',()=>{if(S.plat!=='android')return;if(innerWidth!==wide){wide=innerWidth;tall=0}tall=Math.max(tall,innerHeight);const a=document.activeElement,k=tall-innerHeight>150&&!!a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!=='range';document.documentElement.classList.toggle('kb',k);if(k)requestAnimationFrame(()=>a.scrollIntoView({block:'center'}))});
 document.addEventListener('focusin',e=>{if(e.target.id==='shareTxt'||e.target.id==='csvT')e.target.select()});
 window.addEventListener('blur',()=>holdOff());
 

@@ -1,7 +1,7 @@
 // Native bridge for the store build. Bundled by tools/build-www.mjs into www/native.js and exposed
 // as window.VPDNative before the app script runs. The app (artifact/index.html) calls only these
 // methods, and only when VPD_CONFIG.release is true, so the browser prototype never touches them.
-import { Capacitor, SystemBars } from '@capacitor/core';
+import { Capacitor, SystemBars, registerPlugin } from '@capacitor/core';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 import { Preferences } from '@capacitor/preferences';
 import { LocalNotifications } from '@capacitor/local-notifications';
@@ -19,6 +19,7 @@ let configured = false;
 let current = null; // RevenueCat current offering
 
 const platform = Capacitor.getPlatform();
+const Screen = platform === 'android' ? registerPlugin('VPDScreen') : null; // android/.../ScreenPlugin.java
 const entitlementOf = (info) => !!(info && info.entitlements && info.entitlements.active && info.entitlements.active[cfg.entitlement || 'vpd_pro']);
 
 async function ready() {
@@ -140,9 +141,12 @@ window.VPDNative = {
     return false;
   },
 
-  // Dark status bar icons on the light app, light ones in the lights-off view. Android only; iOS is unchanged.
-  bars(night) {
-    if (platform === 'android') SystemBars.setStyle({ style: night ? 'DARK' : 'LIGHT' }).catch(() => {});
+  // Dark status bar icons on the light app, light ones in the lights-off view, with the strips behind them to match.
+  // Android only; iOS is unchanged.
+  bars(night, color) {
+    if (platform !== 'android') return;
+    SystemBars.setStyle({ style: night ? 'DARK' : 'LIGHT' }).catch(() => {});
+    Screen.background({ color: color || (night ? '#000000' : '#F6F5EC') }).catch(() => {});
   },
 
   async appUserId() {
